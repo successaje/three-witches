@@ -1,0 +1,159 @@
+{
+  "name": "witch-a",
+  "description": "Witch A (Anthropic). Builds a game engine from a rulebook, alone, inside a Coven cell. Start it only through the summon script.",
+  "model": "claude-sonnet-5.5",
+  "prompt": "file://../prompts/witch.md",
+  "tools": [
+    "read",
+    "write",
+    "shell"
+  ],
+  "excludedTools": [
+    "code",
+    "knowledge"
+  ],
+  "includeMcpJson": false,
+  "includePowers": false,
+  "resources": [
+    "file://inputs/*"
+  ],
+  "permissions": {
+    "rules": [
+      {
+        "capability": "fs_read",
+        "match": [
+          "inputs/**",
+          "engine/**",
+          "package.json"
+        ],
+        "effect": "allow"
+      },
+      {
+        "capability": "fs_write",
+        "match": [
+          "engine/**"
+        ],
+        "effect": "allow"
+      },
+      {
+        "capability": "fs_write",
+        "match": [
+          "inputs/**",
+          ".kiro/**",
+          "package.json"
+        ],
+        "effect": "deny"
+      },
+      {
+        "capability": "fs_read",
+        "match": [
+          "~/**",
+          "**/coven-cell-b-*/**",
+          "**/coven-cell-c-*/**",
+          "**/coven-cell-h-*/**"
+        ],
+        "effect": "deny"
+      },
+      {
+        "capability": "shell",
+        "match": [
+          "node *",
+          "npm test*",
+          "npm run *",
+          "ls*",
+          "cat *",
+          "head *",
+          "tail *",
+          "wc *",
+          "grep *",
+          "find *",
+          "sed *",
+          "diff *",
+          "mkdir *",
+          "touch *",
+          "cp *",
+          "mv *",
+          "rm *",
+          "echo *"
+        ],
+        "effect": "allow"
+      },
+      {
+        "capability": "shell",
+        "match": [
+          "git *",
+          "curl *",
+          "wget *",
+          "ssh *",
+          "scp *",
+          "sudo *",
+          "kiro-cli *",
+          "npx *",
+          "npm install*",
+          "npm i *",
+          "npm exec*",
+          "bash *",
+          "sh *",
+          "zsh *",
+          "python*",
+          "open *"
+        ],
+        "effect": "deny"
+      },
+      {
+        "capability": "web_fetch",
+        "match": [
+          "*"
+        ],
+        "effect": "deny"
+      },
+      {
+        "capability": "web_search",
+        "match": [
+          "*"
+        ],
+        "effect": "deny"
+      },
+      {
+        "capability": "mcp",
+        "match": [
+          "*"
+        ],
+        "effect": "deny"
+      },
+      {
+        "capability": "subagent",
+        "match": [
+          "*"
+        ],
+        "effect": "deny"
+      },
+      {
+        "capability": "power",
+        "match": [
+          "*"
+        ],
+        "effect": "deny"
+      },
+      {
+        "capability": "sandbox_network",
+        "match": [
+          "*"
+        ],
+        "effect": "deny"
+      }
+    ]
+  },
+  "hooks": [
+    {
+      "name": "coven-isolation",
+      "description": "Blocks any tool call that leaves the cell. See coven/scripts/isolation.mjs.",
+      "trigger": "PreToolUse",
+      "action": {
+        "type": "command",
+        "command": "node .kiro/guard/isolation.mjs"
+      },
+      "timeout": 10
+    }
+  ]
+}
