@@ -2,6 +2,16 @@
 
 Claude Code reviews each milestone before the next one starts and records the results here. The newest entry goes first. A test is listed as passing only if it ran and passed.
 
+## Nov 19: benchmark drafts
+
+**Verified:**
+- Wicks and Wraiths: 711 words, clause IDs c1 to c27 in order, and the worked example agrees with the rules it shows.
+- Both new Grimoires are valid JSON.
+- Every one of the 22 catalog rows has a price above its unit cost.
+- A scratch reference pricer, with one switch per open reading, was run over every demo-store cart of 4 items or fewer. It isn't an engine and isn't committed. Under every reading combination tried, at least one cart sells below cost, so the plan's "below cost, shrunk to 4 items or fewer" target is reachable. Small pumpkins sell 11¢ below cost under every reading. The figures are in the store's answer key, labelled as reference only.
+
+**Found while drafting:** engines could split on bookkeeping rather than on rules: forced moves, running scores, which end of the deck is the top, and which seat is on a player's left. The fix is the shared modelling conventions in the witch prompt (D7). This needs a Day 2 check: count how many first-run clusters Hecate classes as witch bugs caused by bookkeeping.
+
 ## Nov 19: configuration and tooling
 
 **Verified:**

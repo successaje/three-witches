@@ -11,6 +11,10 @@ The configuration, the guardrails and the plans are in place. No product code ex
 - **Cells:** the cell template and its contract.
 - **Design and plans:** the design system with checked contrast; the Kiro spec seeds; vision, architecture, decisions, plan and compliance docs.
 - **Benchmark tooling:** the Hex reskin script and the draft Hearts Grimoire.
+- **Benchmark drafts, for your review:**
+  - The original game, Wicks and Wraiths: rulebook and Grimoire.
+  - The Promo demo store, Cobweb Corner: catalog, six offers, Grimoire and answer key.
+  - Shared modelling conventions for the witches (D7).
 - **Research:** competitors and design references, summarised in the vision and design docs.
 
 **Waiting on you:**

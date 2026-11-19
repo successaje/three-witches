@@ -36,4 +36,4 @@ Each game (`apps/tabletop/games/<name>/`) or store (`apps/promo/stores/<name>/`)
 - **Witch labels.** In code and storage, witches are `a`, `b` and `c`. The UI shows them by model family. Hecate sees them as A, B and C, shuffled for each cluster.
 - **Naming.** Use kebab-case for files and camelCase for TypeScript. Put tests next to their code as `*.test.ts`.
 - **Reports.** Write JSON that a person can diff: stable key order and two-space indent. Store seeds with everything, so any finding can be reproduced exactly.
-- **Benchmark.** `apps/tabletop/benchmark/` holds the answer key. Agents never read it, and code never imports it.
+- **Benchmark.** `apps/*/benchmark/` holds the answer keys. Agents never read them, and code never imports them.

@@ -2,6 +2,25 @@
 
 Newest first. Each entry says what was decided, why, and what would change it.
 
+## D8. Drafts of the original game and the demo store (Nov 19)
+
+Claude Code drafted both, at the owner's request:
+
+- **Wicks and Wraiths** (`apps/tabletop/games/wicks-and-wraiths/`): a three-player lantern game. It isn't trick-taking, so the benchmark covers more than one kind of card game. Apart from one deliberate gap, its rules close every edge the writer noticed, including the deal order, who starts, ties, the end condition, and when scoring happens. Anything else Three Witches finds is therefore a genuine miss. The deliberate gap is not written down anywhere in this repo.
+- **Cobweb Corner** (`apps/promo/stores/demo/`): 22 products and six offers worded the way small shops word them. The open questions and one exploit that every reading agrees on are listed in `apps/promo/benchmark/demo-answer-key.md`.
+
+The owner reviews both before the first trial and can change anything. Changes are free until that first trial; after it, the texts are frozen.
+
+## D7. Shared modelling conventions for witches (Nov 19)
+
+Three engines can follow the same rules and still differ in bookkeeping:
+- whether a forced move is a decision or happens automatically;
+- whether a score updates as play goes on or only when the rules award it;
+- which end of a deck order is the top;
+- which seat is on a player's "left".
+
+Those splits look like findings but aren't. So the witch prompt now fixes these conventions for all three witches equally. They describe the table and the interface, never a reading of a rule. Where a convention seems to clash with a rulebook, the rulebook wins and the witch logs a `choice`.
+
 ## D6. The blind Hearts text replaces the drafted one (Nov 19)
 
 The first casual Hearts text was drafted by someone who had already seen Pagat's list of open questions, so it wasn't blind. It also settled 7 of the 9 open questions. A person who hasn't seen the list will write the benchmark text instead. The draft, the Hex output made from it, and its answer key stay out of git history. That way the committed history shows only the blind text, committed before any trial.

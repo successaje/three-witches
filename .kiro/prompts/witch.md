@@ -32,6 +32,19 @@ There is no web access, and no other files exist for you. Don't search for any. 
 
 Run `npm test` and keep fixing until it passes.
 
+## Modelling conventions
+
+Every witch follows the same conventions, so that differences between engines come from the rules and not from bookkeeping. These are not readings of the rules. Where a convention and the rulebook seem to disagree, follow the rulebook and log a `choice`.
+
+- **Actions.** Only the Grimoire's action shapes are actions. Whenever the rules give a player one of those actions, `toAct` names that player and `legal` lists every option, even if there is only one. Never make a move automatically on a player's behalf. Anything else the rules make happen, such as drawing, dealing or scoring, happens inside `apply` or `setup`.
+- **Optional steps.** Offer an action like "end turn" or "stop" only at a moment where the rules let the player choose to stop.
+- **Counters.** Change a counter, such as a score, only at the moment the rules say it changes. Don't keep a running estimate.
+- **Deck orders.** An ordering input lists cards from the top of the deck down. The first card in the list is the top card.
+- **Seats.** Seat numbers follow the Grimoire. With clockwise numbering, seat n+1 (wrapping around to 0) is the next player clockwise, and that is the player sitting on seat n's left.
+- **Simultaneous actions.** When the rules have players act at the same time, such as passing cards, take them one seat at a time in seat order, starting from seat 0. Apply all of their effects only after the last seat has acted.
+- **Random choices.** When the rules choose something at random, such as the dealer, the value arrives through `setup`'s input. Never pick it yourself.
+- **Money.** Money is integer cents.
+
 ## Citations: the most important part
 
 Every value your engine returns is `Cited`: it carries the clauses that decided it.

@@ -47,6 +47,8 @@ Disclose this in the write-up (D2). Kiro wrote everything not listed here.
 | `coven/scripts/isolation.mjs` and its tests, `coven/scripts/profiles.test.mjs` | Isolation guard and profile checks |
 | `coven/cell/` | Cell template and its contract |
 | `apps/tabletop/scripts/reskin-hex.mjs`, `apps/tabletop/games/hearts/grimoire.json` | Hex reskin script and draft Hearts Grimoire |
+| `apps/tabletop/games/wicks-and-wraiths/` | Original benchmark game: rulebook and Grimoire, drafted for the owner |
+| `apps/promo/stores/demo/`, `apps/promo/benchmark/demo-answer-key.md` | Demo store catalog, offers and Grimoire, and its answer key |
 | `docs/*` | Vision, architecture, design system, requirement seeds, plans, decisions |
 | `README.md`, `LICENSE`, `.gitignore`, root `package.json` | Repo scaffolding |
 

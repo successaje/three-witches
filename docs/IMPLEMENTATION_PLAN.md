@@ -50,7 +50,7 @@ Balance report, then live mode, then the Crew bot, then extra benchmark games, t
 ## Still to decide (you)
 
 - Who writes the blind Hearts text. It must be someone who hasn't seen Pagat's list or `docs/`.
-- The original game: name, rules, and the one gap you plant. The gap is never written anywhere in the repo until the reveal.
-- The Promo demo store: catalog and 6 promotions.
+- Review the drafted original game, Wicks and Wraiths, before the first trial. Its deliberate gap is never written anywhere in the repo until the reveal.
+- Review the drafted Promo demo store (Cobweb Corner) and its answer key before the first Promo trial.
 - Live mode: pay for model calls on your AWS account, or ship gallery mode only.
 - When to make the GitHub repo public. It must be public before you submit.
