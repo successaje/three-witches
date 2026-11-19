@@ -239,6 +239,17 @@ function checkShell(input, policy, cell) {
   }
 }
 
+// What the audit log records about a call: the command, or the paths it names.
+// Never file contents, which can be large and are the agent's own work.
+function summarize(tool, input) {
+  if (!input || typeof input !== "object") return {};
+  if (SHELL_TOOLS.test(tool)) {
+    const command = input.command ?? input.cmd;
+    return typeof command === "string" ? { command: command.slice(0, 1000) } : {};
+  }
+  return { paths: collectPaths(input, "", GLOB_TOOLS.test(tool)).map((p) => p.slice(0, 300)) };
+}
+
 function decide(event, cell, role) {
   const policy = makePolicy(cell, role);
   const tool = String(event.tool_name ?? "");
@@ -259,17 +270,21 @@ function decide(event, cell, role) {
   for (const p of paths) (writes ? policy.write : policy.read)(p);
 }
 
-function logBlock(cell, entry) {
+// guard.log holds blocked calls in full. audit.log holds one line for every
+// call the guard saw, allowed or blocked, so a run can be checked afterwards.
+function log(cell, file, entry) {
   try {
-    appendFileSync(join(cell, ".kiro", "guard.log"), JSON.stringify(entry) + "\n");
+    appendFileSync(join(cell, ".kiro", file), JSON.stringify(entry) + "\n");
   } catch {}
 }
 
 function main() {
   let cell = null;
   let event = {};
+  let tool = null;
   try {
     event = JSON.parse(readFileSync(0, "utf8"));
+    tool = event?.tool_name ?? null;
     cell = realish(resolve(event.cwd ?? process.cwd()));
     const markerPath = join(cell, ".kiro", "coven-cell.json");
     if (!existsSync(markerPath)) {
@@ -278,10 +293,15 @@ function main() {
     const marker = JSON.parse(readFileSync(markerPath, "utf8"));
     if (!Object.hasOwn(WRITABLE, marker.role)) block(`Unknown cell role "${marker.role}".`);
     decide(event, cell, marker.role);
+    log(cell, "audit.log", { at: new Date().toISOString(), tool, decision: "allow", ...summarize(String(tool), event.tool_input) });
     process.exit(0);
   } catch (err) {
     const reason = err instanceof Blocked ? err.message : `guard error (${err?.message ?? err}), blocking to be safe`;
-    if (cell) logBlock(cell, { at: new Date().toISOString(), tool: event.tool_name ?? null, input: event.tool_input ?? null, reason });
+    if (cell) {
+      const at = new Date().toISOString();
+      log(cell, "guard.log", { at, tool, input: event?.tool_input ?? null, reason });
+      log(cell, "audit.log", { at, tool, decision: "block", reason, ...summarize(String(tool), event?.tool_input) });
+    }
     process.stderr.write(`Blocked by the Coven isolation guard: ${reason}\n`);
     process.exit(2);
   }

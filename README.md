@@ -36,7 +36,8 @@ docs/        vision, architecture, design system, decisions, plans, compliance
 Requirements: Node 24, pnpm 10, [Kiro IDE and Kiro CLI](https://kiro.dev).
 
 ```bash
-pnpm test:guard      # isolation guard and agent profile tests
+pnpm test:guard      # isolation guard, agent profile and Day 1 script tests
+pnpm day1            # check that Kiro honours the cell design (needs kiro-cli)
 pnpm reskin:hex      # build games/hex/ from games/hearts/
 pnpm reskin:check    # fail if games/hex/ is out of date
 ```

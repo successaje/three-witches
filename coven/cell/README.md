@@ -9,7 +9,7 @@ This file is the contract for the summon script. Kiro builds that script; it has
 The product's claim is that three model families read the same text independently. If a witch can see another witch's code, the Hearts text while working on Hex, or the answer key, its findings are worthless. Hooks and permission rules in a shared workspace can only filter what an agent asks for. A cell removes everything it shouldn't see, then three layers guard the edge:
 
 1. **The cell itself.** It's created with `mkdtemp` under the system temp folder, never inside the repo or the home folder.
-2. **The isolation guard** (`.kiro/guard/isolation.mjs`, a PreToolUse hook in each profile). It blocks any tool call that reaches outside the cell, writes outside the agent's own folder, uses the web, MCP or sub-agents, or runs a shell program that isn't on its list. It fails closed and logs every block to `.kiro/guard.log`.
+2. **The isolation guard** (`.kiro/guard/isolation.mjs`, a PreToolUse hook in each profile). It blocks any tool call that reaches outside the cell, writes outside the agent's own folder, uses the web, MCP or sub-agents, or runs a shell program that isn't on its list. It fails closed and logs every block to `.kiro/guard.log`. It also writes one line per tool call, allowed or blocked, to `.kiro/audit.log`: the tool, the decision, and the command or the paths named, never file contents.
 3. **Kiro's command sandbox** (`.kiro/settings/sandbox.json`, plus `--sandbox` on the command line). It contains code the agent's own scripts run under `node`, which the guard can't inspect. Network is blocked, and the profile's `fs_read` deny rules (`~/**` and other cells) shape what sandboxed commands can see.
 
 ## Layout
@@ -50,7 +50,8 @@ The product's claim is that three model families read the same text independentl
 5. Start the agent with the cell as the working directory and a time limit:
    `kiro-cli chat --v3 --no-interactive --sandbox --trust-all-tools --agent witch-<letter> "<message>"`
    The profile pins the model. `--sandbox` makes the run fail rather than start without the sandbox. Check the trust flag's name against `kiro-cli chat --help`; inside a cell the guard and sandbox are the boundary, so tool prompts would only stall a headless run.
-6. Copy `engine/` back to `witches/<letter>/` in the repo, and `.kiro/guard.log` to `reports/guard/<letter>-<timestamp>.log`.
+   Remove `NODE_TEST_CONTEXT` from the environment you pass to `kiro-cli`. If the summon runs inside a `node --test` process, that variable reaches the witch's `npm test`, which then skips every file and still exits 0.
+6. Copy `engine/` back to `witches/<letter>/` in the repo, and `.kiro/guard.log` and `.kiro/audit.log` to `reports/guard/<letter>-<timestamp>.guard.log` and `.audit.log`.
 7. Delete the cell.
 
 ## Messages the summon script sends

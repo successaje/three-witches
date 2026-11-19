@@ -44,13 +44,15 @@ Disclose this in the write-up (D2). Kiro wrote everything not listed here.
 |---|---|
 | `.kiro/agents/*.json`, `.kiro/prompts/*.md` | Agent profiles and prompts |
 | `.kiro/steering/*.md` | Steering files |
-| `coven/scripts/isolation.mjs` and its tests, `coven/scripts/profiles.test.mjs` | Isolation guard and profile checks |
+| `coven/scripts/isolation.mjs` and its tests, `coven/scripts/profiles.test.mjs` | Isolation guard (with its audit log) and profile checks |
+| `coven/scripts/day1.mjs` and its tests | The Day 1 check script, which tests Kiro against the cell design |
+| `coven/ui/icons/` | The four Hex suit icons |
 | `coven/cell/` | Cell template and its contract |
 | `apps/tabletop/scripts/reskin-hex.mjs`, `apps/tabletop/games/hearts/grimoire.json` | Hex reskin script and draft Hearts Grimoire |
 | `apps/tabletop/games/wicks-and-wraiths/` | Original benchmark game: rulebook and Grimoire, drafted for the owner |
 | `apps/promo/stores/demo/`, `apps/promo/benchmark/demo-answer-key.md` | Demo store catalog, offers and Grimoire, and its answer key |
 | `docs/*` | Vision, architecture, design system, requirement seeds, plans, decisions |
-| `docs/design/` | Screenshots of a Claude-made design preview (sample data) and a description of each screen. The preview's code is not in the repo. |
+| `docs/design/` | Screenshots of a Claude-made design preview (sample data), a description of each screen, and the suit icon contact sheet. The preview's code is not in the repo. |
 | `README.md`, `LICENSE`, `.gitignore`, root `package.json` | Repo scaffolding |
 
 ## Scorecard, Nov 19 (plan only, nothing built)

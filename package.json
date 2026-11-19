@@ -8,6 +8,7 @@
   },
   "scripts": {
     "test:guard": "node --test 'coven/scripts/*.test.mjs'",
+    "day1": "node coven/scripts/day1.mjs",
     "reskin:hex": "node apps/tabletop/scripts/reskin-hex.mjs",
     "reskin:check": "node apps/tabletop/scripts/reskin-hex.mjs --check"
   }

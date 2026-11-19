@@ -7,7 +7,8 @@ Updated Thu Nov 19, 2026.
 The configuration, the guardrails and the plans are in place. No product code exists yet, by design: Kiro writes it (D2).
 
 **Done (Claude Code):**
-- **Kiro setup:** four agent profiles and their prompts, with the isolation guard and 16 passing tests. Five steering files.
+- **Kiro setup:** four agent profiles and their prompts, and five steering files. The isolation guard now keeps an audit log of every tool call. 24 tests pass.
+- **Day 1 checks scripted (D10):** `pnpm day1` builds a test cell, runs witch-a in it, and prints a pass/fail table for the boxes in the plan. Only two of them still need a look by hand.
 - **Cells:** the cell template and its contract.
 - **Design and plans:** the design system with checked contrast; the Kiro spec seeds; vision, architecture, decisions, plan and compliance docs.
 - **Benchmark tooling:** the Hex reskin script and the draft Hearts Grimoire.
@@ -16,6 +17,7 @@ The configuration, the guardrails and the plans are in place. No product code ex
   - The Promo demo store, Cobweb Corner: catalog, six offers, Grimoire and answer key.
   - Shared modelling conventions for the witches (D7).
 - **Design approved (D9):** an interactive preview of all six screens, reviewed by you. Its screenshots and per-screen behaviour notes are in `docs/design/` for Kiro to build to.
+- **Hex suit icons:** Moons, Bones, Candles and Hexes at 16, 20 and 24px in `coven/ui/icons/`.
 - **Research:** competitors and design references, summarised in the vision and design docs.
 
 **Waiting on you:**
@@ -30,7 +32,7 @@ The configuration, the guardrails and the plans are in place. No product code ex
 
 ## Next action
 
-Run the Day 1 checks in `docs/IMPLEMENTATION_PLAN.md`. Then create the coven-core spec in Kiro from `docs/PRODUCT_REQUIREMENTS.md` and run Requirements Analysis on it.
+Install Kiro CLI, sign in, and run `pnpm day1`. Record anything that fails in `docs/DECISIONS.md`. Then create the coven-core spec in Kiro from `docs/PRODUCT_REQUIREMENTS.md` and run Requirements Analysis on it.
 
 ## When the blind Hearts text arrives
 

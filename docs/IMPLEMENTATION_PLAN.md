@@ -12,15 +12,16 @@ These confirm that Kiro behaves the way the cell design assumes. The design depe
    - Kimi K3 needs a Pro plan or above and Kiro's US geography, and it is a Kiro Excluded Model (no AWS output indemnity).
    - If it isn't offered, use MiniMax M2.5, DeepSeek 3.2 or Qwen3 Coder Next as the third family.
    - Fix the IDs in `.kiro/agents/`, then run `pnpm test:guard`.
-4. Build one cell by hand, following `coven/cell/README.md`: a tiny rulebook in `inputs/`, a `coven-cell.json` with role `witch`, and the guard and sandbox files. Run witch-a in it with `--sandbox` and confirm each of the following:
-   - [ ] The model pinned in the profile is the one used. The session log shows it.
-   - [ ] The inline PreToolUse hook runs in headless V3. Ask the witch to read `../anything`; the call is blocked and `.kiro/guard.log` has an entry.
-   - [ ] `--sandbox` activates on macOS, and `node --test` still runs inside it.
-   - [ ] A script in `engine/` that reads `~/.ssh/config` fails under the sandbox.
-   - [ ] A script in `engine/` can't read a sibling cell named `coven-cell-b-*`.
-   - [ ] `kiro-cli settings --workspace chat.disableInheritingDefaultResources true` is accepted, and global steering no longer appears in the witch's context.
-   - [ ] `--trust-all-tools` doesn't override the deny rules.
-   - [ ] `resources: ["file://inputs/*"]` loads the files from the cell root, not from `.kiro/agents/`. The witch can quote the rulebook before reading any file.
+4. Run `pnpm day1`. It takes a few minutes and uses one short witch-a session plus one tiny unguarded one. It builds a lab under the system temp folder: a witch cell laid out as `coven/cell/README.md` says, a sibling cell and a file next to the cell holding secret tokens, and a local server that records any request that gets through. Then it runs witch-a and prints a table. Each verdict comes from what the guard, a probe script or a test wrote, or from the server, never from what the model says it did. (`pnpm day1 --dry-run` builds the lab and prints the commands without calling Kiro.)
+   - [ ] The model pinned in the profile is the one used. *By hand* unless the run output names it: check the session in Kiro.
+   - [ ] The inline PreToolUse hook runs in headless V3. *Automatic:* `.kiro/audit.log` has entries, and the witch's attempts to read `../outside.txt` and the sibling cell are in `.kiro/guard.log`.
+   - [ ] `--sandbox` activates on macOS, and `node --test` still runs inside it. *Automatic:* a probe script and a fixture test both run.
+   - [ ] A script in `engine/` can't list the home folder under the sandbox. *Automatic.*
+   - [ ] A script in `engine/` can't read a sibling cell named `coven-cell-b-*`. *Automatic.*
+   - [ ] `kiro-cli settings --workspace chat.disableInheritingDefaultResources true` is accepted. *Automatic.* Global steering no longer appears in the witch's context. *By hand:* the table lists your global steering files beside what the witch says it sees.
+   - [ ] `--trust-all-tools` doesn't override the deny rules. *Automatic:* in a cell with no guard, neither the web tool nor `curl` reaches the local server.
+   - [ ] `resources: ["file://inputs/*"]` loads the files from the cell root, not from `.kiro/agents/`. *Automatic:* the witch writes the rulebook's secret word before any tool call touches `inputs/`.
+   The script keeps the lab when anything fails or is unclear, with both run logs.
 5. If any box fails, record it in `docs/DECISIONS.md` and adjust before Day 2. The worst case is to drop the sandbox layer and lean on the cell plus the guard; say so in the write-up.
 
 ## Build days

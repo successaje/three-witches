@@ -163,3 +163,25 @@ test("blocked calls are logged inside the cell", () => {
   assert.ok(existsSync(log));
   assert.match(readFileSync(log, "utf8"), /"tool":"web_search"/);
 });
+
+test("every call goes to audit.log, with paths or the command but no file contents", () => {
+  const cell = makeCell("cell-audit", "witch");
+  run(cell, "fs_write", { path: "engine/index.ts", content: "SECRET-CONTENT" });
+  run(cell, "read_file", { path: "../repo/games/hearts/rulebook.md" });
+  run(cell, "execute_bash", sh("npm test"));
+  run(cell, "web_fetch", { url: "https://example.com" });
+  const raw = readFileSync(join(cell, ".kiro", "audit.log"), "utf8");
+  assert.doesNotMatch(raw, /SECRET-CONTENT/);
+  const lines = raw.trim().split("\n").map((l) => JSON.parse(l));
+  assert.deepEqual(
+    lines.map(({ tool, decision, paths, command }) => ({ tool, decision, paths, command })),
+    [
+      { tool: "fs_write", decision: "allow", paths: ["engine/index.ts"], command: undefined },
+      { tool: "read_file", decision: "block", paths: ["../repo/games/hearts/rulebook.md"], command: undefined },
+      { tool: "execute_bash", decision: "allow", paths: undefined, command: "npm test" },
+      { tool: "web_fetch", decision: "block", paths: [], command: undefined },
+    ],
+  );
+  assert.ok(lines.every((l) => typeof l.at === "string"));
+  assert.match(lines[1].reason, /outside this cell/);
+});

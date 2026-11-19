@@ -2,6 +2,23 @@
 
 Newest first. Each entry says what was decided, why, and what would change it.
 
+## D10. The Day 1 checks are a script, judged only on evidence (Nov 19)
+
+`pnpm day1` (`coven/scripts/day1.mjs`) replaces building a test cell by hand. A model's account of what it did is the weakest evidence there is, so no verdict rests on it. Each one comes from something the model can't write:
+- the guard's logs;
+- a probe script that records whether each read or request worked, never what it read;
+- a fixture test;
+- a local server that counts the requests that got through;
+- secret tokens that must not turn up anywhere.
+
+To support this, the guard now writes `.kiro/audit.log`: one line per tool call, with the decision and the command or paths, never file contents. The same log is evidence for the write-up, because it shows every call each witch made.
+
+Two checks stay manual: which model actually ran, and whether global steering reached the witch. The script prints what it can for both.
+
+To test the deny rules alone, the script runs one short session in a cell whose profile has no guard. The cell is in the temp folder, and the session is told to make two requests that should both be refused. This is the only time an agent runs without the guard.
+
+**Would change if:** Kiro exposes a session log with the model and the tool calls. Then read that instead.
+
 ## D9. The design direction is approved; screenshots are the target (Nov 19)
 
 The owner reviewed an interactive preview of all six screens in both themes and approved the look and feel. Claude Code made the preview with sample data. It stays outside the repo, so the app's UI code still comes from Kiro (D2). What enters the repo is the design intent:

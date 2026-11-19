@@ -2,6 +2,24 @@
 
 Claude Code reviews each milestone before the next one starts and records the results here. The newest entry goes first. A test is listed as passing only if it ran and passed.
 
+## Nov 19: Day 1 script, audit log, Hex suit icons
+
+**Verified:**
+- `pnpm test:guard`: 24 tests, 24 passing, 0 failing (Node 24.2.0, macOS). The 8 new tests cover:
+  - `audit.log` gets one line per call, allowed or blocked, with paths or the command and never file contents.
+  - The Day 1 lab cell follows the cell contract. The unguarded cell's profile differs only by having no hook.
+  - The messages sent to the witch carry none of the secret tokens.
+  - The guard copied into the lab blocks every escape the witch is asked to try.
+  - Without a sandbox, the probe reaches the home folder, the sibling cell, loopback and its "internet" target, and records none of what it read. So a refusal under the sandbox means something.
+  - The fixture test runs through the cell's own `npm test`.
+  - Verdicts: a simulated clean run passes every automatic check. A simulated bad run fails each of the ten checks it should, including leaks, open fences, overridden deny rules and a wrong secret word.
+- `pnpm day1 --dry-run` builds the lab and prints the five commands a real run sends. The test labs are deleted afterwards; no `coven-*` folders are left in the temp folder.
+- The Hex suit icons were checked on a contact sheet (`docs/design/hex-suits.png`): 16, 20, 24 and 48px, both themes, on cards at 22, 26 and 40px wide.
+
+**Found:** Node's test runner sets `NODE_TEST_CONTEXT` for the processes it starts. If a witch's `npm test` inherits it, the nested runner skips every test file and still exits 0, so an engine with failing tests would look green. The Day 1 script strips the variable, and the cell contract now tells the summon script to do the same.
+
+**Not verified yet:** the real `pnpm day1` run. It needs Kiro CLI, signed in.
+
 ## Nov 19: benchmark drafts
 
 **Verified:**
