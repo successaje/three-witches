@@ -4,6 +4,8 @@ Three Witches is a reading tool first. Its whole subject is the exact wording of
 
 The Halloween theme lives in colour, wording and a few small ornaments. It never makes the rules text harder to read.
 
+**Approved screens:** [`design/README.md`](design/README.md) has a screenshot of every screen, in both themes and at phone width, plus how each one behaves. The owner approved them on Nov 19, 2026 (D9). Build to them.
+
 ## Principles
 
 Each principle comes from a product that solved the same problem. The links say why.
@@ -38,6 +40,12 @@ Two themes: **Midnight** (dark, the default) and **Vellum** (light, for long rea
   --hidden: #E8A15A;      /* hidden ambiguity: all three made a choice */
   --cleansed: #9CCB8E;    /* resolved */
   --focus: #EDE4D3;
+  --felt: #18211F;        /* the card table */
+  --felt-line: #2A3632;
+  --card-face: #EFE7D6;   /* playing cards stay light in both themes */
+  --card-ink: #241E17;
+  --card-red: #B3261E;
+  --card-edge: #B9AD95;
 }
 [data-theme="vellum"] {
   --bg: #F4EEE2;
@@ -55,6 +63,12 @@ Two themes: **Midnight** (dark, the default) and **Vellum** (light, for long rea
   --hidden: #9A4F0B;
   --cleansed: #356E3B;
   --focus: #241E17;
+  --felt: #E3DAC6;
+  --felt-line: #CDBFA5;
+  --card-face: #FFFDF8;
+  --card-ink: #241E17;
+  --card-red: #B3261E;
+  --card-edge: #CFC3AC;
 }
 ```
 
@@ -145,6 +159,8 @@ These live in `coven/ui`, shared by both apps:
 
 Every interactive component has hover, focus-visible, active, disabled and loading states.
 
+**Cards** use the card tokens, so they look like physical cards on the felt in either theme. Sizes are 22px wide in hands, 26px in the legal-actions panel and 40px in the trick, always with a 1.42 aspect ratio. **Witch badges** are a filled circle in the witch colour holding the glyph, followed by the letter in that colour, and optionally the model family in `--text-faint`.
+
 ## States
 
 - **Empty:** never blank. With no rulebook loaded, offer the Hearts sample with one click.
@@ -157,7 +173,8 @@ Every interactive component has hover, focus-visible, active, disabled and loadi
 - **Durations:** 120ms for small changes, 200ms for state changes, 320ms for view changes.
 - **Easing:** `cubic-bezier(.2, .7, .2, 1)`, described as "ink settling".
 - **The signature move:** when a clause becomes cursed, its underline draws itself from left to right once. When it is cleansed, the underline fades and the ✓ appears. Replay steps slide the cards that changed, and nothing else.
-- **Reduced motion:** with `prefers-reduced-motion`, nothing draws or slides, and states swap instantly. Live counters never animate digits.
+- **Reduced motion:** with `prefers-reduced-motion`, nothing draws or slides, and states swap instantly. Live counters never animate digits. A trial shows its settled result, and the split opens directly on the split step instead of auto-playing the replay.
+- **Re-ranking:** when clusters change order, each row animates from its old position to its new one (FLIP, 260ms). Rows never jump.
 
 ## Accessibility
 

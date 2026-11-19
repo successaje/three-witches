@@ -2,6 +2,18 @@
 
 Newest first. Each entry says what was decided, why, and what would change it.
 
+## D9. The design direction is approved; screenshots are the target (Nov 19)
+
+The owner reviewed an interactive preview of all six screens in both themes and approved the look and feel. Claude Code made the preview with sample data. It stays outside the repo, so the app's UI code still comes from Kiro (D2). What enters the repo is the design intent:
+
+- the screenshots in `docs/design/screens/`;
+- a description of how each screen behaves, in `docs/design/README.md`;
+- the tokens and rules in `docs/DESIGN_SYSTEM.md`.
+
+The design steering loads all three for UI files.
+
+**Would change if:** the first Kiro-built screens show a gap the screenshots don't cover. Then update the design system first, and only then the screen.
+
 ## D8. Drafts of the original game and the demo store (Nov 19)
 
 Claude Code drafted both, at the owner's request:

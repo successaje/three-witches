@@ -50,6 +50,7 @@ Disclose this in the write-up (D2). Kiro wrote everything not listed here.
 | `apps/tabletop/games/wicks-and-wraiths/` | Original benchmark game: rulebook and Grimoire, drafted for the owner |
 | `apps/promo/stores/demo/`, `apps/promo/benchmark/demo-answer-key.md` | Demo store catalog, offers and Grimoire, and its answer key |
 | `docs/*` | Vision, architecture, design system, requirement seeds, plans, decisions |
+| `docs/design/` | Screenshots of a Claude-made design preview (sample data) and a description of each screen. The preview's code is not in the repo. |
 | `README.md`, `LICENSE`, `.gitignore`, root `package.json` | Repo scaffolding |
 
 ## Scorecard, Nov 19 (plan only, nothing built)

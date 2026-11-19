@@ -12,4 +12,8 @@ Before calling a screen done:
 - Check its empty, loading, error and partial states.
 - Tab through it with the keyboard.
 
+The approved screenshots are in `docs/design/screens/`. When building a screen, ask for its image to be attached to the chat. Its behaviour is described here:
+
+#[[file:docs/design/README.md]]
+
 #[[file:docs/DESIGN_SYSTEM.md]]

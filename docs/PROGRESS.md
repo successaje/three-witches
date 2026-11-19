@@ -15,6 +15,7 @@ The configuration, the guardrails and the plans are in place. No product code ex
   - The original game, Wicks and Wraiths: rulebook and Grimoire.
   - The Promo demo store, Cobweb Corner: catalog, six offers, Grimoire and answer key.
   - Shared modelling conventions for the witches (D7).
+- **Design approved (D9):** an interactive preview of all six screens, reviewed by you. Its screenshots and per-screen behaviour notes are in `docs/design/` for Kiro to build to.
 - **Research:** competitors and design references, summarised in the vision and design docs.
 
 **Waiting on you:**
