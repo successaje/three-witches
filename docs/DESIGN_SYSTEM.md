@@ -118,7 +118,16 @@ Keep the reading column to 62–70 characters. Use tabular numerals (`font-varia
 | Unreached | ○ in `--text-faint` | No witch ever cited this clause. |
 | Clean | none | No finding. Most text should look like this. |
 
-Hex suits need their own icons: Moon, Bone, Candle and Hex. Draw them as bespoke SVGs on a 24px grid with a 1.5px stroke, also exported at 16px and 20px. Standard suits use the Unicode symbols ♠ ♥ ♦ ♣.
+Hex suits have their own icons, in `coven/ui/icons/suit-<name>-<16|20|24>.svg`. They are drawn on a 24px grid with round caps and joins, and the stroke is 1.5px at every exported size. They use `currentColor`, so a card sets the colour. Each suit has its own silhouette, so the suits can be told apart without colour. Standard suits use the Unicode symbols ♠ ♥ ♦ ♣.
+
+| Hex suit | Replaces | Icon | Ink on a card |
+|---|---|---|---|
+| Moons | ♠ Spades | A crescent | `--card-ink` |
+| Bones | ♣ Clubs | A bone, on the diagonal | `--card-ink` |
+| Candles | ♦ Diamonds | A candle with its flame | `--card-red` |
+| Hexes | ♥ Hearts | A curse spiral | `--card-red` |
+
+Hexes is a spiral, not an eye, because an eye already means "show" or "hide" in an interface. The contact sheet in [`design/hex-suits.png`](design/hex-suits.png) shows each icon at 16, 20, 24 and 48px in both themes, and on cards at the hand, legal-actions and trick sizes.
 
 ## Layout
 
