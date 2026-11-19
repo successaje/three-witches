@@ -7,6 +7,7 @@ Checks a card-game rulebook for sentences that can be read two ways, before blin
 ## What's here now
 
 - `games/hearts/grimoire.json`: the draft Hearts Grimoire, the nouns only.
+- `games/wicks-and-wraiths/`: an original three-player lantern game, with its rulebook and Grimoire. It is the benchmark's third text.
 - `scripts/reskin-hex.mjs`: builds `games/hex/` from `games/hearts/`. It swaps every Hearts name (suits, the queen of spades, "shoot the moon") and fails if any survives or if a sentence or clause ID changes. Run it with `pnpm reskin:hex`, and use `pnpm reskin:check` in CI.
 
-The benchmark texts (casual Hearts, Hex, and an original game) are committed together, before any trial, once the blind Hearts text is ready.
+The casual Hearts text, Hex and the Hearts answer key are committed together before the first trial, once the blind Hearts text is ready.

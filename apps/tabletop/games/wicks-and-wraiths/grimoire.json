@@ -1,0 +1,33 @@
+{
+  "seats": {
+    "count": 3,
+    "numbering": "clockwise",
+    "simultaneousActions": "seatOrder"
+  },
+  "inputs": {
+    "deck": { "orderingOf": "deck" },
+    "dealer": { "oneOf": "seat" }
+  },
+  "components": {
+    "deck": {
+      "type": "cards",
+      "suits": ["amber", "crimson", "violet", "green"],
+      "ranks": ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "wraith"]
+    }
+  },
+  "zones": {
+    "hand": { "per": "seat", "holds": "card", "ordered": false },
+    "lane": { "per": "seat", "holds": "card", "ordered": true },
+    "path": { "per": "table", "holds": "card", "ordered": true },
+    "bonfire": { "per": "table", "holds": "card", "ordered": true }
+  },
+  "counters": {
+    "score": { "per": "seat", "type": "integer" }
+  },
+  "actions": {
+    "light": { "card": "card" },
+    "sendWraith": { "card": "card", "target": "seat" },
+    "feed": { "card": "card" },
+    "endTurn": {}
+  }
+}
