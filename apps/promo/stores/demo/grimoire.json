@@ -1,0 +1,34 @@
+{
+  "seats": {
+    "count": 1
+  },
+  "inputs": {
+    "cart": { "listOf": { "sku": "catalog.sku", "qty": "integer" } },
+    "codes": { "listOf": "code" },
+    "firstOrder": "boolean"
+  },
+  "components": {
+    "catalog": {
+      "type": "table",
+      "source": "catalog.csv",
+      "key": "sku",
+      "columns": {
+        "sku": "string",
+        "name": "string",
+        "category": ["costume", "accessory", "mask", "makeup", "candy", "decor", "pumpkin"],
+        "price": "money",
+        "unit_cost": "money"
+      }
+    },
+    "code": { "type": "names", "values": ["BOO10", "FIRSTFRIGHT"] }
+  },
+  "zones": {
+    "cart": { "per": "table", "holds": "line", "ordered": true }
+  },
+  "counters": {
+    "subtotal": { "per": "table", "type": "money" },
+    "discount": { "per": "table", "type": "money" },
+    "total": { "per": "table", "type": "money" }
+  },
+  "actions": {}
+}
