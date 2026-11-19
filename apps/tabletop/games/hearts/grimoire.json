@@ -1,0 +1,30 @@
+{
+  "seats": {
+    "count": 4,
+    "numbering": "clockwise",
+    "simultaneousActions": "seatOrder"
+  },
+  "inputs": {
+    "deals": { "listOf": { "orderingOf": "deck" } },
+    "startScores": { "perSeat": "integer", "default": 0 }
+  },
+  "components": {
+    "deck": {
+      "type": "cards",
+      "suits": ["clubs", "diamonds", "spades", "hearts"],
+      "ranks": ["2", "3", "4", "5", "6", "7", "8", "9", "10", "J", "Q", "K", "A"]
+    }
+  },
+  "zones": {
+    "hand": { "per": "seat", "holds": "card", "ordered": false },
+    "trick": { "per": "table", "holds": "seatCard", "ordered": true },
+    "won": { "per": "seat", "holds": "card", "ordered": false }
+  },
+  "counters": {
+    "score": { "per": "seat", "type": "integer" }
+  },
+  "actions": {
+    "pass": { "cards": { "listOf": "card", "count": 3 } },
+    "play": { "card": "card" }
+  }
+}
