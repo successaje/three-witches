@@ -16,6 +16,7 @@ Claude Code reviews each milestone before the next one starts and records the re
     - `sed -i` on inputs and a working directory outside the cell are refused.
   - Blocked calls are logged inside the cell.
   - The three witch profiles are identical except for name, model and sibling-cell denies; each runs the guard on every tool; none can reach the web, MCP, sub-agents or powers; Hecate has no shell.
+- A cell smoke test: Node 24 ran a witch-style TypeScript test via the cell's `npm test` (nested `**` glob, a type-only import from `inputs/contract.ts`, no dependencies), and the guard allowed the command.
 - `pnpm reskin:hex` followed by `pnpm reskin:check`: passes on the draft Hearts text. Edge cases were checked by hand: card symbols, queen nicknames, every verb form of "shoot the moon", a word that would leak ("heartbreak"), and stale output.
 - Palette: every text colour is at least 4.5:1 on every surface in both themes; `line-strong` is at least 3:1. The witch colours stay at least ΔE 25 apart under simulated protanopia, deuteranopia and tritanopia.
 

@@ -41,6 +41,8 @@ pnpm reskin:hex      # build games/hex/ from games/hearts/
 pnpm reskin:check    # fail if games/hex/ is out of date
 ```
 
+The two reskin commands need `games/hearts/rulebook.md`. It is committed together with the rest of the benchmark, before the first trial.
+
 To build the product with Kiro, start with the Day 1 checks in [docs/IMPLEMENTATION_PLAN.md](docs/IMPLEMENTATION_PLAN.md), then create the three specs from [docs/PRODUCT_REQUIREMENTS.md](docs/PRODUCT_REQUIREMENTS.md).
 
 ## Docs

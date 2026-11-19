@@ -20,6 +20,7 @@ These confirm that Kiro behaves the way the cell design assumes. The design depe
    - [ ] A script in `engine/` can't read a sibling cell named `coven-cell-b-*`.
    - [ ] `kiro-cli settings --workspace chat.disableInheritingDefaultResources true` is accepted, and global steering no longer appears in the witch's context.
    - [ ] `--trust-all-tools` doesn't override the deny rules.
+   - [ ] `resources: ["file://inputs/*"]` loads the files from the cell root, not from `.kiro/agents/`. The witch can quote the rulebook before reading any file.
 5. If any box fails, record it in `docs/DECISIONS.md` and adjust before Day 2. The worst case is to drop the sandbox layer and lean on the cell plus the guard; say so in the write-up.
 
 ## Build days

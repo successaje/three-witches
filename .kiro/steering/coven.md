@@ -22,6 +22,8 @@ export interface WitchEngine<S> {
 
 This file is copied into every witch cell, so keep it self-contained: no imports, with comments that a witch can read on their own.
 
+Each engine's entry point is `witches/<letter>/index.ts` (`engine/index.ts` inside the cell), with the engine as its default export. Engines import the contract as `../inputs/contract.ts`. When bundling with esbuild, alias that path to `coven/src/contract.ts`.
+
 ## Rules the harness enforces on every engine
 
 - All randomness comes from outside. The harness passes deck orders (or carts) into `setup`. An engine that calls `Math.random` or reads the clock fails conformance. How a witch deals from the deck order it receives is its own reading, so dealing differences are real findings.
