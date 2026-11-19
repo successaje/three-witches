@@ -1,0 +1,24 @@
+# Dependencies and builds
+node_modules/
+dist/
+build/
+coverage/
+.vite/
+*.tsbuildinfo
+
+# Secrets and local settings
+.env
+.env.*
+!.env.example
+
+# Test and tool output
+playwright-report/
+test-results/
+*.log
+
+# OS and editors
+.DS_Store
+.idea/
+.vscode/
+
+# Note: /.kiro is committed on purpose. Never add it here (Kiroween rules).

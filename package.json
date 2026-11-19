@@ -1,0 +1,14 @@
+{
+  "name": "three-witches",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.2.1",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "test:guard": "node --test 'coven/scripts/*.test.mjs'",
+    "reskin:hex": "node apps/tabletop/scripts/reskin-hex.mjs",
+    "reskin:check": "node apps/tabletop/scripts/reskin-hex.mjs --check"
+  }
+}
