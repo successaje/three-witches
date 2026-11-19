@@ -1,0 +1,69 @@
+# Hackathon compliance
+
+Source: [Kiroween 2026 official rules](https://kiroween.devpost.com/rules), read Nov 19, 2026. The rules win over anything here.
+
+## Hard requirements
+
+| Requirement (rules wording, shortened) | Status | Evidence or next step |
+|---|---|---|
+| A working software application "built using Kiro (IDE, CLI, Web, and/or Kiro Crew)". "Insufficient use of Kiro will result in disqualification." | Planned | Kiro writes the product code (D2). Specs, agents, hooks, steering, headless CLI, sandbox, powers and MCP are all part of the product (see `docs/ARCHITECTURE.md`). |
+| Newly created after Oct 30, 2026, 9:00 PT; disclose any pre-existing code. | OK | Repo created Nov 19, 2026. No pre-existing code. Third-party libraries are standard dependencies. |
+| Public repo with an open-source license, visible in GitHub's About section. | Partly | MIT `LICENSE` is committed. The repo is **private** until you choose to make it public, which must happen before you submit. |
+| `/.kiro` at the repo root, not in `.gitignore`. | OK | `.kiro/agents`, `.kiro/prompts` and `.kiro/steering` are committed. `.gitignore` doesn't mention `.kiro`. |
+| All source code, assets and instructions needed to run it. | Ongoing | README setup steps; each app gets its own README. |
+| A working URL, free to test through judging. | Planned | Gallery mode on static hosting. Access code (if live mode ships) goes in the private submission field. |
+| Demo video under 3 minutes, with no third-party trademarks or copyrighted music. | Planned | The script is in the build spec. Hearts is a traditional game, but keep publisher names and logos out of the video. Use original or licence-free music. |
+| A write-up on how Kiro was used: surfaces, custom agents, hooks, specs vs vibe coding, steering, MCP, powers. | Planned | See the evidence map below. |
+| Skeleton Crew: a template plus two apps in separate folders. | Planned | `coven/` is the template. `apps/tabletop/` and `apps/promo/` are the apps. |
+| Hackathon credits requested by Tue Dec 1, 12:00 PT. | **To do** | Request on Day 1. Approval takes up to 48 business hours. |
+
+## Bonus prizes
+
+- **Blog post:** published during the submission period on a third-party platform, saying it was written for Kiroween 2026.
+- **Social post:** must start with `#KiroweenHackathon26` and is judged partly on "original thoughts vs AI writing". Write it yourself.
+- **Best Kiro Crew App:** needs a separate public repo with a Crew app. That's out of scope unless the project is ahead on Dec 1.
+
+## Evidence map for the Kiro write-up
+
+| Prompt on the submission page | What we'll point to |
+|---|---|
+| IDE, CLI, Web, Crew | IDE for spec-driven building and in-spec property tests. Headless CLI V3 for every witch, citation test and Hecate run. |
+| Custom agents | `.kiro/agents/`: three witches pinned to three model families, plus Hecate. They are the product's engine, not helpers. |
+| Agent hooks | The inline PreToolUse isolation guard (tested, fails closed), plus hooks created during the build for tests after each task and for rulebook diffs. |
+| Spec-driven development | coven-core, tabletop and promo specs from `docs/PRODUCT_REQUIREMENTS.md`, with Requirements Analysis run first. Each witch writes its own reading of the rules. |
+| Steering | Always-on product, tech and structure; file-matched coven and design. Cells deliberately get no project steering (D3). |
+| MCP | A Cauldron MCP server for the builder's sessions: run_trial, list_clusters, get_replay, coverage. |
+| Powers | Coven packaged as a power, with summon and judge skills. |
+| Experimentation | The sandbox inside cells, cross-family model pinning, and Requirements Analysis compared with the product's own findings. |
+
+## What Claude Code wrote
+
+Disclose this in the write-up (D2). Kiro wrote everything not listed here.
+
+| Path | What it is |
+|---|---|
+| `.kiro/agents/*.json`, `.kiro/prompts/*.md` | Agent profiles and prompts |
+| `.kiro/steering/*.md` | Steering files |
+| `coven/scripts/isolation.mjs` and its tests, `coven/scripts/profiles.test.mjs` | Isolation guard and profile checks |
+| `coven/cell/` | Cell template and its contract |
+| `apps/tabletop/scripts/reskin-hex.mjs`, `apps/tabletop/games/hearts/grimoire.json` | Hex reskin script and draft Hearts Grimoire |
+| `docs/*` | Vision, architecture, design system, requirement seeds, plans, decisions |
+| `README.md`, `LICENSE`, `.gitignore`, root `package.json` | Repo scaffolding |
+
+## Scorecard, Nov 19 (plan only, nothing built)
+
+Equal weights, per the rules. These scores are honest: they judge a plan, not a product.
+
+| Criterion | Now | Why | What raises it most |
+|---|---|---|---|
+| Potential impact | 3/5 | Real, documented pain for designers and promo teams, but no user has tried it. | One real designer runs their rulebook through it before Dec 2. |
+| Technological implementation (Kiro) | 2/5 | The config is thoughtful, but no Kiro run has happened yet. | Pass the Day 1 checks; build through specs; show the guard log in the video. |
+| Design | 1/5 | A design system exists; no screens do. | The split screen and manuscript view built to the system, and screenshot-reviewed. |
+| Innovation | 4/5 | Disagreement between independent implementations as the product, executed rather than formalized. | Show a hidden ambiguity found through confessions, not only through splits. |
+| Presentation | 1/5 | No video or write-up yet. | Open the video on a real Hearts finding with the commit hash visible. |
+
+**Disqualification risks to watch:**
+- Insufficient Kiro use. The product code must come from Kiro.
+- Repo not public at submission.
+- Video over 3 minutes or containing trademarks.
+- Credits not requested in time.

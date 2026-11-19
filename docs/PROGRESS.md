@@ -1,0 +1,35 @@
+# Progress
+
+Updated Thu Nov 19, 2026.
+
+## Where things stand
+
+The configuration, the guardrails and the plans are in place. No product code exists yet, by design: Kiro writes it (D2).
+
+**Done (Claude Code):**
+- **Kiro setup:** four agent profiles and their prompts, with the isolation guard and 16 passing tests. Five steering files.
+- **Cells:** the cell template and its contract.
+- **Design and plans:** the design system with checked contrast; the Kiro spec seeds; vision, architecture, decisions, plan and compliance docs.
+- **Benchmark tooling:** the Hex reskin script and the draft Hearts Grimoire.
+- **Research:** competitors and design references, summarised in the vision and design docs.
+
+**Waiting on you:**
+
+| Item | Why it blocks | Needed by |
+|---|---|---|
+| Install Kiro IDE and CLI, and sign in | Every build step and every summon runs in Kiro | Fri Nov 20 |
+| Request hackathon credits | Credits fund the summons; approval takes up to 48 business hours | Fri Nov 20 (hard deadline Dec 1, 12:00 PT) |
+| The blind Hearts text, from someone who hasn't seen the list | It's the benchmark; it gets committed with Hex and the answer key before any trial | Fri Nov 20 |
+| Confirm the model IDs and Kimi K3 access | The witch profiles pin them | Fri Nov 20 |
+| Make the GitHub repo public | A rules requirement; it's private for now | Before you submit |
+
+## Next action
+
+Run the Day 1 checks in `docs/IMPLEMENTATION_PLAN.md`. Then create the coven-core spec in Kiro from `docs/PRODUCT_REQUIREMENTS.md` and run Requirements Analysis on it.
+
+## When the blind Hearts text arrives
+
+1. Add clause IDs (`{#c1}` …) at the end of each clause without changing any words, and save it as `apps/tabletop/games/hearts/rulebook.md`.
+2. Run `pnpm reskin:hex`. If the text uses "Hearts" as the game's name mid-sentence, add a reskin rule so it becomes "Hex", not "Hexes".
+3. Redo `apps/tabletop/benchmark/hearts-answer-key.md` for the new text.
+4. Remove the three draft paths from `.git/info/exclude`. Commit the rulebook, `games/hex/` and the answer key together, and note the commit hash for the video.
