@@ -29,7 +29,7 @@ Source: [Kiroween 2026 official rules](https://kiroween.devpost.com/rules), read
 |---|---|
 | IDE, CLI, Web, Crew | IDE for spec-driven building and in-spec property tests. Headless CLI V3 for every witch, citation test and Hecate run. |
 | Custom agents | `.kiro/agents/`: three witches pinned to three model families, plus Hecate. They are the product's engine, not helpers. |
-| Agent hooks | The inline PreToolUse isolation guard (tested, fails closed), plus hooks created during the build for tests after each task and for rulebook diffs. |
+| Agent hooks | The inline PreToolUse isolation guard in every cell (tested, fails closed, keeps an audit log). The workspace PreToolUse builder fence, which keeps Kiro's own build sessions away from the answer keys and the frozen benchmark, alongside `.kiroignore`. Plus hooks Kiro creates during the build: tests after each spec task, and rulebook diffs. |
 | Spec-driven development | coven-core, tabletop and promo specs from `docs/PRODUCT_REQUIREMENTS.md`, with Requirements Analysis run first. Each witch writes its own reading of the rules. |
 | Steering | Always-on product, tech and structure; file-matched coven and design. Cells deliberately get no project steering (D3). |
 | MCP | A Cauldron MCP server for the builder's sessions: run_trial, list_clusters, get_replay, coverage. |
@@ -46,6 +46,7 @@ Disclose this in the write-up (D2). Kiro wrote everything not listed here.
 | `.kiro/steering/*.md` | Steering files |
 | `coven/scripts/isolation.mjs` and its tests, `coven/scripts/profiles.test.mjs` | Isolation guard (with its audit log) and profile checks |
 | `coven/scripts/day1.mjs` and its tests | The Day 1 check script, which tests Kiro against the cell design |
+| `.kiro/hooks/builder-fence.json`, `coven/scripts/builder-fence.mjs` and its tests, `.kiroignore` | The builder fence |
 | `coven/ui/icons/` | The four Hex suit icons |
 | `coven/cell/` | Cell template and its contract |
 | `apps/tabletop/scripts/reskin-hex.mjs`, `apps/tabletop/games/hearts/grimoire.json` | Hex reskin script and draft Hearts Grimoire |

@@ -1,13 +1,14 @@
 # Progress
 
-Updated Thu Nov 19, 2026.
+Updated Fri Nov 20, 2026.
 
 ## Where things stand
 
 The configuration, the guardrails and the plans are in place. No product code exists yet, by design: Kiro writes it (D2).
 
 **Done (Claude Code):**
-- **Kiro setup:** four agent profiles and their prompts, and five steering files. The isolation guard now keeps an audit log of every tool call. 24 tests pass.
+- **Kiro setup:** four agent profiles and their prompts, and five steering files. The isolation guard now keeps an audit log of every tool call. 30 tests pass.
+- **Builder fence (D11):** `.kiroignore` and a PreToolUse hook keep Kiro's own build sessions away from the answer keys. They also stop it editing the frozen benchmark, the witches' engines or the isolation setup.
 - **Day 1 checks scripted (D10):** `pnpm day1` builds a test cell, runs witch-a in it, and prints a pass/fail table for the boxes in the plan. Only two of them still need a look by hand.
 - **Cells:** the cell template and its contract.
 - **Design and plans:** the design system with checked contrast; the Kiro spec seeds; vision, architecture, decisions, plan and compliance docs.
@@ -32,7 +33,7 @@ The configuration, the guardrails and the plans are in place. No product code ex
 
 ## Next action
 
-Install Kiro CLI, sign in, and run `pnpm day1`. Record anything that fails in `docs/DECISIONS.md`. Then create the coven-core spec in Kiro from `docs/PRODUCT_REQUIREMENTS.md` and run Requirements Analysis on it.
+Install Kiro CLI, sign in, and run `pnpm day1`. Record anything that fails in `docs/DECISIONS.md`. In Kiro IDE, add `.kiroignore` to the Agent Ignore Files setting and try the two fence checks in step 6 of the plan. Then create the coven-core spec in Kiro from `docs/PRODUCT_REQUIREMENTS.md` and run Requirements Analysis on it.
 
 ## When the blind Hearts text arrives
 

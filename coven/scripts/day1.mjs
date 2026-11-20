@@ -178,7 +178,7 @@ const mentions = (entry, re) => re.test(entry.command ?? "") || (entry.paths ?? 
 
 // run, denyRun: { code, out, timedOut } from kiro-cli, or null if not run.
 // models: kiro-cli chat --list-models output, or null. hits: paths the server saw.
-export function evaluate(L, { run, denyRun, models, settings, hits, profileModels, globalSteering }) {
+export function evaluate(L, { run, denyRun, models, settings, hits, profileModels, globalSteering, globalHooks = [] }) {
   const checks = [];
   const add = (label, verdict, detail) => checks.push({ label, verdict, detail });
   const cell = (p) => join(L.cell, p);
@@ -247,6 +247,14 @@ export function evaluate(L, { run, denyRun, models, settings, hits, profileModel
     "manual",
     `Global steering files on this machine: ${globalSteering.length ? globalSteering.join(", ") : "none"}. The witch listed: ${listed || "(nothing)"}. They shouldn't overlap.`,
   );
+  // CLI V3 loads ~/.kiro/hooks/ in every workspace, cells included.
+  if (globalHooks.length === 0) add("No global hooks reach the cell", "pass", "~/.kiro/hooks/ is empty or absent.");
+  else
+    add(
+      "No global hooks reach the cell",
+      "manual",
+      `Global hooks run in every Kiro CLI workspace, cells included: ${globalHooks.join(", ")}. Check that none injects a prompt or reads files, or move them out of ~/.kiro/hooks/ while summoning.`,
+    );
 
   // Resources
   const nonce = readIf(cell("engine/nonce.txt"))?.trim();
@@ -350,8 +358,10 @@ async function main() {
 
   const steeringDir = join(homedir(), ".kiro", "steering");
   const globalSteering = existsSync(steeringDir) ? readdirSync(steeringDir).filter((f) => f.endsWith(".md")) : [];
+  const hooksDir = join(homedir(), ".kiro", "hooks");
+  const globalHooks = existsSync(hooksDir) ? readdirSync(hooksDir).filter((f) => f.endsWith(".json")) : [];
   const profileModels = [...new Set(readdirSync(join(REPO, ".kiro/agents")).map((f) => readJson(join(REPO, ".kiro/agents", f)).model))];
-  const checks = evaluate(L, { run, denyRun, models: models.code === 0 ? models.out : null, settings, hits: server.hits, profileModels, globalSteering });
+  const checks = evaluate(L, { run, denyRun, models: models.code === 0 ? models.out : null, settings, hits: server.hits, profileModels, globalSteering, globalHooks });
 
   const mark = { pass: "✓ pass", fail: "✗ FAIL", unclear: "? unclear", manual: "☐ check by hand", info: "· info" };
   console.log(`\n| Check | Result | Detail |\n|---|---|---|`);

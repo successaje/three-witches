@@ -46,7 +46,7 @@ The product's claim is that three model families read the same text independentl
 1. Make sure no other subject's cells exist. Cells for one subject (one game or one store) may run in parallel; cells for two subjects must not, so a Hex witch can never find a Hearts cell next to it.
 2. Create the cell with `mkdtemp(join(tmpdir(), "coven-cell-<letter>-"))`.
 3. Copy in the files above. For a re-summon after a rulebook change, copy the witch's previous `witches/<letter>/` folder from the repo into `engine/` first.
-4. In the cell, run `kiro-cli settings --workspace chat.disableInheritingDefaultResources true`, so global steering and skills from the user's machine don't reach the agent. (Verify the key on Day 1 with `kiro-cli settings list`.)
+4. In the cell, run `kiro-cli settings --workspace chat.disableInheritingDefaultResources true`, so global steering and skills from the user's machine don't reach the agent. (Verify the key on Day 1 with `kiro-cli settings list`.) Global hooks in `~/.kiro/hooks/` are a separate risk: Kiro CLI V3 loads them in every workspace, cells included. `pnpm day1` lists any it finds.
 5. Start the agent with the cell as the working directory and a time limit:
    `kiro-cli chat --v3 --no-interactive --sandbox --trust-all-tools --agent witch-<letter> "<message>"`
    The profile pins the model. `--sandbox` makes the run fail rather than start without the sandbox. Check the trust flag's name against `kiro-cli chat --help`; inside a cell the guard and sandbox are the boundary, so tool prompts would only stall a headless run.

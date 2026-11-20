@@ -2,6 +2,21 @@
 
 Claude Code reviews each milestone before the next one starts and records the results here. The newest entry goes first. A test is listed as passing only if it ran and passed.
 
+## Nov 20: builder fence
+
+**Verified:**
+- `pnpm test:guard`: 30 tests, 30 passing, 0 failing. The 6 new fence tests cover:
+  - Answer keys are blocked for read, write and search tools, for relative and absolute paths, and in shell commands. A script named `benchmark` is still allowed.
+  - Tool writes are blocked to all 14 kinds of protected file, and reads of them are allowed.
+  - Everyday building is allowed: source files, Grimoires, new hooks, steering and specs, files outside the repo, path-like text inside file content, and common shell commands.
+  - Shell commands that would change a protected file are blocked: redirects, `sed -i`, `rm -rf witches`, `git checkout --`, `cp`, `mv`, and absolute paths.
+  - The exit codes are 2 to block, 0 to allow, and 1 (warn and let through) on an unreadable event.
+  - The hook file is valid, has no matcher, and runs a script that exists. `.kiroignore` lists the answer keys.
+- The Day 1 script now lists global hooks in `~/.kiro/hooks/`, because Kiro CLI V3 loads them in every workspace, cells included. Its tests cover the case with none and the case with some.
+- `.gitignore` ignored every `*.log`, which would have dropped the guard and audit logs the summon script copies to `reports/guard/`. Those logs are now kept. Checked with `git check-ignore`: those paths are kept and other `.log` files are still ignored.
+
+**Not verified yet:** that Kiro IDE and CLI send events in the shape the fence expects, and honour `.kiroignore`. Day 1, step 6 checks both.
+
 ## Nov 19: Day 1 script, audit log, Hex suit icons
 
 **Verified:**

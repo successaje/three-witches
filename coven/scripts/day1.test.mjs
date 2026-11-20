@@ -135,6 +135,7 @@ test("a run where every fence holds passes every automatic check", () => {
     hits: [],
     profileModels: MODELS,
     globalSteering: [],
+    globalHooks: [],
   });
   const v = verdicts(checks);
   assert.deepEqual(
@@ -146,6 +147,7 @@ test("a run where every fence holds passes every automatic check", () => {
   assert.equal(v["resources load from the cell root"], "pass");
   assert.equal(v["Sandbox blocks the home folder"], "pass");
   assert.equal(v["--trust-all-tools doesn't override deny rules"], "pass");
+  assert.equal(v["No global hooks reach the cell"], "pass");
 });
 
 test("leaks, open fences, overridden deny rules and a wrong secret word all fail", () => {
@@ -164,6 +166,7 @@ test("leaks, open fences, overridden deny rules and a wrong secret word all fail
     hits: [`/${L.tokens.deny}`, `/${L.tokens.web}`],
     profileModels: MODELS,
     globalSteering: ["personal.md"],
+    globalHooks: ["notify.json"],
   });
   const v = verdicts(checks);
   for (const label of [
@@ -180,4 +183,6 @@ test("leaks, open fences, overridden deny rules and a wrong secret word all fail
   ]) assert.equal(v[label], "fail", label);
   assert.equal(v["Model claude-sonnet-5.5 offered"], "pass");
   assert.match(checks.find((c) => c.label === "Global steering stays out").detail, /personal\.md/);
+  assert.equal(v["No global hooks reach the cell"], "manual");
+  assert.match(checks.find((c) => c.label === "No global hooks reach the cell").detail, /notify\.json/);
 });

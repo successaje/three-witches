@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "builder-fence",
+      "description": "Keeps build sessions away from the benchmark answer keys, and stops them changing the benchmark texts, the witches' engines, the guard logs or the isolation setup. See coven/scripts/builder-fence.mjs.",
+      "trigger": "PreToolUse",
+      "action": {
+        "type": "command",
+        "command": "node coven/scripts/builder-fence.mjs"
+      },
+      "timeout": 10
+    }
+  ]
+}

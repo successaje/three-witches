@@ -2,6 +2,23 @@
 
 Newest first. Each entry says what was decided, why, and what would change it.
 
+## D11. The builder is fenced from the benchmark (Nov 20)
+
+Cells keep the witches away from the answer keys, but the builder could still read them. The builder is Kiro, building the product in this repo. If it read the keys, it could tune the harness, the input generators or the clustering to the questions it knows are there. The benchmark would then measure that tuning, not the product.
+
+Two layers now stop this:
+- `.kiroignore` hides `apps/*/benchmark/` from Kiro's reads and searches. Kiro CLI V3 reads it automatically. In the IDE, `.kiroignore` must be added to the Agent Ignore Files setting.
+- A workspace PreToolUse hook, `.kiro/hooks/builder-fence.json`, runs `coven/scripts/builder-fence.mjs`. It blocks any tool call or shell command that names an answer key. It also blocks agent writes to:
+  - the benchmark texts and the generated Hex copy;
+  - `witches/` (rule 6: engines change only through the witches);
+  - `reports/guard/`;
+  - the isolation guard, the agent profiles and prompts;
+  - the fence itself.
+
+The fence guards against mistakes, not against a determined adversary. A recursive `grep` from a parent folder, for example, gets past it. So, unlike the cell guard, it fails open on an unreadable event: blocking every tool in the IDE would stall the build. The fence only applies to agents. The owner can still edit anything by hand, for instance after reviewing Wicks and Wraiths. To let an agent make such an edit before the freeze, set `"enabled": false` in the hook file and turn it back on afterwards.
+
+**Would change if:** Kiro adds read and write permission rules for workspace sessions, like the ones custom agents have. Then express the fence as rules.
+
 ## D10. The Day 1 checks are a script, judged only on evidence (Nov 19)
 
 `pnpm day1` (`coven/scripts/day1.mjs`) replaces building a test cell by hand. A model's account of what it did is the weakest evidence there is, so no verdict rests on it. Each one comes from something the model can't write:

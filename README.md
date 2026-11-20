@@ -18,6 +18,8 @@ Early. As of Nov 19, 2026, the repo holds the Kiro configuration, the isolation 
 
 Three engines only reveal ambiguity if they really were written independently. So every agent session runs in a **cell**: a temporary Kiro workspace holding only the rulebook, the Grimoire, the contract and that agent's own folder. A fail-closed guard and Kiro's sandbox keep the agent inside it. See [coven/cell/README.md](coven/cell/README.md).
 
+The builder is fenced too. Kiro's own build sessions can't read the benchmark answer keys, so the product can't be tuned to known answers. They also can't edit the benchmark texts, the witches' engines or the isolation setup. See [.kiroignore](.kiroignore) and [coven/scripts/builder-fence.mjs](coven/scripts/builder-fence.mjs).
+
 Two more checks catch what disagreement alone can't:
 - Witches must mark every decision the text didn't make as a `choice`. A clause where all three made a choice is flagged even when they agree.
 - **Hex** is the Hearts text with every Hearts word swapped out. It tests whether findings come from reading the text or from remembering the game.

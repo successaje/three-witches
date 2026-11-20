@@ -1,0 +1,13 @@
+# Files Kiro's agents may not read. Gitignore syntax.
+# In Kiro IDE, add ".kiroignore" to the Agent Ignore Files setting
+# (kiroAgent.agentIgnoreFiles). Kiro CLI V3 reads this file on its own.
+
+# Benchmark answer keys are for people only (product rule 7). A builder that
+# read them could tune the product to the known answers.
+# .kiro/hooks/builder-fence.json also blocks them for the shell and for writes.
+apps/*/benchmark/
+
+# Secrets
+.env
+.env.*
+!.env.example

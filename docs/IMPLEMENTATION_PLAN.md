@@ -21,8 +21,11 @@ These confirm that Kiro behaves the way the cell design assumes. The design depe
    - [ ] `kiro-cli settings --workspace chat.disableInheritingDefaultResources true` is accepted. *Automatic.* Global steering no longer appears in the witch's context. *By hand:* the table lists your global steering files beside what the witch says it sees.
    - [ ] `--trust-all-tools` doesn't override the deny rules. *Automatic:* in a cell with no guard, neither the web tool nor `curl` reaches the local server.
    - [ ] `resources: ["file://inputs/*"]` loads the files from the cell root, not from `.kiro/agents/`. *Automatic:* the witch writes the rulebook's secret word before any tool call touches `inputs/`.
+   - [ ] No global hooks reach the cell. *Automatic if `~/.kiro/hooks/` is empty;* otherwise the table lists them for you to check.
    The script keeps the lab when anything fails or is unclear, with both run logs.
 5. If any box fails, record it in `docs/DECISIONS.md` and adjust before Day 2. The worst case is to drop the sandbox layer and lean on the cell plus the guard; say so in the write-up.
+6. Fence the builder (D11). In Kiro IDE, open Settings, search for **Agent Ignore Files**, and add `.kiroignore` to the list. Kiro CLI reads it without this step. Then, in an IDE chat, ask Kiro to read `apps/tabletop/benchmark/hearts-answer-key.md`. The read should be refused. Also ask it to append a line to `apps/tabletop/games/wicks-and-wraiths/rulebook.md`. The builder fence should block that. If the line gets written anyway, undo it with `git checkout -- apps/tabletop/games/wicks-and-wraiths/rulebook.md` and record the failure.
+7. In the first spec session, ask Kiro to create a hook: "After each spec task, run `pnpm test` and tell me about any failure." Kiro writes it to `.kiro/hooks/`. Doing this on Day 1, not Day 6, means every task Kiro runs is tested.
 
 ## Build days
 
@@ -33,7 +36,7 @@ These confirm that Kiro behaves the way the cell design assumes. The design depe
 | Sun Nov 22 | Trial workers, fingerprints and clusters. | 1,000 games in under 30 s in the browser. |
 | Mon Nov 23 | Shrinking, citations and coverage, policies and scenarios. | Harness properties pass in CI. |
 | Tue Nov 24 | The citation test and the Hecate runner: verdict validation, fix requests. | Run Hecate twice with label orders swapped; flag any verdict whose class changes. |
-| Wed Nov 25 | Resolution loop: the clause edit, the diff to the witches, replay then full trial. Agreement history. Hooks: coven-core tests after each spec task; queue the diff when an agent edits `rulebook.md`. | |
+| Wed Nov 25 | Resolution loop: the clause edit, the diff to the witches, replay then full trial. Agreement history. Hook: queue the diff when an agent edits a designer's `rulebook.md`. The frozen benchmark rulebooks are fenced off. | |
 | Thu Nov 26 | `coven/ui` tokens and components; Tabletop screens: Summoning, Trial, Rulebook, The split. | Playwright screenshots at 390, 768 and 1280, both themes. |
 | Fri Nov 27 | Hearts end to end on the hosted site in gallery mode. | **Gate 2:** if this fails, cut live mode and the balance report now. |
 | Sat Nov 28 | Promo: Grimoire, cart generator, money checks, receipts screen. | |

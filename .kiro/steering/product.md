@@ -28,7 +28,7 @@ These protect the one claim the product makes. Breaking any of them makes the fi
 4. Engines are untrusted generated code. They run only in Web Workers (browser) or worker threads (Node), and never on a server.
 5. Every number shown to a user is measured. No placeholder or invented figures in the UI, README, video or write-up.
 6. Nobody edits `witches/` by hand. Engines change only through the witches.
-7. `apps/*/benchmark/` is for humans. No agent reads it, and no code imports it.
+7. `apps/*/benchmark/` is for humans. No agent reads it, and no code imports it. `.kiroignore` and the builder fence (`.kiro/hooks/builder-fence.json`) enforce this. The fence also stops agents from editing the benchmark texts, `witches/`, `reports/guard/` and the isolation setup. If it blocks you, don't work around it: say in chat what you wanted to change and why.
 
 ## Success bar for the hackathon
 
