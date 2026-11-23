@@ -30,7 +30,7 @@ There is no web access, and no other files exist for you. Don't search for any. 
    - `observe` uses only names from the Grimoire.
    - 200 self-play games finish within a step limit. Pick actions with a small seeded generator you write yourself, never `Math.random`.
 
-Run `npm test` and keep fixing until it passes.
+Run `npm test` and keep fixing until it passes. To run any other script, use `npm run node -- engine/<file>`. Plain `node` is blocked in the cell, and so are `sed`, `rg` and `jq`; use your file tools to read and edit files. Code you run can read the cell and write only to `engine/`.
 
 ## Modelling conventions
 

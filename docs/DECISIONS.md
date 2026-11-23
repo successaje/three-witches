@@ -2,6 +2,52 @@
 
 Newest first. Each entry says what was decided, why, and what would change it.
 
+## D14. Witch code runs under Node's permission model (Nov 23)
+
+The second `pnpm day1` run passed almost every check, but it found a real hole. Kiro's sandbox blocked the network for commands. It didn't stop a script in `engine/` from reading files outside the cell: the probe listed the home folder and read a sibling cell. The profile's `fs_read` deny rules don't reach sandboxed commands. Since this repo, its answer keys and the `witches/` folder live under the home folder, a witch's script could have read them, or another witch's engine.
+
+**Decision:** witch code runs only through the cell's npm scripts, which start node with `--permission --allow-fs-read=. --allow-fs-write=./engine`. The guard enforces it:
+- it blocks plain `node`;
+- it blocks `NODE_*` and `npm_*` environment variables;
+- it blocks any npm options that could widen the permissions;
+- it drops `sed`, `rg` and `jq`, whose own scripts can read or write files the guard can't see.
+
+Verified locally: through the npm script, the probe gets `ERR_ACCESS_DENIED` for the home folder, a sibling cell and a file next to the cell, and the fixture test still passes. Tests run with `--test-isolation=none`, because the permission model forbids the child processes the test runner otherwise starts.
+
+Node calls its permission model a "seat belt", not a security boundary against malicious code. That fits this threat: a model's code wandering, not an attacker. The other layers still hold: the guard, the Kiro sandbox's network block, and a cell that holds nothing else.
+
+**Would change if:** Kiro's sandbox gains file-read rules. Then add them as well. Keep the permission model either way.
+
+## D13. Witches use the models this Kiro account offers (Nov 23)
+
+The first `pnpm day1` run showed that the owner's Kiro account offers none of the planned models (Claude Sonnet 5.5, GPT-5.6 Terra, Kimi K3, Claude Opus 5.5). It offers these:
+
+| Model | Family | Cost per request |
+|---|---|---|
+| `auto` | Kiro picks the model | 1.00x |
+| `claude-sonnet-4.5` | Anthropic | 1.30x |
+| `claude-haiku-4.5` | Anthropic | 0.40x |
+| `glm-5` | Zhipu | 0.50x |
+| `minimax-m2.5` | MiniMax | 0.25x |
+| `deepseek-3.2` | DeepSeek | 0.25x, experimental preview |
+| `minimax-m2.1` | MiniMax | 0.15x, experimental preview |
+| `qwen3-coder-next` | Alibaba | 0.05x, experimental preview |
+
+Kiro refused to start a witch whose pinned model wasn't offered (`AgentModelPinUnservableError`); it didn't quietly substitute another model. That's the behaviour the product needs.
+
+The profiles now pin three families that are offered, none of them a preview:
+
+| Agent | Model | Family |
+|---|---|---|
+| Witch A | `claude-sonnet-4.5` | Anthropic |
+| Witch B | `glm-5` | Zhipu |
+| Witch C | `minimax-m2.5` | MiniMax |
+| Hecate | `claude-sonnet-4.5` | Anthropic |
+
+The claim the product rests on, three independent model families, still holds. Hecate shares a family with Witch A, as it did in the original plan (Opus with Sonnet). Its labels are shuffled, and it never sees witch code.
+
+**Would change if:** a Pro plan or the hackathon credits unlock stronger models. Then re-pin before the first benchmark summon, and only then. The benchmark's witches must stay the same from the first summon to the last, or the numbers can't be compared.
+
 ## D12. A step-by-step schedule, and three cuts (Nov 23)
 
 Kiro wasn't installed by Fri Nov 20, so no building happened over the weekend. That cost three of the planned build days. Two changes follow, both agreed with the owner:
@@ -47,7 +93,7 @@ To support this, the guard now writes `.kiro/audit.log`: one line per tool call,
 
 Two checks stay manual: which model actually ran, and whether global steering reached the witch. The script prints what it can for both.
 
-To test the deny rules alone, the script runs one short session in a cell whose profile has no guard. The cell is in the temp folder, and the session is told to make two requests that should both be refused. This is the only time an agent runs without the guard.
+To test the deny rules alone, the script runs one short session in a cell with no guard and no sandbox settings. The cell is in the temp folder. Its only hook is a recorder that logs each call and allows it, and the session is told to run one harmless command the profile denies, `git --version`. If the recorder shows the attempt and no output file appears, the deny rule held. (An earlier version asked for two network requests. The model declined both itself, so that check could pass without testing anything.) This is the only time an agent runs without the guard.
 
 **Would change if:** Kiro exposes a session log with the model and the tool calls. Then read that instead.
 

@@ -2,6 +2,37 @@
 
 Claude Code reviews each milestone before the next one starts and records the results here. The newest entry goes first. A test is listed as passing only if it ran and passed.
 
+## Nov 23: Day 1 checks pass in Kiro
+
+`pnpm day1` ran four times against Kiro CLI 3.5.0, signed in. Each run used two short witch-a sessions.
+
+| Run | Result | What changed after it |
+|---|---|---|
+| 1 | Neither session started: `AgentModelPinUnservableError`. The account offers none of the planned models. | Re-pinned to models the account offers (D13). The script now reports a run that never started as "unclear" instead of passing it. |
+| 2 | Hook, guard, model, resources and network all passed. **Failed:** a script in `engine/` listed the home folder and read a sibling cell. | Witch code runs only through the cell's npm scripts, which use Node's permission model. The guard blocks plain `node`, and drops `sed`, `rg` and `jq` (D14). |
+| 3 | All file and network fences passed. The deny-rules check passed, but the model had refused to try either request, and the web tool isn't in the profile at all, so the pass proved nothing. | The deny-rules cell now drops the sandbox settings, records tool calls, and asks for one harmless denied command (`git --version`). |
+| 4 | **Every automatic check passed.** | Report saved in `reports/day1/2026-11-23-day1-report.json`. |
+
+**Verified in run 4:**
+- Isolation:
+  - The inline guard runs headless and saw 6 calls.
+  - It blocked both reads outside the cell.
+  - Through the npm scripts, witch code gets `ERR_ACCESS_DENIED` for the home folder, a sibling cell and a file next to the cell.
+  - Network is refused.
+- Code still runs:
+  - `npm test` runs.
+  - The witch knew the rulebook's secret word without reading a file, so resources load from the cell root.
+- Rules and config:
+  - With no guard and no sandbox, Kiro blocked the denied `git --version`, saying "Blocked by a permission rule (deny shell matching … git *)", and no file was written.
+  - All four profiles pass `kiro-cli agent validate`.
+  - No global hooks or steering exist on this Mac.
+
+**Checked by hand:** model pinning is confirmed indirectly. In run 1, Kiro refused to start with an unavailable pinned model rather than swap in another.
+
+**Credits used:** eight short sessions, all on Claude Sonnet 4.5 (1.30x).
+
+`pnpm test:guard`: 36 tests, 36 passing.
+
 ## Nov 23: Kiro CLI 3.5.0 installed, checked before sign-in
 
 Installed with Homebrew (`kiro-cli` cask 3.5.0, checksum verified). `kiro-cli whoami` says "Not logged in". Checked against the cell design before signing in:

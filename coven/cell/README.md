@@ -6,11 +6,12 @@ This file is the contract for the summon script. Kiro builds that script; it has
 
 ## Why cells
 
-The product's claim is that three model families read the same text independently. If a witch can see another witch's code, the Hearts text while working on Hex, or the answer key, its findings are worthless. Hooks and permission rules in a shared workspace can only filter what an agent asks for. A cell removes everything it shouldn't see, then three layers guard the edge:
+The product's claim is that three model families read the same text independently. If a witch can see another witch's code, the Hearts text while working on Hex, or the answer key, its findings are worthless. Hooks and permission rules in a shared workspace can only filter what an agent asks for. A cell removes everything it shouldn't see, then three more layers guard the edge:
 
 1. **The cell itself.** It's created with `mkdtemp` under the system temp folder, never inside the repo or the home folder.
 2. **The isolation guard** (`.kiro/guard/isolation.mjs`, a PreToolUse hook in each profile). It blocks any tool call that reaches outside the cell, writes outside the agent's own folder, uses the web, MCP or sub-agents, or runs a shell program that isn't on its list. It fails closed and logs every block to `.kiro/guard.log`. It also writes one line per tool call, allowed or blocked, to `.kiro/audit.log`: the tool, the decision, and the command or the paths named, never file contents.
-3. **Kiro's command sandbox** (`.kiro/settings/sandbox.json`, plus `--sandbox` on the command line). It contains code the agent's own scripts run under `node`, which the guard can't inspect. Network is blocked, and the profile's `fs_read` deny rules (`~/**` and other cells) shape what sandboxed commands can see.
+3. **Kiro's command sandbox** (`.kiro/settings/sandbox.json`, plus `--sandbox` on the command line). It blocks the network for every command the agent runs. It does **not** limit file reads. Day 1 (Nov 23) showed that a sandboxed script could list the home folder and read a sibling cell, despite the profile's `fs_read` deny rules.
+4. **Node's permission model.** Code the agent writes runs only through the cell's own npm scripts: `npm test`, and `npm run node -- engine/<file>`. Both start node with `--permission --allow-fs-read=. --allow-fs-write=./engine`, so that code can read the cell and write only `engine/`. The guard blocks plain `node`, `NODE_*` and `npm_*` variables, extra npm options, and `sed`, `rg` and `jq`, whose scripts could read or write files the guard can't see. The agent can't edit `package.json`. Tests run with `--test-isolation=none`, because the permission model forbids the child processes the test runner otherwise starts.
 
 ## Layout
 

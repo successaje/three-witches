@@ -21,15 +21,24 @@ import { homedir } from "node:os";
 const WRITABLE = { witch: ["engine"], hecate: ["out"] };
 
 // Shell programs a cell may run. Anything else is blocked.
+// Not here on purpose: sed (its r and w commands read and write any file, and the
+// guard can't see inside a sed script), rg (--pre runs a program on each file)
+// and jq (-L and import read files the guard can't see). The file tools do
+// their jobs.
 const PROGRAMS = new Set([
-  "node", "npm", "ls", "cat", "head", "tail", "wc", "grep", "rg", "find", "sed",
+  "node", "npm", "ls", "cat", "head", "tail", "wc", "grep", "find",
   "sort", "uniq", "diff", "cut", "tr", "mkdir", "touch", "cp", "mv", "rm",
-  "echo", "printf", "pwd", "true", "false", "test", "[", "cd", "jq",
+  "echo", "printf", "pwd", "true", "false", "test", "[", "cd",
 ]);
 const WRITE_PROGRAMS = new Set(["mkdir", "touch", "rm"]);
 const NO_PATH_PROGRAMS = new Set(["echo", "printf", "pwd", "true", "false"]);
-const NODE_CODE_FLAGS = /^(-e|--eval|-p|--print|--input-type)(=|$)/;
 const FIND_ACTION_FLAGS = new Set(["-exec", "-execdir", "-ok", "-okdir", "-delete", "-fprint", "-fprintf", "-fls"]);
+// Kiro's sandbox blocks the network but not file reads (Day 1, Nov 23). So code a
+// witch writes runs only through the cell's npm scripts, which start node with its
+// permission model: read the cell, write engine/, nothing else.
+const RUN_SCRIPT = 'Run tests with "npm test" and any other script with "npm run node -- engine/<file>". Plain node isn\'t allowed in a cell, because the npm scripts are what keep your code inside it.';
+// Environment variables that would change how node or npm run.
+const RUNTIME_ENV = /^(NODE_|NPM_)/i;
 
 const HARMLESS_TOOLS = /^(introspect|tool_search|todo_list|todo|thinking|think)$/;
 const SHELL_TOOLS = /^(execute_bash|execute_pwsh|execute_cmd|shell|bash)$/;
@@ -195,7 +204,10 @@ function checkShell(input, policy, cell) {
       if (m[2] === "<") policy.read(target, cwd);
       else policy.write(target, cwd);
     }
-    while (args.length && /^[A-Za-z_][A-Za-z0-9_]*=/.test(args[0])) args.shift();
+    while (args.length && /^[A-Za-z_][A-Za-z0-9_]*=/.test(args[0])) {
+      const name = args.shift().split("=")[0];
+      if (RUNTIME_ENV.test(name)) block(`Setting ${name} isn't allowed in a cell. ${RUN_SCRIPT}`);
+    }
     if (!args.length) continue;
     const [prog, ...rest] = args;
     if (prog.includes("/")) block(`Run programs by name, not by path: "${prog}".`);
@@ -205,38 +217,45 @@ function checkShell(input, policy, cell) {
       cwd = policy.read(rest[0] ?? cell, cwd);
       continue;
     }
-    if (prog === "npm" && !(["test", "t"].includes(rest[0]) || (rest[0] === "run" && rest[1]))) {
-      block('Only "npm test" and "npm run <script>" are allowed in a cell.');
-    }
     if (prog === "node") {
-      if (rest.some((a) => NODE_CODE_FLAGS.test(a))) {
-        block("Inline code (node -e, -p, --eval) isn't allowed. Write a file in engine/ and run it.");
-      }
-      if (!rest.some((a) => !a.startsWith("-") || /^--(test|version|help)$/.test(a) || a === "-v")) {
-        block("Give node a script file or --test.");
-      }
+      if (rest.length === 1 && /^(--version|-v|--help|-h)$/.test(rest[0])) continue;
+      block(RUN_SCRIPT);
+    }
+    if (prog === "npm") {
+      checkNpm(rest, policy, cwd);
+      continue;
     }
     if (prog === "find" && rest.some((a) => FIND_ACTION_FLAGS.has(a))) block("find can only list files in a cell.");
-    if (prog === "npm") continue; // "test" and script names are not paths
     for (const a of rest.filter((x) => /^--?[^=]+=/.test(x))) {
       const v = a.slice(a.indexOf("=") + 1);
       if (looksLikePath(v)) policy.read(v, cwd);
     }
-    const sedInPlace = prog === "sed" && rest.some((a) => /^(-i|--in-place)/.test(a));
-    const sedScriptInFlag = prog === "sed" && rest.some((a) => /^(-e|--expression|-f|--file)/.test(a));
     const operands = rest.filter((a) => !a.startsWith("-"));
     operands.forEach((a, idx) => {
       const isLast = idx === operands.length - 1;
-      const isSedFile = sedInPlace && (sedScriptInFlag || idx > 0);
       const writes =
         WRITE_PROGRAMS.has(prog) ||
         ((prog === "cp" || prog === "mv") && isLast) ||
-        (prog === "mv" && !isLast) || // moving a file also removes it from where it was
-        isSedFile;
+        (prog === "mv" && !isLast); // moving a file also removes it from where it was
       if (writes) policy.write(a, cwd);
       else policy.read(a, cwd);
     });
   }
+}
+
+// npm runs only the cell's own package.json scripts, which the agent can't edit,
+// and takes no options, so nothing can widen node's permissions. The one
+// argument allowed is the file for "npm run node -- <file>"; anything after the
+// file reaches the script, not node.
+function checkNpm(rest, policy, cwd) {
+  const [sub, ...more] = rest;
+  if ((sub === "test" || sub === "t") && more.length === 0) return;
+  if (sub === "run" && more.length === 1 && more[0] !== "node") return;
+  if (sub === "run" && more[0] === "node" && more[1] === "--" && more[2] && !more[2].startsWith("-")) {
+    policy.read(more[2], cwd);
+    return;
+  }
+  block(`Only "npm test", "npm run <script>" and "npm run node -- <file>" are allowed in a cell, with no other options. ${RUN_SCRIPT}`);
 }
 
 // What the audit log records about a call: the command, or the paths it names.

@@ -1,7 +1,7 @@
 {
   "name": "witch-a",
   "description": "Witch A (Anthropic). Builds a game engine from a rulebook, alone, inside a Coven cell. Start it only through the summon script.",
-  "model": "claude-sonnet-5.5",
+  "model": "claude-sonnet-4.5",
   "prompt": "file://../prompts/witch.md",
   "tools": [
     "read",
@@ -57,7 +57,7 @@
       {
         "capability": "shell",
         "match": [
-          "node *",
+          "node --version",
           "npm test*",
           "npm run *",
           "ls*",
@@ -67,7 +67,6 @@
           "wc *",
           "grep *",
           "find *",
-          "sed *",
           "diff *",
           "mkdir *",
           "touch *",
@@ -96,7 +95,11 @@
           "sh *",
           "zsh *",
           "python*",
-          "open *"
+          "open *",
+          "node -e*",
+          "sed *",
+          "rg *",
+          "jq *"
         ],
         "effect": "deny"
       },

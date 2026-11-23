@@ -103,21 +103,44 @@ test("web, MCP, sub-agents and unknown tools are off", () => {
 
 test("shell: allowed day-to-day commands", () => {
   for (const c of [
-    "node --test engine/",
     "npm test",
-    "npm run selfplay",
+    "npm t",
+    "npm run test",
+    "npm run node -- engine/selfplay.mjs",
+    "npm run node -- engine/selfplay.mjs --games 200 > engine/out.json",
+    "cd engine && npm test",
     "ls engine",
     "cat inputs/rulebook.md | grep -n trick",
     "mkdir -p engine/src && touch engine/src/index.ts",
     "echo done > engine/log.txt 2>&1",
     "echo '$HOME stays literal in single quotes'",
-    "node engine/selfplay.mjs > engine/out.json",
-    "cd engine && node --test",
     "find engine -name '*.ts'",
-    "sed -i 's/a/b/' engine/index.ts",
     "cp inputs/rulebook.md engine/notes.md",
+    "DEBUG=1 npm test",
     "node --version",
   ]) allows(witchCell, "execute_bash", sh(c));
+});
+
+test("shell: witch code runs only through the cell's npm scripts", () => {
+  const cases = [
+    ["node engine/selfplay.mjs", /npm run node --/],
+    ["node --test engine/", /npm run node --/],
+    ["node --permission --allow-fs-read=* engine/x.mjs", /npm run node --/],
+    ["NODE_OPTIONS=--allow-fs-read=* npm test", /Setting NODE_OPTIONS/],
+    ["npm_config_node_options=--x npm test", /Setting npm_config_node_options/],
+    ["npm test -- --allow-fs-read=*", /no other options/],
+    ["npm run node -- --allow-fs-read=* engine/x.mjs", /no other options/],
+    ["npm run node engine/x.mjs", /no other options/],
+    ["npm run node -- ../repo/x.mjs", /outside this cell/],
+    ["npm exec left-pad", /no other options/],
+  ];
+  for (const [c, why] of cases) blocks(witchCell, "execute_bash", sh(c), why);
+});
+
+test("shell: programs that read or write files the guard can't see are gone", () => {
+  for (const c of ["sed 'r /etc/passwd' engine/a.ts", "sed -n 1,5p inputs/rulebook.md", "rg --pre=sh x engine", "jq -L/etc . engine/a.json"]) {
+    blocks(witchCell, "execute_bash", sh(c), /isn't available in a cell/);
+  }
 });
 
 test("shell: escapes and dangerous programs", () => {
@@ -133,8 +156,8 @@ test("shell: escapes and dangerous programs", () => {
     ["curl https://example.com", /"curl" isn't available/],
     ["bash -c 'cat /etc/hosts'", /"bash" isn't available/],
     ["/bin/cat inputs/rulebook.md", /by name, not by path/],
-    ["node -e \"require('fs').readFileSync('/etc/hosts')\"", /Inline code/],
-    ["node", /script file or --test/],
+    ["node -e \"require('fs').readFileSync('/etc/hosts')\"", /npm run node --/],
+    ["node", /npm run node --/],
     ["npm install left-pad", /Only "npm test"/],
     ["find . -name x -exec cat {} ;", /find can only list/],
     ["echo x > inputs/rulebook.md", /isn't writable/],
@@ -144,7 +167,7 @@ test("shell: escapes and dangerous programs", () => {
     ["cat < ../repo/games/hearts/rulebook.md", /outside this cell/],
     ["rm inputs/rulebook.md", /isn't writable/],
     ["mv inputs/rulebook.md engine/x", /isn't writable/],
-    ["sed -i -e 's/a/b/' inputs/rulebook.md", /isn't writable/],
+    ["rm -r inputs", /isn't writable/],
     ["ls; cat /etc/passwd", /outside this cell/],
     ["true && kiro-cli chat", /"kiro-cli" isn't available/],
     ["echo 'unclosed", /unbalanced quotes/],

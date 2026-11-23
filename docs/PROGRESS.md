@@ -4,10 +4,11 @@ Updated Mon Nov 23, 2026.
 
 ## Where things stand
 
-The configuration, the guardrails and the plans are in place. No product code exists yet, by design: Kiro writes it (D2). Kiro isn't installed yet, so the build is three days behind the original plan. The plan is now a sequence of steps, each starting as soon as the one before it is done, with the balance report, live mode and the Crew bot cut (D12).
+The configuration, the guardrails and the plans are in place. No product code exists yet, by design: Kiro writes it (D2). The build is three days behind the original plan. The plan is now a sequence of steps, each starting as soon as the one before it is done, with the balance report, live mode and the Crew bot cut (D12).
 
 **Done (Claude Code):**
-- **Kiro setup:** four agent profiles and their prompts, and five steering files. The isolation guard now keeps an audit log of every tool call. 30 tests pass.
+- **Kiro CLI 3.5.0 installed and signed in. Day 1 checks pass** (fourth run, report in `reports/day1/`). The runs found two real problems, now fixed: the planned models aren't on your account (D13), and Kiro's sandbox didn't stop witch scripts reading your home folder (D14).
+- **Kiro setup:** four agent profiles and their prompts, and five steering files. The isolation guard keeps an audit log of every tool call. 36 tests pass.
 - **Builder fence (D11):** `.kiroignore` and a PreToolUse hook keep Kiro's own build sessions away from the answer keys. They also stop it editing the frozen benchmark, the witches' engines or the isolation setup.
 - **Day 1 checks scripted (D10):** `pnpm day1` builds a test cell, runs witch-a in it, and prints a pass/fail table for the boxes in the plan. Only two of them still need a look by hand.
 - **Cells:** the cell template and its contract.
@@ -26,9 +27,9 @@ The configuration, the guardrails and the plans are in place. No product code ex
 
 | Item | Why it blocks | Needed by |
 |---|---|---|
-| Sign in to Kiro CLI (`kiro-cli login`; CLI 3.5.0 is installed) and install Kiro IDE | Every build step and every summon runs in Kiro | Today, Mon Nov 23 |
+| Install Kiro IDE, trust this workspace, add `.kiroignore` to Agent Ignore Files, and try the two fence checks (plan, Day 1 step 6) | Build step 1 runs in the IDE's spec mode | Today, Mon Nov 23 |
 | Request hackathon credits | Credits fund the summons; approval takes up to 48 business hours | Today (hard deadline Dec 1, 12:00 PT) |
-| Run `pnpm day1` and confirm the model IDs and Kimi K3 access | The witch profiles pin the models, and the cells depend on the checks | Today |
+| Decide whether to upgrade to Kiro Pro for stronger models | Your account offers Claude Sonnet 4.5, GLM-5 and MiniMax M2.5 (D13). Models can only change before the first benchmark summon | Before build step 2 |
 | The blind Hearts text, from someone who hasn't seen the list, `docs/` or the design preview | It's the benchmark; it gets committed with Hex and the answer key before its first summon | Tue Nov 24. If later, Wicks and Wraiths goes first. |
 | Review Wicks and Wraiths | It may have to stand in for Hearts in the first summon, and it freezes after its first trial | Tue Nov 24 |
 | Review Cobweb Corner and its answer key | It freezes after its first trial | Before build step 7 |
@@ -36,7 +37,7 @@ The configuration, the guardrails and the plans are in place. No product code ex
 
 ## Next action
 
-Install Kiro CLI, sign in, and run `pnpm day1`. Record anything that fails in `docs/DECISIONS.md`. In Kiro IDE, add `.kiroignore` to the Agent Ignore Files setting and try the two fence checks in step 6 of the plan. Then start build step 1 right away: create the coven-core spec in Kiro from `docs/PRODUCT_REQUIREMENTS.md` and run Requirements Analysis on it.
+Install Kiro IDE, open this repo, trust the workspace, add `.kiroignore` to the Agent Ignore Files setting, and try the two fence checks in Day 1 step 6 of the plan. Ask Kiro to create the tests-after-task hook (step 7). Then start build step 1 right away: create the coven-core spec in Kiro from `docs/PRODUCT_REQUIREMENTS.md` and run Requirements Analysis on it.
 
 ## When the blind Hearts text arrives
 

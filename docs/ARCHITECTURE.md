@@ -47,11 +47,12 @@
 
 ## Isolation
 
-The product's single claim, that three model families read the same text independently, is only as good as its isolation. So every agent session runs in a cell: a fresh temporary Kiro workspace, outside the repo and the home folder, containing only the rulebook, the Grimoire, the contract and the agent's own folder. Three layers guard the cell's edge:
+The product's single claim, that three model families read the same text independently, is only as good as its isolation. So every agent session runs in a cell: a fresh temporary Kiro workspace, outside the repo and the home folder, containing only the rulebook, the Grimoire, the contract and the agent's own folder. Four layers guard the cell's edge:
 
 1. **Nothing else is in the cell.**
 2. **The isolation guard** blocks tool calls that leave the cell, write outside the agent's folder, or use the web, MCP or sub-agents. It allows only a short list of shell programs.
-3. **Kiro's command sandbox** blocks the network and shapes what code run by the agent can read, through `fs_read` deny rules on the home folder and on the other cells.
+3. **Kiro's command sandbox** blocks the network for every command. It doesn't limit file reads (D14).
+4. **Node's permission model.** Witch code runs only through the cell's npm scripts, which let it read the cell and write only `engine/` (D14).
 
 The guard's block log is copied to `reports/guard/`. It is evidence that isolation held, and it can make a demo moment.
 
