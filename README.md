@@ -54,6 +54,7 @@ To build the product with Kiro, start with the Day 1 checks in [docs/IMPLEMENTAT
 - [Architecture](docs/ARCHITECTURE.md): parts, data and isolation
 - [Design system](docs/DESIGN_SYSTEM.md): tokens, type, layout and states
 - [Decisions](docs/DECISIONS.md) and [Progress](docs/PROGRESS.md)
+- [Implementation plan](docs/IMPLEMENTATION_PLAN.md) and the [video capture list](docs/VIDEO_CAPTURE.md)
 - [Hackathon compliance](docs/HACKATHON_COMPLIANCE.md), including what was written outside Kiro
 
 ## License

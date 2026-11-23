@@ -31,7 +31,7 @@ These confirm that Kiro behaves the way the cell design assumes. The design depe
 
 ## Build steps
 
-Run these in order. Start each one as soon as the one before it is done.
+Run these in order. Start each one as soon as the one before it is done. Record the moments listed in [`VIDEO_CAPTURE.md`](VIDEO_CAPTURE.md) as they happen; several can't be staged later.
 
 | # | Kiro builds (spec tasks) | Done when | Finish by |
 |---|---|---|---|

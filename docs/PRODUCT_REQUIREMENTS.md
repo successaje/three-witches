@@ -18,7 +18,7 @@ Keep what Kiro generates. Answer its questions in chat rather than hand-editing 
 Build Coven, the skeleton that turns a plain-language rulebook into three independent engines and finds where they disagree. Follow the steering files and coven/cell/README.md.
 
 WHEN a Grimoire file is loaded THEN Coven SHALL validate it against the meta-schema AND reject any top-level field other than seats, inputs, components, zones, counters and actions.
-WHEN a witch is summoned THEN Coven SHALL create a fresh cell exactly as coven/cell/README.md describes, run the witch there with kiro-cli in headless V3 mode with the sandbox required, copy back only engine/ and the guard log, AND delete the cell.
+WHEN a witch is summoned THEN Coven SHALL create a fresh cell exactly as coven/cell/README.md describes, run the witch there with kiro-cli in headless V3 mode with the sandbox required, copy back only engine/, the guard log and the audit log, AND delete the cell.
 WHILE any cell for one subject exists THE system SHALL refuse to create a cell for a different subject.
 WHEN an engine is registered THEN Coven SHALL run the determinism, purity, liveness, schema and termination checks AND exclude a failing engine from trials, sending the failing check back to its witch.
 WHEN a trial step completes THEN Coven SHALL compare the player to act, the legal-action set, the observation and the scores across all engines.

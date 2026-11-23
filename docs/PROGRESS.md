@@ -20,6 +20,7 @@ The configuration, the guardrails and the plans are in place. No product code ex
 - **Design approved (D9):** an interactive preview of all six screens, reviewed by you. Its screenshots and per-screen behaviour notes are in `docs/design/` for Kiro to build to.
 - **Hex suit icons:** Moons, Bones, Candles and Hexes at 16, 20 and 24px in `coven/ui/icons/`.
 - **Research:** competitors and design references, summarised in the vision and design docs.
+- **Video capture list:** `docs/VIDEO_CAPTURE.md` lists the 13 build moments to record as they happen, with privacy and trademark checks and a clip log.
 
 **Waiting on you:**
 
