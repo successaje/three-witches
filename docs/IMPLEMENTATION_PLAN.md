@@ -15,7 +15,7 @@ These confirm that Kiro behaves the way the cell design assumes. The design depe
 2. Request hackathon credits now, using the Credit Request Form with your Kiro user ID. Approval takes up to 48 business hours, and the hard deadline is Dec 1 at 12:00 PT.
 3. Run `kiro-cli chat --list-models` and confirm the pinned IDs are offered.
    - **Done Nov 23 (D13):** the planned models weren't offered on this account. The profiles now pin `claude-sonnet-4.5` (Witch A and Hecate), `glm-5` (Witch B) and `minimax-m2.5` (Witch C).
-   - If the plan changes, fix the IDs in `.kiro/agents/` before the first benchmark summon, then run `pnpm test:guard`.
+   - The owner chose to keep these models (D13). They stay fixed for every benchmark summon.
    - `pnpm day1` also runs `kiro-cli agent validate` on all four profiles, which needs you signed in. A profile this Kiro version rejects shows as a failed row.
 4. Run `pnpm day1`. It takes a few minutes and uses one short witch-a session plus one tiny unguarded one. It builds a lab under the system temp folder: a witch cell laid out as `coven/cell/README.md` says, a sibling cell and a file next to the cell holding secret tokens, and a local server that records any request that gets through. Then it runs witch-a and prints a table. Each verdict comes from what the guard, a probe script or a test wrote, or from the server, never from what the model says it did. (`pnpm day1 --dry-run` builds the lab and prints the commands without calling Kiro.)
    **All passed on Nov 23**, on the fourth run. The report is in `reports/day1/2026-11-23-day1-report.json`. The first three runs found the problems fixed in D13 and D14.

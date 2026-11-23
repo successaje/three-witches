@@ -29,7 +29,6 @@ The configuration, the guardrails and the plans are in place. No product code ex
 |---|---|---|
 | Install Kiro IDE, trust this workspace, add `.kiroignore` to Agent Ignore Files, and try the two fence checks (plan, Day 1 step 6) | Build step 1 runs in the IDE's spec mode | Today, Mon Nov 23 |
 | Request hackathon credits | Credits fund the summons; approval takes up to 48 business hours | Today (hard deadline Dec 1, 12:00 PT) |
-| Decide whether to upgrade to Kiro Pro for stronger models | Your account offers Claude Sonnet 4.5, GLM-5 and MiniMax M2.5 (D13). Models can only change before the first benchmark summon | Before build step 2 |
 | The blind Hearts text, from someone who hasn't seen the list, `docs/` or the design preview | It's the benchmark; it gets committed with Hex and the answer key before its first summon | Tue Nov 24. If later, Wicks and Wraiths goes first. |
 | Review Wicks and Wraiths | It may have to stand in for Hearts in the first summon, and it freezes after its first trial | Tue Nov 24 |
 | Review Cobweb Corner and its answer key | It freezes after its first trial | Before build step 7 |

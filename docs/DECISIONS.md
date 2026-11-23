@@ -46,7 +46,7 @@ The profiles now pin three families that are offered, none of them a preview:
 
 The claim the product rests on, three independent model families, still holds. Hecate shares a family with Witch A, as it did in the original plan (Opus with Sonnet). Its labels are shuffled, and it never sees witch code.
 
-**Would change if:** a Pro plan or the hackathon credits unlock stronger models. Then re-pin before the first benchmark summon, and only then. The benchmark's witches must stay the same from the first summon to the last, or the numbers can't be compared.
+**Settled (Nov 23):** the owner chose to keep these models rather than upgrade the Kiro plan. They stay fixed from the first benchmark summon to the last, so the numbers can be compared. Change them only if a pinned model is withdrawn, and then re-run every benchmark summon.
 
 ## D12. A step-by-step schedule, and three cuts (Nov 23)
 
