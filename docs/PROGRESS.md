@@ -26,7 +26,7 @@ The configuration, the guardrails and the plans are in place. No product code ex
 
 | Item | Why it blocks | Needed by |
 |---|---|---|
-| Install Kiro IDE and CLI, and sign in | Every build step and every summon runs in Kiro | Today, Mon Nov 23 |
+| Sign in to Kiro CLI (`kiro-cli login`; CLI 3.5.0 is installed) and install Kiro IDE | Every build step and every summon runs in Kiro | Today, Mon Nov 23 |
 | Request hackathon credits | Credits fund the summons; approval takes up to 48 business hours | Today (hard deadline Dec 1, 12:00 PT) |
 | Run `pnpm day1` and confirm the model IDs and Kimi K3 access | The witch profiles pin the models, and the cells depend on the checks | Today |
 | The blind Hearts text, from someone who hasn't seen the list, `docs/` or the design preview | It's the benchmark; it gets committed with Hex and the answer key before its first summon | Tue Nov 24. If later, Wicks and Wraiths goes first. |

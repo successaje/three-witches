@@ -2,6 +2,21 @@
 
 Claude Code reviews each milestone before the next one starts and records the results here. The newest entry goes first. A test is listed as passing only if it ran and passed.
 
+## Nov 23: Kiro CLI 3.5.0 installed, checked before sign-in
+
+Installed with Homebrew (`kiro-cli` cask 3.5.0, checksum verified). `kiro-cli whoami` says "Not logged in". Checked against the cell design before signing in:
+
+**Verified:**
+- `kiro-cli chat` accepts every flag the cells use: `--v3`, `--no-interactive`, `--trust-all-tools`, `--agent` and `--list-models`. It also accepts `--sandbox`, which isn't in the help text. An unknown flag is rejected before the login check, so the flags really are accepted.
+- `chat.disableInheritingDefaultResources` is a real settings key (it appears in `kiro-cli settings list --all`).
+- `kiro-cli agent validate --path` exists, but needs sign-in. `pnpm day1` now runs it on all four profiles.
+
+**Found:** CLI 3.x asks whether to trust a folder before loading its agents, hooks, MCP servers and workflows. A headless run can't answer, so a cell might start without the witch profile or without the guard. The cell launch command now adds `--trust-workspace`, which trusts the folder for that one launch only. It's in the cell contract, the tech steering and `pnpm day1`. The Day 1 audit-log check would catch it if the hook still doesn't load.
+
+**Not verified yet (needs sign-in):** everything `pnpm day1` checks, including whether `--sandbox` actually takes effect.
+
+`pnpm test:guard`: 30 tests, 30 passing.
+
 ## Nov 20: builder fence
 
 **Verified:**

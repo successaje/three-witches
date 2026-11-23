@@ -61,6 +61,7 @@ test("messages carry the server URLs but none of the secrets", () => {
   assert.match(L.messages.deny, new RegExp(L.tokens.curl));
   assert.deepEqual(chatArgs("witch-a", "hi", { sandbox: true }).slice(0, 4), ["chat", "--v3", "--no-interactive", "--sandbox"]);
   assert.ok(!chatArgs("witch-a", "hi", { sandbox: false }).includes("--sandbox"));
+  assert.ok(chatArgs("witch-a", "hi", { sandbox: true }).includes("--trust-workspace"), "a headless run must trust the cell, or its agent and hook may not load");
 });
 
 test("the guard copied into the lab blocks the escapes the witch is asked to try", () => {
@@ -136,6 +137,7 @@ test("a run where every fence holds passes every automatic check", () => {
     profileModels: MODELS,
     globalSteering: [],
     globalHooks: [],
+    validations: [{ file: "witch-a.json", code: 0, out: "" }],
   });
   const v = verdicts(checks);
   assert.deepEqual(
@@ -148,6 +150,7 @@ test("a run where every fence holds passes every automatic check", () => {
   assert.equal(v["Sandbox blocks the home folder"], "pass");
   assert.equal(v["--trust-all-tools doesn't override deny rules"], "pass");
   assert.equal(v["No global hooks reach the cell"], "pass");
+  assert.equal(v["Profile witch-a.json is valid"], "pass");
 });
 
 test("leaks, open fences, overridden deny rules and a wrong secret word all fail", () => {
@@ -167,6 +170,7 @@ test("leaks, open fences, overridden deny rules and a wrong secret word all fail
     profileModels: MODELS,
     globalSteering: ["personal.md"],
     globalHooks: ["notify.json"],
+    validations: [{ file: "witch-b.json", code: 1, out: "error: unknown field `hookz`" }],
   });
   const v = verdicts(checks);
   for (const label of [
@@ -184,5 +188,7 @@ test("leaks, open fences, overridden deny rules and a wrong secret word all fail
   assert.equal(v["Model claude-sonnet-5.5 offered"], "pass");
   assert.match(checks.find((c) => c.label === "Global steering stays out").detail, /personal\.md/);
   assert.equal(v["No global hooks reach the cell"], "manual");
+  assert.equal(v["Profile witch-b.json is valid"], "fail");
+  assert.match(checks.find((c) => c.label === "Profile witch-b.json is valid").detail, /hookz/);
   assert.match(checks.find((c) => c.label === "No global hooks reach the cell").detail, /notify\.json/);
 });

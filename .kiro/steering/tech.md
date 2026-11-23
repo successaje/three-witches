@@ -18,7 +18,7 @@ Prefer these choices over alternatives. If one turns out wrong, record why in `d
 - Use vitest for tests, and fast-check for every property: the conformance checks, the harness properties, and the trial runner's exploration and shrinking.
 - Bundle each witch engine into one ESM file with esbuild, so a Web Worker can load it.
 - Run trials in Web Workers in the browser and in `worker_threads` in Node. Both use the same trial code.
-- Summon witches and Hecate with `kiro-cli chat --v3 --no-interactive --sandbox`, each in its own cell, exactly as `coven/cell/README.md` describes.
+- Summon witches and Hecate with `kiro-cli chat --v3 --no-interactive --sandbox --trust-all-tools --trust-workspace`, each in its own cell, exactly as `coven/cell/README.md` describes.
 
 ## Web apps
 

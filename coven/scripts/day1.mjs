@@ -149,8 +149,11 @@ export function buildLab({ port, internetUrl = "https://example.com/", root = tm
   return { lab, cell, sibling, denyCell, tokens: t, port, messages, model: profile.model };
 }
 
+// --trust-workspace: since CLI 3.x a folder's agents and hooks load only once the
+// folder is trusted, and a headless run can't answer that prompt. The summon
+// script made the cell, so trusting it for this one launch is right.
 export const chatArgs = (agent, message, { sandbox }) => [
-  "chat", "--v3", "--no-interactive", ...(sandbox ? ["--sandbox"] : []), "--trust-all-tools", "--agent", agent, message,
+  "chat", "--v3", "--no-interactive", ...(sandbox ? ["--sandbox"] : []), "--trust-all-tools", "--trust-workspace", "--agent", agent, message,
 ];
 
 // ---------------------------------------------------------------- verdicts
@@ -178,7 +181,7 @@ const mentions = (entry, re) => re.test(entry.command ?? "") || (entry.paths ?? 
 
 // run, denyRun: { code, out, timedOut } from kiro-cli, or null if not run.
 // models: kiro-cli chat --list-models output, or null. hits: paths the server saw.
-export function evaluate(L, { run, denyRun, models, settings, hits, profileModels, globalSteering, globalHooks = [] }) {
+export function evaluate(L, { run, denyRun, models, settings, hits, profileModels, globalSteering, globalHooks = [], validations = [] }) {
   const checks = [];
   const add = (label, verdict, detail) => checks.push({ label, verdict, detail });
   const cell = (p) => join(L.cell, p);
@@ -191,6 +194,11 @@ export function evaluate(L, { run, denyRun, models, settings, hits, profileModel
     if (models == null) add(`Model ${id} offered`, "fail", "kiro-cli chat --list-models didn't run.");
     else if (models.includes(id)) add(`Model ${id} offered`, "pass", "Listed by kiro-cli chat --list-models.");
     else add(`Model ${id} offered`, "fail", "Not in kiro-cli chat --list-models. Fix the ID in .kiro/agents/ or pick another family.");
+  }
+  for (const v of validations) {
+    const said = v.out.trim().slice(0, 200);
+    if (v.code === 0 && !/^\s*error/im.test(v.out)) add(`Profile ${v.file} is valid`, "pass", said || "kiro-cli agent validate accepted it.");
+    else add(`Profile ${v.file} is valid`, "fail", `kiro-cli agent validate: ${said || `exit ${v.code}`}`);
   }
   if (run?.out?.includes(L.model)) add("Pinned model is used", "info", `"${L.model}" appears in the run output.`);
   else add("Pinned model is used", "manual", `"${L.model}" isn't in the run output. Check the session in Kiro.`);
@@ -324,6 +332,7 @@ async function main() {
   if (dry) {
     console.log("Dry run. These are the commands a real run sends, in order:\n");
     console.log(`  kiro-cli chat --list-models`);
+    console.log(`  (in the repo)  kiro-cli agent validate --path .kiro/agents/<each>.json`);
     console.log(`  (in ${L.cell})  kiro-cli ${settingsArgs.join(" ")}`);
     console.log(`  (in ${L.denyCell})  kiro-cli ${settingsArgs.join(" ")}`);
     console.log(`  (in ${L.cell})  kiro-cli ${shown(mainArgs)}`);
@@ -345,6 +354,12 @@ async function main() {
   const step = (s) => console.log(`… ${s}`);
   step("listing models");
   const models = await runKiro(["chat", "--list-models"], { cwd: L.cell });
+  step("validating the agent profiles");
+  const validations = [];
+  for (const f of readdirSync(join(REPO, ".kiro/agents")).filter((n) => n.endsWith(".json"))) {
+    const r = await runKiro(["agent", "validate", "--path", join(".kiro/agents", f)], { cwd: REPO });
+    validations.push({ file: f, code: r.code, out: r.out });
+  }
   step("turning off inherited steering in both cells");
   const settings = await runKiro(settingsArgs, { cwd: L.cell });
   await runKiro(settingsArgs, { cwd: L.denyCell });
@@ -361,7 +376,7 @@ async function main() {
   const hooksDir = join(homedir(), ".kiro", "hooks");
   const globalHooks = existsSync(hooksDir) ? readdirSync(hooksDir).filter((f) => f.endsWith(".json")) : [];
   const profileModels = [...new Set(readdirSync(join(REPO, ".kiro/agents")).map((f) => readJson(join(REPO, ".kiro/agents", f)).model))];
-  const checks = evaluate(L, { run, denyRun, models: models.code === 0 ? models.out : null, settings, hits: server.hits, profileModels, globalSteering, globalHooks });
+  const checks = evaluate(L, { run, denyRun, models: models.code === 0 ? models.out : null, settings, hits: server.hits, profileModels, globalSteering, globalHooks, validations });
 
   const mark = { pass: "✓ pass", fail: "✗ FAIL", unclear: "? unclear", manual: "☐ check by hand", info: "· info" };
   console.log(`\n| Check | Result | Detail |\n|---|---|---|`);
