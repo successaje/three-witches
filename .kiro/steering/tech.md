@@ -38,5 +38,5 @@ Prefer these choices over alternatives. If one turns out wrong, record why in `d
 
 - Serve a static site from S3 and CloudFront, or from Amplify Hosting. It must stay free for judges to use.
 - Gallery mode is the default: engines that were summoned ahead of time, with trials running in the visitor's browser.
-- Live mode (summoning on the hosted site) is optional and is cut first. If it is built, it calls Bedrock from a Lambda function behind an access code, and generated code still runs only in the browser.
+- Live mode (summoning on the hosted site) is cut (D12). Don't build it unless `docs/IMPLEMENTATION_PLAN.md` brings it back. If it returns, it calls Bedrock from a Lambda function behind an access code, and generated code still runs only in the browser.
 - Secrets never go in the repo. Document every variable in `.env.example`.

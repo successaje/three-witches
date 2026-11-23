@@ -1,8 +1,10 @@
 # Implementation plan
 
-Kiro builds the product from the specs. Claude Code reviews each milestone before the next one starts: it reads the code, runs the tests, and screenshots the screens, and it records what it finds in `docs/QUALITY_REPORT.md`. Dates are Pacific time. Submissions close **Fri Dec 4, 2:00 PM PT**.
+Kiro builds the product from the specs. Claude Code reviews each step before the next one starts: it reads the code, runs the tests, and screenshots the screens, and it records what it finds in `docs/QUALITY_REPORT.md`. Dates are Pacific time. Submissions close **Fri Dec 4, 2:00 PM PT**.
 
-## Day 1 checks (Fri Nov 20), before building anything
+**How the schedule works (D12).** Each step starts as soon as the step before it meets its "Done when" check, whatever the date. The "Finish by" dates are deadlines, not start dates. Finishing early buys back the features that were cut.
+
+## Day 1 checks (finish by Mon Nov 23), before building anything
 
 These confirm that Kiro behaves the way the cell design assumes. The design depends on them, so don't skip them.
 
@@ -23,38 +25,42 @@ These confirm that Kiro behaves the way the cell design assumes. The design depe
    - [ ] `resources: ["file://inputs/*"]` loads the files from the cell root, not from `.kiro/agents/`. *Automatic:* the witch writes the rulebook's secret word before any tool call touches `inputs/`.
    - [ ] No global hooks reach the cell. *Automatic if `~/.kiro/hooks/` is empty;* otherwise the table lists them for you to check.
    The script keeps the lab when anything fails or is unclear, with both run logs.
-5. If any box fails, record it in `docs/DECISIONS.md` and adjust before Day 2. The worst case is to drop the sandbox layer and lean on the cell plus the guard; say so in the write-up.
+5. If any box fails, record it in `docs/DECISIONS.md` and adjust before build step 1. The worst case is to drop the sandbox layer and lean on the cell plus the guard; say so in the write-up.
 6. Fence the builder (D11). In Kiro IDE, open Settings, search for **Agent Ignore Files**, and add `.kiroignore` to the list. Kiro CLI reads it without this step. Then, in an IDE chat, ask Kiro to read `apps/tabletop/benchmark/hearts-answer-key.md`. The read should be refused. Also ask it to append a line to `apps/tabletop/games/wicks-and-wraiths/rulebook.md`. The builder fence should block that. If the line gets written anyway, undo it with `git checkout -- apps/tabletop/games/wicks-and-wraiths/rulebook.md` and record the failure.
-7. In the first spec session, ask Kiro to create a hook: "After each spec task, run `pnpm test` and tell me about any failure." Kiro writes it to `.kiro/hooks/`. Doing this on Day 1, not Day 6, means every task Kiro runs is tested.
+7. In the first spec session, ask Kiro to create a hook: "After each spec task, run `pnpm test` and tell me about any failure." Kiro writes it to `.kiro/hooks/`. Doing this first means every task Kiro runs is tested.
 
-## Build days
+## Build steps
 
-| Day | Kiro builds (spec tasks) | Gate or check |
-|---|---|---|
-| Fri Nov 20 | Commit the blind Hearts text, Hex and the answer key together. Start the coven-core spec: run Requirements Analysis, then design and tasks. Write `contract.ts`, the Grimoire schema, and validation of the Hearts Grimoire. | Day 1 checks pass. |
-| Sat Nov 21 | Summon with cells, and conformance. Summon three Hearts and three Hex engines. Bare lockstep comparison in Node. | **Gate 1:** at least 2 real splits across Hearts and Hex. Otherwise Promo leads the demo. |
-| Sun Nov 22 | Trial workers, fingerprints and clusters. | 1,000 games in under 30 s in the browser. |
-| Mon Nov 23 | Shrinking, citations and coverage, policies and scenarios. | Harness properties pass in CI. |
-| Tue Nov 24 | The citation test and the Hecate runner: verdict validation, fix requests. | Run Hecate twice with label orders swapped; flag any verdict whose class changes. |
-| Wed Nov 25 | Resolution loop: the clause edit, the diff to the witches, replay then full trial. Agreement history. Hook: queue the diff when an agent edits a designer's `rulebook.md`. The frozen benchmark rulebooks are fenced off. | |
-| Thu Nov 26 | `coven/ui` tokens and components; Tabletop screens: Summoning, Trial, Rulebook, The split. | Playwright screenshots at 390, 768 and 1280, both themes. |
-| Fri Nov 27 | Hearts end to end on the hosted site in gallery mode. | **Gate 2:** if this fails, cut live mode and the balance report now. |
-| Sat Nov 28 | Promo: Grimoire, cart generator, money checks, receipts screen. | |
-| Sun Nov 29 | Benchmark runs on Hearts, Hex and the original game. Freeze the numbers. Run Promo on the demo store. | Recall against the answer key, and false alarms. |
-| Mon Nov 30 | Coven power and Cauldron MCP server. Live mode, only if gate 2 passed. | |
-| Tue Dec 1 | Design pass on every screen. | Credits deadline 12:00 PT. |
-| Wed Dec 2 | Record and edit the video (under 3 minutes). | |
-| Thu Dec 3 | Kiro write-up, blog post, social post. Submit. | |
-| Fri Dec 4 | Buffer only. | Closes 2:00 PM PT. |
+Run these in order. Start each one as soon as the one before it is done.
 
-## Cut order if behind
+| # | Kiro builds (spec tasks) | Done when | Finish by |
+|---|---|---|---|
+| 1 | **Benchmark and contract.** Commit the blind Hearts text, Hex and the answer key together. Start the coven-core spec: run Requirements Analysis, then design and tasks. Write `contract.ts`, the Grimoire schema, and validation of the Hearts Grimoire. | The Hearts Grimoire validates, and the tests-after-task hook is in place. | Tue Nov 24 |
+| 2 | **Summoning.** Summon with cells, and conformance. Summon three Hearts and three Hex engines. Bare lockstep comparison in Node. | **Gate 1:** at least 2 real splits across Hearts and Hex. Otherwise Promo leads the demo. | Wed Nov 25 |
+| 3 | **Trials.** Trial workers, fingerprints and clusters. Shrinking, citations and coverage. | 1,000 games in under 30 s in the browser, and the harness properties pass in CI. | Thu Nov 26 |
+| 4 | **Hecate and resolution.** The citation test and the Hecate runner: verdict validation and fix requests. A minimal resolution loop: the clause edit, the diff to the witches, a replay, then a full trial. | Hecate has run twice with label orders swapped, and any verdict whose class changed is flagged. | Fri Nov 27 |
+| 5 | **Tabletop screens.** `coven/ui` tokens and components. The Trial, Rulebook and Split screens. The Summoning screen plays a recorded timeline. | Playwright screenshots at 390, 768 and 1280 wide, in both themes, match `docs/design/screens/`. | Sat Nov 28 |
+| 6 | **Hearts end to end** on the hosted site, in gallery mode. | **Gate 2:** a judge can step through a real finding with no account. If this fails, fix it before step 7, and Promo ships with its receipts screen only. | Sun Nov 29 |
+| 7 | **Promo.** Grimoire, cart generator, money checks, receipts screen. | A below-cost cart is found and shrunk on the demo store. | Mon Nov 30 |
+| 8 | **Benchmark runs** on Hearts, Hex and Wicks and Wraiths, and Promo on the demo store. Freeze the numbers. | Recall and false alarms are measured against the answer keys. | Mon Nov 30 |
+| 9 | **Design pass** on every screen. If ahead, the Cauldron MCP server and the Coven power. | | Tue Dec 1 (credits deadline 12:00 PT) |
+| 10 | **Video**, under 3 minutes. | | Wed Dec 2 |
+| 11 | **Submit:** the Kiro write-up, blog post and social post. Make the repo public, then submit. | | Thu Dec 3 |
 
-Balance report, then live mode, then the Crew bot, then extra benchmark games, then Promo polish. Never cut isolation, the citation test, or the replay on the split screen.
+Fri Dec 4 is buffer only. Submissions close at 2:00 PM PT.
+
+**If the blind Hearts text is late.** Don't hold step 2 for it. Summon Wicks and Wraiths instead, after you've reviewed it, and apply Gate 1 to that game. Hearts and Hex join as soon as the text arrives. The text is still committed with Hex and the answer key before its first summon.
+
+## Cuts
+
+- **Cut on Nov 23 (D12):** the balance report, live mode and the Crew bot.
+- **Next, if a finish-by date slips:** the MCP server and the power, then the Summoning screen's playback, then Wicks and Wraiths in the benchmark, then Promo polish.
+- **Brought back first if ahead:** the MCP server and the power, because they show more of Kiro. Live mode after that.
+- **Never cut:** isolation, the citation test, the replay on the split screen, or Promo itself. Skeleton Crew needs two apps.
 
 ## Still to decide (you)
 
-- Who writes the blind Hearts text. It must be someone who hasn't seen Pagat's list or `docs/`.
-- Review the drafted original game, Wicks and Wraiths, before the first trial. Its deliberate gap is never written anywhere in the repo until the reveal.
-- Review the drafted Promo demo store (Cobweb Corner) and its answer key before the first Promo trial.
-- Live mode: pay for model calls on your AWS account, or ship gallery mode only.
+- Who writes the blind Hearts text. It must be someone who hasn't seen Pagat's list, `docs/` or the design preview.
+- Review the drafted original game, Wicks and Wraiths, by Tue Nov 24, so it can stand in for Hearts if needed. Its deliberate gap is never written anywhere in the repo until the reveal.
+- Review the drafted Promo demo store (Cobweb Corner) and its answer key before step 7.
 - When to make the GitHub repo public. It must be public before you submit.

@@ -2,6 +2,21 @@
 
 Newest first. Each entry says what was decided, why, and what would change it.
 
+## D12. A step-by-step schedule, and three cuts (Nov 23)
+
+Kiro wasn't installed by Fri Nov 20, so no building happened over the weekend. That cost three of the planned build days. Two changes follow, both agreed with the owner:
+
+- **Steps, not days.** The plan is now a sequence of steps. Each step has a "Done when" check, and starts as soon as the one before it passes, whatever the date. The dates are deadlines.
+- **Cuts**, taken from the existing cut order:
+  - the balance report;
+  - live mode, which also settles the open question of paying for model calls;
+  - the Crew bot.
+
+  The Cauldron MCP server and the Coven power move to "if ahead". Promo is never cut, because Skeleton Crew needs two apps.
+- **If the blind Hearts text is late,** the first summon uses Wicks and Wraiths instead of waiting.
+
+**Would change if:** the build finishes steps early. Then the MCP server and the power come back first, because they show more of Kiro. Live mode comes after them.
+
 ## D11. The builder is fenced from the benchmark (Nov 20)
 
 Cells keep the witches away from the answer keys, but the builder could still read them. The builder is Kiro, building the product in this repo. If it read the keys, it could tune the harness, the input generators or the clustering to the questions it knows are there. The benchmark would then measure that tuning, not the product.

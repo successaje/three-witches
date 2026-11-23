@@ -72,7 +72,7 @@ The web apps read only these files. In gallery mode they ship with the site, and
 ## Hosting
 
 - **Gallery mode (default):** a static site on S3 and CloudFront, or on Amplify Hosting. Engines summoned ahead of time are bundled with esbuild, and trials run in Web Workers. A watchdog ends any worker that reports no progress for 2 seconds. Running it costs us nothing per judge.
-- **Live mode (optional, cut first):** a Lambda function calls Bedrock (Converse API) behind an access code, with a rate limit per code and an AWS Budgets alarm. Generated engines still run only in the browser.
+- **Live mode (cut on Nov 23, D12; returns only if the build is ahead):** a Lambda function calls Bedrock (Converse API) behind an access code, with a rate limit per code and an AWS Budgets alarm. Generated engines still run only in the browser.
 
 ## Where Kiro does the work
 

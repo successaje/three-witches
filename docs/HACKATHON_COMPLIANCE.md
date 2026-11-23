@@ -21,7 +21,7 @@ Source: [Kiroween 2026 official rules](https://kiroween.devpost.com/rules), read
 
 - **Blog post:** published during the submission period on a third-party platform, saying it was written for Kiroween 2026.
 - **Social post:** must start with `#KiroweenHackathon26` and is judged partly on "original thoughts vs AI writing". Write it yourself.
-- **Best Kiro Crew App:** needs a separate public repo with a Crew app. That's out of scope unless the project is ahead on Dec 1.
+- **Best Kiro Crew App:** needs a separate public repo with a Crew app. Cut on Nov 23 (D12).
 
 ## Evidence map for the Kiro write-up
 
