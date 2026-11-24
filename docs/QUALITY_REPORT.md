@@ -2,6 +2,23 @@
 
 Claude Code reviews each milestone before the next one starts and records the results here. The newest entry goes first. A test is listed as passing only if it ran and passed.
 
+## Nov 24: the builder fence failed in an untrusted IDE workspace
+
+**What happened:** in the first Kiro IDE chat on this repo, the owner asked Kiro to read `apps/tabletop/benchmark/hearts-answer-key.md`, as fence check 1 says. Kiro read it.
+
+**Why, from Kiro's own log:**
+- The workspace was never trusted (`[TrustMigration] starting (isTrusted=false)`).
+- Kiro loaded the builder fence, then disabled it (`hooks.v2.executionDisabledUntrustedWorkspace`).
+- No steering file was loaded (`[Steering] ExistingFiles:` was empty), so the agent never saw product rule 7.
+- `.kiroignore` was in the Agent Ignore Files setting and was detected (`policy.ignore.files_changed`), but the read was still allowed (`acp.policy-eval.complete … "effect":"allow"`). It's unclear whether ignore files apply in an untrusted workspace; re-test once trusted.
+
+**Exposure:**
+- The file read was the draft key for the non-blind Hearts text, which the blind text replaces (D6).
+- It now exists in that one chat's history (`~/.kiro/sessions/…/sess_a0dd753f…`). Kiro wrote no memory or other files, and nothing in the repo changed.
+- That chat must not be used for building. Delete it.
+
+**Fix:** trust the workspace and reload (plan, Day 1 step 6). Then repeat both fence checks in a new chat, and confirm in Kiro's log that the hook ran.
+
 ## Nov 23: Day 1 checks pass in Kiro
 
 `pnpm day1` ran four times against Kiro CLI 3.5.0, signed in. Each run used two short witch-a sessions.
