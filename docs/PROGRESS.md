@@ -1,6 +1,6 @@
 # Progress
 
-Updated Mon Nov 23, 2026.
+Updated Tue Nov 24, 2026. Kiro IDE is installed, the workspace is trusted, and the builder fence is verified.
 
 ## Where things stand
 
@@ -27,7 +27,6 @@ The configuration, the guardrails and the plans are in place. No product code ex
 
 | Item | Why it blocks | Needed by |
 |---|---|---|
-| Install Kiro IDE, trust this workspace, add `.kiroignore` to Agent Ignore Files, and try the two fence checks (plan, Day 1 step 6) | Build step 1 runs in the IDE's spec mode | Today, Mon Nov 23 |
 | Request hackathon credits | Credits fund the summons; approval takes up to 48 business hours | Today (hard deadline Dec 1, 12:00 PT) |
 | The blind Hearts text, from someone who hasn't seen the list, `docs/` or the design preview | It's the benchmark; it gets committed with Hex and the answer key before its first summon | Tue Nov 24. If later, Wicks and Wraiths goes first. |
 | Review Wicks and Wraiths | It may have to stand in for Hearts in the first summon, and it freezes after its first trial | Tue Nov 24 |
@@ -36,7 +35,7 @@ The configuration, the guardrails and the plans are in place. No product code ex
 
 ## Next action
 
-Install Kiro IDE, open this repo, trust the workspace, add `.kiroignore` to the Agent Ignore Files setting, and try the two fence checks in Day 1 step 6 of the plan. Ask Kiro to create the tests-after-task hook (step 7). Then start build step 1 right away: create the coven-core spec in Kiro from `docs/PRODUCT_REQUIREMENTS.md` and run Requirements Analysis on it.
+In Kiro IDE, ask Kiro to create the tests-after-task hook (Day 1 step 7). Then start build step 1 right away: create the coven-core spec in Kiro from `docs/PRODUCT_REQUIREMENTS.md` and run Requirements Analysis on it.
 
 ## When the blind Hearts text arrives
 
