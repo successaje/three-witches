@@ -2,6 +2,23 @@
 
 Claude Code reviews each milestone before the next one starts and records the results here. The newest entry goes first. A test is listed as passing only if it ran and passed.
 
+## Dec 3: first real summon, on Wicks and Wraiths
+
+Kiro built `pnpm coven summon` and `pnpm coven trial` from a task brief. Claude Code wrote the brief and drove the Kiro CLI session. The first real summon ran the three witches in parallel:
+
+| Witch | Model | Result |
+|---|---|---|
+| C | MiniMax M2.5 | Built its engine in about 14 minutes. `npm test` passes, and `READING.md` lists its choices. |
+| A | Claude Sonnet 4.5 | Stopped mid-build: `Error: agent "witch-a" not found, stopping (exit 4)`. It had already noted that clauses c11 and c14 offer two actions the Grimoire's action shapes don't tell apart. |
+| B | GLM-5 | Stopped mid-build with the same error. |
+
+**Found:**
+- **Witches die when another Kiro CLI process ends.** A and B failed the moment C's process exited and its cell was deleted. A serial retry failed straight away when it started just after a builder session ended, and B failed just after A's process ended. The same witch started alone in a fresh cell, with a pause after any other Kiro process, runs fine. Kiro's logs say nothing about the cause. **Workaround:** summon witches one at a time, never with another Kiro session running, and pause 30 seconds after each Kiro process.
+- **The isolation guard blocked legitimate edits.** Kiro CLI V3's `str_replace` sends `oldStr`/`newStr` in camelCase. The guard only knew the snake_case names, so edit text starting with a `//` comment looked like an absolute path and was refused, six times in C's run. Fixed (commit `ab79b3f`) and tested. C worked around it by rewriting whole files.
+- **The guard correctly refused** C's `npx tsc`, plain `node --experimental-transform-types`, and a `tsconfig.json` written outside `engine/`.
+- **An operator slip, recorded for honesty.** While diagnosing, Claude Code started `witch-a` once in the repo itself, because a shell variable was misnamed and `cd` silently didn't change folder. The witch only replied "OK" and used no tools. Had it tried one, the guard would have blocked it: the repo has no cell marker, so the guard refuses every call. No witch engine came from that run.
+- **A test isn't isolated.** Kiro's new `createCell` test uses the real temp folder, so it fails while any real summon is running: the subject lock correctly refuses a second subject. It needs its own temp folder.
+
 ## Nov 24: the builder fence works once the workspace is trusted
 
 The owner trusted the workspace, deleted the exposed chat and repeated the checks in a new one.
