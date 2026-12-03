@@ -78,6 +78,9 @@ const InputValueSchema: z.ZodType<unknown> = z.lazy(() =>
     OrderingOfShape,
     // e.g. { listOf: { orderingOf: "deck" } }
     z.object({ listOf: OrderingOfShape }),
+    // One seat chosen at random, e.g. the dealer: { oneOf: "seat" }.
+    // inputs.ts already generates this; the schema has to accept it too.
+    z.object({ oneOf: z.literal("seat") }).strict(),
     // A named component reference is just a string
     z.string(),
   ])

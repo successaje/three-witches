@@ -29,6 +29,39 @@ export function canonicalScores(scores: Record<number, number>): string {
 export { canonicalActionSet };
 
 // ---------------------------------------------------------------------------
+// Compare mode
+//
+// "full" compares everything at every step: player to act, legal actions,
+// observation and scores.
+//
+// "behaviour" compares what the rules decide: the player to act and the exact
+// legal actions at every step, and the scores once the game is over. It ignores
+// each engine's own bookkeeping: the shape of its observation, and any running
+// score it keeps during play. The Grimoire names zones and counters but doesn't
+// fix how an engine lays out its observation, so three faithful engines can
+// still lay it out three ways. In full mode that difference splits every game at
+// step 0 and hides every real disagreement behind it (D15).
+
+export type CompareMode = "full" | "behaviour";
+let compareMode: CompareMode = "full";
+
+/** Run fn with a compare mode, restoring the previous one afterwards. */
+export function withCompareMode<T>(mode: CompareMode, fn: () => T): T {
+  const previous = compareMode;
+  compareMode = mode;
+  try {
+    return fn();
+  } finally {
+    compareMode = previous;
+  }
+}
+
+function project(r: StepResult): StepResult {
+  if (compareMode === "full" || r.error) return r;
+  return { ...r, obs: "", scores: r.seat === null ? r.scores : "" };
+}
+
+// ---------------------------------------------------------------------------
 // Step-level comparison
 
 export interface StepResult {
@@ -40,6 +73,13 @@ export interface StepResult {
 }
 
 export function runEngineStep(
+  engine: WitchEngine,
+  state: unknown,
+): StepResult {
+  return project(rawEngineStep(engine, state));
+}
+
+function rawEngineStep(
   engine: WitchEngine,
   state: unknown,
 ): StepResult {
@@ -80,8 +120,14 @@ export function splitPattern(
 ): SplitPattern | null {
   const { a, b, c } = results;
 
+  // Legal actions count too: without them, every legal-action split came out
+  // as "A-B-C" whoever disagreed.
   const obsMatch = (x: StepResult, y: StepResult) =>
-    x.obs === y.obs && x.scores === y.scores && x.seat === y.seat;
+    x.obs === y.obs &&
+    x.scores === y.scores &&
+    x.seat === y.seat &&
+    x.actions.join("|") === y.actions.join("|") &&
+    !x.error === !y.error;
 
   const ab = obsMatch(a, b);
   const ac = obsMatch(a, c);

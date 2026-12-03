@@ -13,11 +13,12 @@ import type {
 } from "./types.ts";
 import { runTrial } from "./trial.ts";
 import { CoverageTracker } from "./coverage.ts";
-import { clusterSignatureKey } from "./compare.ts";
+import { clusterSignatureKey, withCompareMode, type CompareMode } from "./compare.ts";
 import { shrinkReplay, shorterReplay, runReplay } from "./shrink.ts";
 import { canonicalize } from "../conformance/index.ts";
 
 export type { Cluster, ClauseCoverage, Divergence };
+export type { CompareMode } from "./compare.ts";
 export { runReplay } from "./shrink.ts";
 export { CoverageTracker } from "./coverage.ts";
 export { checkMargins, type MarginFinding, type CatalogRow } from "./margin-check.ts";
@@ -49,9 +50,15 @@ export interface CauldronOptions {
   stepLimit?: number;
   /** Shrink candidates: attempt to shorten replays for each cluster. */
   shrink?: boolean;
+  /** What to compare at each step. Default "full". See compare.ts. */
+  compare?: CompareMode;
 }
 
 export function runCauldron(engines: Engines, opts: CauldronOptions): CauldronResult {
+  return withCompareMode(opts.compare ?? "full", () => runCauldronIn(engines, opts));
+}
+
+function runCauldronIn(engines: Engines, opts: CauldronOptions): CauldronResult {
   const { inputs, seeds, stepLimit = 2000, shrink = true } = opts;
 
   const tracker = new CoverageTracker();
