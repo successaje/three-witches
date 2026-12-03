@@ -4,7 +4,7 @@
 // writes a report with clusters, coverage, and replays.
 
 import { readFileSync, writeFileSync, existsSync, mkdirSync } from "node:fs";
-import { resolve, basename } from "node:path";
+import { resolve, basename, relative } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { validateGrimoire, type Grimoire } from "./grimoire-schema.ts";
 import { generateInput } from "./inputs.ts";
@@ -247,7 +247,7 @@ export async function trialCommand(args: string[]): Promise<void> {
 
   const report = {
     date: new Date().toISOString(),
-    subject,
+    subject: relative(REPO, subjectPath),
     engines: passing,
     compare: compareMode,
     excluded,
