@@ -7,7 +7,7 @@
       "description": "Runs pnpm test from the workspace root after each spec task completes and reports any failures.",
       "action": {
         "type": "command",
-        "command": "cd /Users/finisher/Documents/github/three-witches && pnpm test --reporter=verbose 2>&1 | tail -60",
+        "command": "pnpm test --reporter=verbose 2>&1 | tail -60",
         "timeout": 120
       }
     }
