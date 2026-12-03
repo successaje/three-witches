@@ -1,0 +1,132 @@
+[sandbox] Sandbox is on. Current network mode: block all. MCP isolation is unconfirmed.
+[sandbox] Sandbox is on. Current network mode: block all.
+I'll build the witch engine for "Wicks and Wraiths" by following the instructions carefully. Let me start by examining the input files, then write my READING.md before any code.
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] List Directory
+[tool] status: InProgress
+[tool] status: Completed
+[tool] List Directory
+[tool] status: InProgress
+[tool] status: Completed
+Now I'll write `engine/READING.md` first, going through each clause systematically to document my understanding and any choices I need to make.
+[tool] Write File
+[tool] status: Pending
+[tool] status: Completed
+Now I'll implement the engine in `engine/index.ts`:
+[tool] Write File
+[tool] status: Pending
+[tool] status: Completed
+Now I'll write comprehensive tests:
+[tool] Write File
+[tool] status: Pending
+[tool] status: Completed
+Now let's run the tests to see what needs fixing:
+[tool] Run tests to check for errors
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Failed: Run tests to check for errors
+I need to fix two issues:
+
+1. The seven lanterns test - the game isn't ending when it should
+2. The scoring test - player 2's score should be 0 but it's -5
+
+Let me check the seven lanterns issue first. The problem is that the draw happens before checking game end. Let me trace through the logic:
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+Let me look at the apply function where the seven lanterns check happens:
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+The issue is that in the test, the state is manipulated directly without properly initializing all the fields. Let me look at the test:
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+The test sets up a lane with 6 lanterns and lights a 7th. The issue is that after drawing (which doesn't happen because path is empty), we're in the main-action phase. The game should check for 7 lanterns at the end of the turn, which is in `endTurnAndAdvance`. But we also need to check after the bonus phase. Let me trace through:
+
+1. Draw phase (skipped, path empty)
+2. Light amber 7 (6 -> 7, matches color amber)
+3. This triggers bonus phase
+4. But the test expects game to end
+
+The issue is that the matching color of the 7th lantern triggers a bonus phase, so the turn isn't complete yet. The test is at the bonus phase, not the end of turn. Let me check if the 7 is matching - actually, the last card in lane is rank 6, which is amber, and we're placing amber 7. So yes, it matches and triggers bonus.
+
+But the issue is different - let me re-check. The problem is the test expects `toAct` to return `null` after applying the action, but we're in bonus phase. Let me fix the test to actually end the turn:
+
+Actually wait, let me re-read clause {#c21}: "The game ends straight away if, at the end of any player's turn, any lane holds seven lanterns."
+
+"At the end of any player's turn" - does this mean after the bonus phase is complete? Or after any action? I think it means after the turn is fully complete, including bonus phase. So the test needs to end the turn properly.
+
+But actually, I think there's an interpretation issue. Let me check my READING.md interpretation. I said the check happens "after the turn is complete, including any bonus lantern." So the game shouldn't end until the bonus phase is resolved.
+
+Let me modify the test to handle this correctly:
+[tool] Replace in File
+[tool] status: Pending
+[tool] status: Completed
+Now let's fix the scoring test. The issue is player 2 has -5 when it should be 0. Let me check the test:
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+The test sets lane and hand for players 0 and 1, but doesn't set anything for player 2. After `JSON.parse(JSON.stringify(state))`, player 2 should still have their initial 5 cards from setup. The problem is that we're not explicitly clearing player 2's hand. Let me check what happens: player 2 starts with 5 cards from setup, and if any of them are wraiths, they'll be penalized.
+
+The fix is to explicitly set player 2's state in the test:
+[tool] Replace in File
+[tool] status: Pending
+[tool] status: Completed
+Now let's run the tests again:
+[tool] Run tests again after fixes
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+Excellent! All tests pass. However, I need to review my implementation because I realized there's an issue with how I'm handling the feed action vs the light action. They both use the same card structure, so I need to disambiguate them better. Let me check the legal() function:
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+I see the issue - I'm using the deduplication to handle the fact that feed covers all cards. But this means that if a card can be both lit and fed, it only appears once in the actions list. The problem is in `apply`, I need to determine which action was intended. Let me check how I'm handling this:
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+I see the approach - in `apply`, I check if the card *could* be lit, and if so, I light it. Otherwise, I feed it. This is a heuristic but it's problematic because it means the player doesn't have a true choice between lighting and feeding the same card.
+
+Actually, looking at this more carefully, this is a design choice I need to document. The issue is that the Grimoire only defines three action shapes: `light`, `sendWraith`, and `feed`. But my implementation doesn't distinguish between `light` and `feed` - both use `{ card: ... }`. 
+
+Let me check the Grimoire action shapes again:
+
+```json
+"actions": {
+  "light": { "card": "card" },
+  "sendWraith": { "card": "card", "target": "seat" },
+  "feed": { "card": "card" },
+  "endTurn": {}
+}
+```
+
+So `light` and `feed` have the same shape! This is the key issue. The Grimoire doesn't distinguish them structurally. So my approach of using context (is this card legal to light?) to determine the action is actually the right approach. If a card can be lit, we prefer lighting. If it can't be lit, feeding is the only option.
+
+However, this means the player doesn't get to *choose* to feed a card that could be lit. Is this what the rules intend? Let me re-read the rules:
+
+{#c11} says "Put a lantern from your hand at the end of your lane..."
+{#c14} says "Put any one card from your hand on the bonfire."
+
+The rules describe these as alternatives ("do exactly one of the following"), so the player should be able to choose. But the Grimoire action shapes don't distinguish them!
+
+This is actually an ambiguity in the design of the problem itself, not the rulebook. Let me add this as a choice in my READING.md and document how I resolved it:
+[tool] Replace in File
+[tool] status: Pending
+[tool] status: Completed
+Now I need to add a choice citation in my code where I make this disambiguation:
+[tool] Replace in File
+[tool] status: Pending
+[tool] status: Completed
+[tool] Replace in File
+[tool] status: Pending
+[tool] status: Completed
+Error: agent "witch-a" not found, stopping (exit 4)

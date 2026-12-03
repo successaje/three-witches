@@ -46,7 +46,8 @@ const WRITE_TOOLS = /(write|append|replace|edit|delete|remove|create|move|rename
 const GLOB_TOOLS = /glob|file_search/i;
 const PATH_KEYS = /^(path|paths|file|files|file_path|filepath|filename|target_file|dir|directory|cwd|working_dir|working_directory|target|target_path|source|source_path|dest|destination|old_path|new_path|glob|include|root|uri)$/i;
 // Keys whose strings are code, prose or search text, never a location.
-const CONTENT_KEYS = /^(content|contents|text|file_text|new_str|old_str|new_string|old_string|insert_text|pattern|patterns|query|regex|description|explanation|summary|message|reason|diff|patch|command|cmd)$/i;
+// CLI V3's str_replace sends oldStr/newStr (camelCase), so both spellings count.
+const CONTENT_KEYS = /^(content|contents|text|file_?text|new_?str|old_?str|new_?string|old_?string|insert_?text|pattern|patterns|query|regex|description|explanation|summary|message|reason|diff|patch|command|cmd)$/i;
 const looksLikePath = (s) =>
   /^(\/|~|\.{1,2}(\/|$)|file:\/\/)/.test(s) || /^[\w@.-]+(\/[\w@.*?{}[\]-]*)+\/?$/.test(s);
 

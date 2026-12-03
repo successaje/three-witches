@@ -17,6 +17,7 @@ test-results/
 *.log
 # Guard and audit logs copied back from cells are evidence; keep them.
 !reports/guard/*.log
+!reports/summons/*.log
 
 # OS and editors
 .DS_Store

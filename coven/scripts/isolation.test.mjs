@@ -92,6 +92,15 @@ test("witches write only in engine/, Hecate only in out/", () => {
   blocks(hecateCell, "delete_file", { path: "inputs/rulebook.md" });
 });
 
+test("edits whose text starts with a // comment are content, not a path (CLI V3 camelCase keys)", () => {
+  // Seen in the first real summon, Dec 3: str_replace sends oldStr/newStr.
+  const code = "// Feed the bonfire\nfor (const card of hand) {\n  actions.push({ feed: { card } });\n}";
+  allows(witchCell, "str_replace", { path: "engine/index.ts", oldStr: code, newStr: code + "\n// done" });
+  allows(witchCell, "fs_write", { path: "engine/index.ts", text: "// header\nexport default {};" });
+  allows(witchCell, "fs_write", { path: "engine/index.ts", fileText: "/* block */ export default {};" });
+  blocks(witchCell, "str_replace", { path: "inputs/rulebook.md", oldStr: "a", newStr: "b" }, /isn't writable/);
+});
+
 test("web, MCP, sub-agents and unknown tools are off", () => {
   blocks(witchCell, "web_search", { query: "hearts card game rules" }, /Web tools are off/);
   blocks(witchCell, "web_fetch", { url: "https://www.pagat.com" });
