@@ -4,7 +4,7 @@
 
 You give Three Witches a rulebook in plain language. Three AI agents from three different model families, the witches, each turn it into code on their own, without seeing each other's work. A harness, the Cauldron, plays thousands of games through the engines in lockstep. Wherever they disagree, you get the clauses behind the split, each witch's own notes on them, and the shortest game that triggers it.
 
-**See it:** [the gallery](https://successaje.github.io/three-witches/) shows the real results below, with every split replayable step by step.
+**See it:** [the gallery](https://three-witches.vercel.app) shows the real results below, with every split replayable step by step.
 
 Built with [Kiro](https://kiro.dev) for [Kiroween 2026](https://kiroween.devpost.com/), in the Skeleton Crew category:
 

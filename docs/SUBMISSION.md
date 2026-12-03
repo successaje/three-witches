@@ -10,7 +10,7 @@ Three Witches has three AI models from different families implement your ruleboo
 
 ## Links
 
-- **Gallery:** https://successaje.github.io/three-witches/ (live once the repo is public and Pages is on)
+- **Gallery:** https://three-witches.vercel.app
 - **Repo:** https://github.com/successaje/three-witches
 
 ## Inspiration

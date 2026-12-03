@@ -13,8 +13,8 @@ Updated Thu Dec 3, 2026.
 - **Not done:** Promo's witches haven't been summoned, and Hecate hasn't run on the clusters. Both need Kiro credits.
 
 **Waiting on you, in order:**
-1. Make the GitHub repo public. The rules require it, and Pages needs it.
-2. Turn on GitHub Pages with "GitHub Actions" as the source, then check the gallery loads.
+1. **Done:** the repo is public, and the gallery is live at https://three-witches.vercel.app.
+2. Add the gallery URL to the repo's About box on GitHub.
 3. Record the video from `docs/SUBMISSION.md` (under 3 minutes).
 4. Write "What we learned" and your social post in your own words.
 5. Submit on Devpost before Fri Dec 4, 2:00 PM PT.

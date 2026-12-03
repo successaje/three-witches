@@ -8,10 +8,10 @@ Source: [Kiroween 2026 official rules](https://kiroween.devpost.com/rules), read
 |---|---|---|
 | A working software application "built using Kiro (IDE, CLI, Web, and/or Kiro Crew)". "Insufficient use of Kiro will result in disqualification." | In progress | Kiro wrote the product code (D2). coven-core was written in Kiro IDE (Nov 24–25). The run commands and the Promo trial were written by Kiro CLI (Dec 3), with specs in `.kiro/specs/`. Custom agents, hooks, steering, headless CLI and the sandbox are part of the product (see `docs/ARCHITECTURE.md`). |
 | Newly created after Oct 30, 2026, 9:00 PT; disclose any pre-existing code. | OK | Repo created Nov 19, 2026. No pre-existing code. Third-party libraries are standard dependencies. |
-| Public repo with an open-source license, visible in GitHub's About section. | Partly | MIT `LICENSE` is committed. The repo is **private** until you choose to make it public, which must happen before you submit. |
+| Public repo with an open-source license, visible in GitHub's About section. | Done (Dec 3) | Public at https://github.com/successaje/three-witches, and GitHub detects the MIT license. Add the gallery URL to the About box. |
 | `/.kiro` at the repo root, not in `.gitignore`. | OK | `.kiro/agents`, `.kiro/prompts` and `.kiro/steering` are committed. `.gitignore` doesn't mention `.kiro`. |
 | All source code, assets and instructions needed to run it. | Ongoing | README setup steps; each app gets its own README. |
-| A working URL, free to test through judging. | Ready, not live | The gallery (`site/`) deploys to GitHub Pages through `.github/workflows/pages.yml`. It goes live once the repo is public and Pages is set to GitHub Actions: https://successaje.github.io/three-witches/ |
+| A working URL, free to test through judging. | Live | https://three-witches.vercel.app, a static deploy of `site/` on Vercel. It redeploys on every push to main, with the project's root directory set to `site`. Free, with no account needed. |
 | Demo video under 3 minutes, with no third-party trademarks or copyrighted music. | Planned | The script is in the build spec. Hearts is a traditional game, but keep publisher names and logos out of the video. Use original or licence-free music. |
 | A write-up on how Kiro was used: surfaces, custom agents, hooks, specs vs vibe coding, steering, MCP, powers. | Planned | See the evidence map below. |
 | Skeleton Crew: a template plus two apps in separate folders. | Planned | `coven/` is the template. `apps/tabletop/` and `apps/promo/` are the apps. |
