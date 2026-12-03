@@ -14,7 +14,7 @@ Updated Thu Dec 3, 2026.
 
 **Waiting on you, in order:**
 1. **Done:** the repo is public, and the gallery is live at https://three-witches.vercel.app.
-2. Add the gallery URL to the repo's About box on GitHub.
+2. **Done:** the repo's About box links to the gallery.
 3. Record the video from `docs/SUBMISSION.md` (under 3 minutes).
 4. Write "What we learned" and your social post in your own words.
 5. Submit on Devpost before Fri Dec 4, 2:00 PM PT.
