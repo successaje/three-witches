@@ -13,6 +13,7 @@
     "day1": "node coven/scripts/day1.mjs",
     "reskin:hex": "node apps/tabletop/scripts/reskin-hex.mjs",
     "reskin:check": "node apps/tabletop/scripts/reskin-hex.mjs --check",
-    "coven": "node coven/src/cli.ts"
+    "coven": "node coven/src/cli.ts",
+    "site:data": "node --permission --allow-fs-read=. --allow-fs-write=./site/data site/build-data.ts"
   }
 }

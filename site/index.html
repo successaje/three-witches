@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Three Witches</title>
+<meta name="description" content="Three AI models implement your rulebook independently. Wherever their games disagree, you get the sentence that allowed it and the shortest game that proves it.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..600&display=swap">
+<link rel="stylesheet" href="styles.css">
+<script>
+  // Apply a saved theme before paint, so there's no flash.
+  try { const t = localStorage.getItem("tw-theme"); if (t === "dark" || t === "light") document.documentElement.dataset.theme = t; } catch {}
+</script>
+</head>
+<body>
+<header class="top gutter">
+  <div class="wrap top-inner">
+    <a class="brand" href="#home" aria-label="Three Witches, home">
+      <span class="brand-name">Three Witches</span>
+      <span class="sigils" aria-hidden="true"><span class="sigil-a">▲</span><span class="sigil-b">●</span><span class="sigil-c">◆</span></span>
+    </a>
+    <nav class="nav" aria-label="Screens">
+      <a href="#home">Coven</a>
+      <a href="#summon">Summon</a>
+      <a href="#trial">Trial</a>
+      <a href="#rulebook">Rulebook</a>
+      <a href="#split">The split</a>
+      <a href="#promo">Promo</a>
+    </nav>
+    <div class="top-tools">
+      <button class="theme-btn" id="themeBtn" type="button" aria-label="Switch theme"><span id="themeIcon" aria-hidden="true">☾</span><span id="themeLabel">Midnight</span></button>
+    </div>
+  </div>
+</header>
+
+<main class="gutter">
+  <div class="wrap" id="app">
+    <p class="loading">Opening the grimoire…</p>
+  </div>
+</main>
+
+<footer class="foot gutter">
+  <p class="wrap">Every number on this site comes from a real run in the repository: the witches' engines, their logs and the trial reports are all committed. Built with Kiro for Kiroween 2026. <a href="https://github.com/successaje/three-witches">Source on GitHub</a>.</p>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="app.js" type="module"></script>
+</body>
+</html>
