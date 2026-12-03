@@ -6,7 +6,7 @@ Source: [Kiroween 2026 official rules](https://kiroween.devpost.com/rules), read
 
 | Requirement (rules wording, shortened) | Status | Evidence or next step |
 |---|---|---|
-| A working software application "built using Kiro (IDE, CLI, Web, and/or Kiro Crew)". "Insufficient use of Kiro will result in disqualification." | Planned | Kiro writes the product code (D2). Specs, agents, hooks, steering, headless CLI, sandbox, powers and MCP are all part of the product (see `docs/ARCHITECTURE.md`). |
+| A working software application "built using Kiro (IDE, CLI, Web, and/or Kiro Crew)". "Insufficient use of Kiro will result in disqualification." | In progress | Kiro wrote the product code (D2). coven-core was written in Kiro IDE (Nov 24–25). The run commands and the Promo trial were written by Kiro CLI (Dec 3), with specs in `.kiro/specs/`. Custom agents, hooks, steering, headless CLI and the sandbox are part of the product (see `docs/ARCHITECTURE.md`). |
 | Newly created after Oct 30, 2026, 9:00 PT; disclose any pre-existing code. | OK | Repo created Nov 19, 2026. No pre-existing code. Third-party libraries are standard dependencies. |
 | Public repo with an open-source license, visible in GitHub's About section. | Partly | MIT `LICENSE` is committed. The repo is **private** until you choose to make it public, which must happen before you submit. |
 | `/.kiro` at the repo root, not in `.gitignore`. | OK | `.kiro/agents`, `.kiro/prompts` and `.kiro/steering` are committed. `.gitignore` doesn't mention `.kiro`. |
@@ -39,6 +39,8 @@ Source: [Kiroween 2026 official rules](https://kiroween.devpost.com/rules), read
 ## What Claude Code wrote
 
 Disclose this in the write-up (D2). Kiro wrote everything not listed here.
+
+**Kiro CLI sessions driven by Claude Code (Dec 3–4).** With the deadline a day away, the owner asked Claude Code to drive Kiro CLI for the rest of the build. Claude Code wrote each task brief, ran `kiro-cli chat` in the repo with the builder fence on, reviewed the result, and committed it. Each of those commits says it was written by Kiro and carries no Claude co-author line. The briefs asked Kiro to write a spec first, which is why `.kiro/specs/run-commands/` and `.kiro/specs/promo-trial/` exist.
 
 | Path | What it is |
 |---|---|
