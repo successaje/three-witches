@@ -11,7 +11,7 @@ Source: [Kiroween 2026 official rules](https://kiroween.devpost.com/rules), read
 | Public repo with an open-source license, visible in GitHub's About section. | Partly | MIT `LICENSE` is committed. The repo is **private** until you choose to make it public, which must happen before you submit. |
 | `/.kiro` at the repo root, not in `.gitignore`. | OK | `.kiro/agents`, `.kiro/prompts` and `.kiro/steering` are committed. `.gitignore` doesn't mention `.kiro`. |
 | All source code, assets and instructions needed to run it. | Ongoing | README setup steps; each app gets its own README. |
-| A working URL, free to test through judging. | Planned | Gallery mode on static hosting. Access code (if live mode ships) goes in the private submission field. |
+| A working URL, free to test through judging. | Ready, not live | The gallery (`site/`) deploys to GitHub Pages through `.github/workflows/pages.yml`. It goes live once the repo is public and Pages is set to GitHub Actions: https://successaje.github.io/three-witches/ |
 | Demo video under 3 minutes, with no third-party trademarks or copyrighted music. | Planned | The script is in the build spec. Hearts is a traditional game, but keep publisher names and logos out of the video. Use original or licence-free music. |
 | A write-up on how Kiro was used: surfaces, custom agents, hooks, specs vs vibe coding, steering, MCP, powers. | Planned | See the evidence map below. |
 | Skeleton Crew: a template plus two apps in separate folders. | Planned | `coven/` is the template. `apps/tabletop/` and `apps/promo/` are the apps. |
@@ -49,6 +49,8 @@ Disclose this in the write-up (D2). Kiro wrote everything not listed here.
 | `coven/scripts/isolation.mjs` and its tests, `coven/scripts/profiles.test.mjs` | Isolation guard (with its audit log) and profile checks |
 | `coven/scripts/day1.mjs` and its tests | The Day 1 check script, which tests Kiro against the cell design |
 | `.kiro/hooks/builder-fence.json`, `coven/scripts/builder-fence.mjs` and its tests, `.kiroignore` | The builder fence |
+| `coven/src/cauldron/normalize.ts` and its test; the behaviour compare mode in `coven/src/cauldron/compare.ts` and `index.ts`; the `oneOf` input in `coven/src/grimoire-schema.ts`; the two-engine, warning and report changes in `coven/src/trial-command.ts` | Written after the Kiro account reached its monthly usage limit (Dec 3), so Kiro couldn't make these fixes (D15) |
+| `site/` | The gallery site and its data builder, written after the usage limit |
 | `coven/ui/icons/` | The four Hex suit icons |
 | `coven/cell/` | Cell template and its contract |
 | `apps/tabletop/scripts/reskin-hex.mjs`, `apps/tabletop/games/hearts/grimoire.json` | Hex reskin script and draft Hearts Grimoire |

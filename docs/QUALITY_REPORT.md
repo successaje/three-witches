@@ -2,6 +2,36 @@
 
 Claude Code reviews each milestone before the next one starts and records the results here. The newest entry goes first. A test is listed as passing only if it ran and passed.
 
+## Dec 3: first real trial, and the gallery
+
+**Kiro's usage limit.** Witch B's re-summon was stopped by Kiro: "You've reached your monthly usage limit." No Kiro session can run after that, which rules out witch fix requests, Promo summons and Kiro-built site work. The rest was written by Claude Code (see `docs/HACKATHON_COMPLIANCE.md`).
+
+**Conformance on the three engines:**
+
+| Witch | Result |
+|---|---|
+| A | Observation adds `currentPlayer`, outside the vocabulary. |
+| B | Liveness: at step 42 it names player 2 to act but offers no legal moves. |
+| C | Observation adds `hands`, outside the vocabulary. |
+
+Comparing raw observations would split every game at step 0, so trials now compare behaviour (D15).
+
+**Found on the way:**
+- Kiro's schema rejected `{ "oneOf": "seat" }`, which its own input generator produced.
+- `splitPattern` ignored legal actions, so every legal-move split read "A-B-C".
+- Kiro's trial required all three engines to pass, despite its "at least 2" message.
+- C writes "light" moves without the Grimoire's `card` field name. In the first 50-game run that made all 50 games "split" at the first move, although A and C allowed exactly the same moves. The normalizer fixes it; the report counts 109,522 rewrites.
+
+All four are fixed and tested: 85 vitest tests and 37 node tests pass.
+
+**Verified:**
+- `pnpm coven trial apps/tabletop/games/wicks-and-wraiths --games 1000` ran under Node's permission model: it could read the repo and write only to `reports/`. It loads the engines in the main process rather than in a worker (rule 4), so all three engines were screened first: type-only imports, and no `node:` modules, `process`, `fetch` or dynamic code.
+- **Result:** 1,000 games, 393 split, 60.7% agreement, and two clusters, both over whose turn it is at c16/c19.
+- I replayed cluster 1's shortest game (seed 94, 4 moves) by hand. Seat 0 lights an amber 10 on an amber 7, which earns c16's extra lantern, but no lantern goes above 10. A keeps seat 0 to act with only "end turn"; C passes the turn to seat 1.
+- **The gallery** (`site/`) was checked in the browser: all six screens, both themes, desktop and 375px. The replay steps with ← → Home End. `site/data/site.json` contains no home-folder paths or emails; cell paths show as `<cell>`.
+
+**Not done:** Promo summons, Hecate verdicts and witch fix requests all need Kiro credits.
+
 ## Dec 3: first real summon, on Wicks and Wraiths
 
 Kiro built `pnpm coven summon` and `pnpm coven trial` from a task brief. Claude Code wrote the brief and drove the Kiro CLI session. The first real summon ran the three witches in parallel:

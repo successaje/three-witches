@@ -1,10 +1,23 @@
 # Progress
 
-Updated Tue Nov 24, 2026. Kiro IDE is installed, the workspace is trusted, and the builder fence is verified.
+Updated Thu Dec 3, 2026.
 
 ## Where things stand
 
-The configuration, the guardrails and the plans are in place. No product code exists yet, by design: Kiro writes it (D2). The build is three days behind the original plan. The plan is now a sequence of steps, each starting as soon as the one before it is done, with the balance report, live mode and the Crew bot cut (D12).
+**Submission due Fri Dec 4, 2:00 PM PT.** The product runs end to end on Wicks and Wraiths, and the gallery is ready to deploy.
+
+- **Built by Kiro:** coven-core (IDE, Nov 24–25), the summon and trial commands, and the Promo trial (CLI, Dec 3, with specs in `.kiro/specs/`).
+- **First real summon (Dec 3):** three engines, one per model family. Witch B was excluded by conformance; its witch was cut off when the Kiro account reached its monthly usage limit.
+- **First real trial:** 1,000 games. A and C agree in 60.7%; every split is over c16 and c19, the extra lantern. Report in `reports/trials/`.
+- **After the usage limit,** Claude Code wrote the behaviour comparison (D15) and the gallery site (`site/`).
+- **Not done:** Promo's witches haven't been summoned, and Hecate hasn't run on the clusters. Both need Kiro credits.
+
+**Waiting on you, in order:**
+1. Make the GitHub repo public. The rules require it, and Pages needs it.
+2. Turn on GitHub Pages with "GitHub Actions" as the source, then check the gallery loads.
+3. Record the video from `docs/SUBMISSION.md` (under 3 minutes).
+4. Write "What we learned" and your social post in your own words.
+5. Submit on Devpost before Fri Dec 4, 2:00 PM PT.
 
 **Done (Claude Code):**
 - **Kiro CLI 3.5.0 installed and signed in. Day 1 checks pass** (fourth run, report in `reports/day1/`). The runs found two real problems, now fixed: the planned models aren't on your account (D13), and Kiro's sandbox didn't stop witch scripts reading your home folder (D14).
@@ -22,20 +35,6 @@ The configuration, the guardrails and the plans are in place. No product code ex
 - **Hex suit icons:** Moons, Bones, Candles and Hexes at 16, 20 and 24px in `coven/ui/icons/`.
 - **Research:** competitors and design references, summarised in the vision and design docs.
 - **Video capture list:** `docs/VIDEO_CAPTURE.md` lists the 13 build moments to record as they happen, with privacy and trademark checks and a clip log.
-
-**Waiting on you:**
-
-| Item | Why it blocks | Needed by |
-|---|---|---|
-| Request hackathon credits | Credits fund the summons; approval takes up to 48 business hours | Today (hard deadline Dec 1, 12:00 PT) |
-| The blind Hearts text, from someone who hasn't seen the list, `docs/` or the design preview | It's the benchmark; it gets committed with Hex and the answer key before its first summon | Tue Nov 24. If later, Wicks and Wraiths goes first. |
-| Review Wicks and Wraiths | It may have to stand in for Hearts in the first summon, and it freezes after its first trial | Tue Nov 24 |
-| Review Cobweb Corner and its answer key | It freezes after its first trial | Before build step 7 |
-| Make the GitHub repo public | A rules requirement; it's private for now | Thu Dec 3, before you submit |
-
-## Next action
-
-In Kiro IDE, ask Kiro to create the tests-after-task hook (Day 1 step 7). Then start build step 1 right away: create the coven-core spec in Kiro from `docs/PRODUCT_REQUIREMENTS.md` and run Requirements Analysis on it.
 
 ## When the blind Hearts text arrives
 
