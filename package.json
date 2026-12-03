@@ -7,7 +7,9 @@
     "node": ">=24"
   },
   "scripts": {
+    "test": "pnpm -r --filter @three-witches/coven test && node --test 'coven/scripts/*.test.mjs'",
     "test:guard": "node --test 'coven/scripts/*.test.mjs'",
+    "test:coven": "pnpm --filter @three-witches/coven test",
     "day1": "node coven/scripts/day1.mjs",
     "reskin:hex": "node apps/tabletop/scripts/reskin-hex.mjs",
     "reskin:check": "node apps/tabletop/scripts/reskin-hex.mjs --check"

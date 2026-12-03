@@ -1,0 +1,31 @@
+{
+  "name": "@three-witches/coven",
+  "private": true,
+  "version": "0.0.1",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "exports": {
+    "./contract": "./src/contract.ts",
+    "./grimoire-schema": "./src/grimoire-schema.ts",
+    "./scenario-schema": "./src/scenario-schema.ts",
+    "./conformance": "./src/conformance/index.ts",
+    "./cauldron": "./src/cauldron/index.ts",
+    "./hecate": "./src/hecate/index.ts",
+    "./summon": "./src/summon/index.ts"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@vitest/coverage-v8": "^2.1.8",
+    "esbuild": "^0.28.2",
+    "fast-check": "^3.22.0",
+    "vitest": "^2.1.8"
+  }
+}

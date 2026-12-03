@@ -1,0 +1,4 @@
+packages:
+  - "coven"
+  - "apps/tabletop"
+  - "apps/promo"
