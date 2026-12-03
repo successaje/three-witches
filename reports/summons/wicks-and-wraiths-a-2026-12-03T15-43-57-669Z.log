@@ -1,0 +1,125 @@
+[sandbox] Sandbox is on. Current network mode: block all. MCP isolation is unconfirmed.
+[sandbox] Sandbox is on. Current network mode: block all.
+I'll start by examining the inputs to understand what I'm working with, then write the READING.md before any code.
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] List Directory
+[tool] status: InProgress
+[tool] status: Completed
+Now I'll create the READING.md file, analyzing each clause and documenting my interpretation and any choices I need to make.
+[tool] Write File
+[tool] status: Pending
+[tool] status: Completed
+Now I'll write the engine implementation:
+[tool] Write File
+[tool] status: Pending
+[tool] status: Completed
+Now I'll create the test file:
+[tool] Write File
+[tool] status: Pending
+[tool] status: Completed
+Now let me check if there's a package.json file to run the tests:
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+Now let's run the tests:
+[tool] Run tests
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Failed: Run tests
+The test is failing because "hands" is not being recognized as a valid Grimoire key. Looking at the grimoire, "hand" (not "hands") is the zone name. Let me check my observe method - it should use "hand" not "hands". But actually, the Grimoire says "hand" is "per: seat", so I need to check how to represent per-seat zones. Let me look at the structure more carefully and fix the observe method:
+[tool] Replace in File
+[tool] status: Pending
+[tool] status: Completed
+Now I need to update the test to check for the correct zone names:
+[tool] Replace in File
+[tool] status: Pending
+[tool] status: Completed
+[tool] Replace in File
+[tool] status: Pending
+[tool] status: Completed
+Now let's run the tests again:
+[tool] Run tests again
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+Perfect! All tests pass. However, I realize I need to review my implementation more carefully. Looking at the action structure in the legal() method, I'm creating actions incorrectly. The Grimoire specifies action shapes like:
+
+```json
+"actions": {
+  "light": { "card": "card" },
+  "sendWraith": { "card": "card", "target": "seat" },
+  "feed": { "card": "card" },
+  "endTurn": {}
+}
+```
+
+So actions should be `{ light: { card: ... } }` not `{ card: ... }`. Let me fix this:
+[tool] Replace in File
+[tool] status: Pending
+[tool] status: Completed
+Now I need to update the apply method to match the new action structure:
+[tool] Replace in File
+[tool] status: Pending
+[tool] status: Completed
+Now I need to update the test file to match the new action structure:
+[tool] Replace in File
+[tool] status: Pending
+[tool] status: Completed
+[tool] Replace in File
+[tool] status: Pending
+[tool] status: Completed
+[tool] Replace in File
+[tool] status: Pending
+[tool] status: Completed
+Now let's run the tests again:
+[tool] Run tests with corrected action structure
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+Excellent! All tests pass. Let me verify the key parts of my implementation once more by reviewing the code:
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+Perfect! The implementation is complete and all tests pass. Let me create a quick summary of what was built:
+
+## Summary
+
+I've successfully built a witch engine for "Wicks and Wraiths" that:
+
+### 1. **engine/READING.md** - Complete clause-by-clause interpretation
+   - Analyzed all 27 clauses from the rulebook
+   - Documented key decisions where the rules were ambiguous:
+     - Wraiths don't stay in lanes; they go to bonfire immediately with the blown-out lantern
+     - Drawing is automatic in `apply`, not a player action
+     - Bonus light phase after matching colors
+     - Path depletion gives remaining players one more turn each
+     - "Seven lanterns" interpreted as >= 7
+     - Scores are 0 during play, calculated only at game end
+
+### 2. **engine/index.ts** - Full game engine implementation
+   - Implements `WitchEngine` interface with all required methods
+   - Proper action shapes matching Grimoire: `{ light: { card } }`, `{ sendWraith: { card, target } }`, `{ feed: { card } }`, `{ endTurn: {} }`
+   - Citations attached to all return values
+   - Pure functions with immutable state
+   - Handles turn phases (main vs bonus)
+   - Game end conditions: 7 lanterns in any lane, or path depletion + final turns
+
+### 3. **engine/index.test.ts** - Comprehensive test suite
+   - All 11 tests passing:
+     - Determinism (same inputs → same outputs)
+     - Immutability (`apply` doesn't mutate)
+     - Action availability (legal actions when toAct is non-null)
+     - Grimoire vocabulary compliance
+     - 200 self-play games finish successfully
+     - Scoring behavior
+     - Game mechanics validation
+
+The engine is ready for comparison with the other witches' implementations to identify ambiguities in the rulebook.

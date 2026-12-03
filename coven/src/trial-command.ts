@@ -5,11 +5,15 @@
 
 import { readFileSync, writeFileSync, existsSync, mkdirSync } from "node:fs";
 import { resolve, basename } from "node:path";
-import { pathToFileURL } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import { validateGrimoire, type Grimoire } from "./grimoire-schema.ts";
 import { generateInput } from "./inputs.ts";
 import { runConformance, type ConformanceResult } from "./conformance/index.ts";
-import { runCauldron, checkMargins, type MarginFinding } from "./cauldron/index.ts";
+import { runCauldron, checkMargins, type MarginFinding, type CompareMode } from "./cauldron/index.ts";
+
+import { normalizeEngine, type NormalizeLog } from "./cauldron/normalize.ts";
+
+const REPO = fileURLToPath(new URL("../../", import.meta.url));
 import type { WitchEngine, Input, Config } from "./contract.ts";
 
 type WitchLabel = "a" | "b" | "c";
@@ -61,10 +65,19 @@ export async function trialCommand(args: string[]): Promise<void> {
   // Parse arguments
   let subjectPath: string | null = null;
   let gameCount = 1000;
+  let compareMode: CompareMode = "behaviour";
 
   for (let i = 0; i < args.length; i++) {
     if (args[i] === "--games" && i + 1 < args.length) {
       gameCount = Number.parseInt(args[i + 1], 10);
+      i++;
+    } else if (args[i] === "--compare" && i + 1 < args.length) {
+      const mode = args[i + 1];
+      if (mode !== "full" && mode !== "behaviour") {
+        console.error('--compare must be "full" or "behaviour"');
+        process.exit(1);
+      }
+      compareMode = mode;
       i++;
     } else if (!subjectPath) {
       subjectPath = args[i];
@@ -72,14 +85,14 @@ export async function trialCommand(args: string[]): Promise<void> {
   }
 
   if (!subjectPath) {
-    console.error("Usage: coven trial <subjectPath> [--games N]");
+    console.error("Usage: coven trial <subjectPath> [--games N] [--compare behaviour|full]");
     process.exit(1);
   }
 
   subjectPath = resolve(subjectPath);
   const subject = subjectPath;
 
-  console.log(`Running trial for ${subject} with ${gameCount} games...\n`);
+  console.log(`Running trial for ${subject} with ${gameCount} games (compare: ${compareMode})...\n`);
 
   // Load and validate grimoire
   const grimoirePath = resolve(subjectPath, "grimoire.json");
@@ -114,22 +127,32 @@ export async function trialCommand(args: string[]): Promise<void> {
   }
 
   const passing: WitchLabel[] = [];
-  const conformanceResults: Record<WitchLabel, ConformanceResult[]> = {
-    a: [],
-    b: [],
-    c: [],
-  };
+  const conformanceResults: Record<WitchLabel, ConformanceResult[]> = { a: [], b: [], c: [] };
+  // In behaviour mode an observation that uses names outside the Grimoire is
+  // bookkeeping, not a reading of the rules, so it's a warning, not an exclusion.
+  const warnings: Partial<Record<WitchLabel, string[]>> = {};
+  const excluded: Partial<Record<WitchLabel, string[]>> = {};
 
   for (const letter of ["a", "b", "c"] as WitchLabel[]) {
     const engine = engines[letter];
     if (!engine) {
+      excluded[letter] = ["engine not loaded"];
       console.log(`[${letter}] ✗ Engine not loaded`);
       continue;
     }
     const results = runConformance(engine, config, conformanceInputs, grimoire);
     conformanceResults[letter] = results;
-    if (printConformanceResults(letter, results)) {
+    const soft = (r: ConformanceResult) => compareMode === "behaviour" && r.check === "schema";
+    const fatal = results.filter((r) => !r.ok && !soft(r)).map((r) => `${r.check}: ${"reason" in r ? r.reason : ""}`);
+    const warned = results.filter((r) => !r.ok && soft(r)).map((r) => `${r.check}: ${"reason" in r ? r.reason : ""}`);
+    if (warned.length) warnings[letter] = warned;
+    if (fatal.length) {
+      excluded[letter] = fatal;
+      console.log(`[${letter}] ✗ Excluded:`);
+      for (const f of fatal) console.log(`  - ${f}`);
+    } else {
       passing.push(letter);
+      console.log(`[${letter}] ✓ Passed${warned.length ? " (warnings: " + warned.join("; ") + ")" : ""}`);
     }
   }
 
@@ -140,16 +163,27 @@ export async function trialCommand(args: string[]): Promise<void> {
     process.exit(1);
   }
 
-  // Build engines object for cauldron (only passing engines)
-  const cauldronEngines: { a: WitchEngine; b: WitchEngine; c: WitchEngine } | null =
-    passing.length === 3 && engines.a && engines.b && engines.c
-      ? { a: engines.a, b: engines.b, c: engines.c }
-      : null;
-
-  if (!cauldronEngines) {
-    console.error("\nError: All three engines must pass to run trials.");
-    process.exit(1);
-  }
+  // With two engines, the missing slot mirrors the second one, so every split
+  // is between the two real engines. The report names the mirror.
+  const mirrored = (["a", "b", "c"] as WitchLabel[]).find((l) => !passing.includes(l));
+  // In behaviour mode, read every engine's actions in the Grimoire's spelling (see normalize.ts).
+  const normalizeLogs: Partial<Record<WitchLabel, NormalizeLog>> = {};
+  const prepared = (l: WitchLabel): WitchEngine => {
+    const engine = engines[l]!;
+    if (compareMode !== "behaviour") return engine;
+    const log: NormalizeLog = { rewrites: {} };
+    normalizeLogs[l] = log;
+    return normalizeEngine(engine, grimoire.actions as Record<string, Record<string, unknown>>, log);
+  };
+  const ready = Object.fromEntries(passing.map((l) => [l, prepared(l)])) as Partial<Record<WitchLabel, WitchEngine>>;
+  // The mirror gets its own wrapper and an unreported log, so rewrites aren't counted twice.
+  const mirrorOf = (l: WitchLabel): WitchEngine =>
+    compareMode === "behaviour"
+      ? normalizeEngine(engines[l]!, grimoire.actions as Record<string, Record<string, unknown>>, { rewrites: {} })
+      : engines[l]!;
+  const slot = (l: WitchLabel): WitchEngine => ready[l] ?? mirrorOf(passing[1]);
+  const cauldronEngines = { a: slot("a"), b: slot("b"), c: slot("c") };
+  if (mirrored) console.log(`\nRunning with ${passing.map((l) => l.toUpperCase()).join(" and ")}; ${mirrored.toUpperCase()} is excluded.`);
 
   // Discover and load input generator
   let inputGenerator: (grimoire: Grimoire, seed: number) => Input;
@@ -191,7 +225,11 @@ export async function trialCommand(args: string[]): Promise<void> {
 
   // Run cauldron
   console.log("Running trials...");
-  const result = runCauldron(cauldronEngines, { inputs, seeds, shrink: true });
+  const result = runCauldron(cauldronEngines, { inputs, seeds, shrink: true, compare: compareMode });
+  if (mirrored) {
+    // Every split is between the two real engines; say so plainly.
+    for (const cluster of result.clusters) cluster.signature.splitPattern = passing.map((l) => l.toUpperCase()).join(" vs ") as typeof cluster.signature.splitPattern;
+  }
 
   // Check for margin findings (promo only)
   let marginFindings: MarginFinding[] = [];
@@ -201,7 +239,7 @@ export async function trialCommand(args: string[]): Promise<void> {
   }
 
   // Write report
-  const reportsPath = resolve(subjectPath, "reports", "trials");
+  const reportsPath = resolve(REPO, "reports", "trials");
   mkdirSync(reportsPath, { recursive: true });
 
   const timestamp = new Date().toISOString().replace(/[:.]/g, "-");
@@ -211,6 +249,10 @@ export async function trialCommand(args: string[]): Promise<void> {
     date: new Date().toISOString(),
     subject,
     engines: passing,
+    compare: compareMode,
+    excluded,
+    warnings,
+    actionRewrites: Object.fromEntries(Object.entries(normalizeLogs).filter(([, log]) => Object.keys(log!.rewrites).length).map(([l, log]) => [l, log!.rewrites])),
     totalGames: result.totalGames,
     gamesDiverged: result.gamesDiverged,
     agreementRate: 1 - result.gamesDiverged / result.totalGames,

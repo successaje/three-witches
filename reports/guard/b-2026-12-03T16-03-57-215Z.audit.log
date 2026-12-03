@@ -1,0 +1,39 @@
+{"at":"2026-12-03T15:45:08.903Z","tool":"read_file","decision":"allow","paths":["/private/var/folders/7j/g1306fq118d6kjb2tb49mg6m0000gn/T/coven-cell-b-9bEpiX/inputs/grimoire.json"]}
+{"at":"2026-12-03T15:45:08.903Z","tool":"read_file","decision":"allow","paths":["/private/var/folders/7j/g1306fq118d6kjb2tb49mg6m0000gn/T/coven-cell-b-9bEpiX/inputs/rulebook.md"]}
+{"at":"2026-12-03T15:45:09.127Z","tool":"list_directory","decision":"allow","paths":["/private/var/folders/7j/g1306fq118d6kjb2tb49mg6m0000gn/T/coven-cell-b-9bEpiX"]}
+{"at":"2026-12-03T15:45:09.128Z","tool":"read_file","decision":"allow","paths":["/private/var/folders/7j/g1306fq118d6kjb2tb49mg6m0000gn/T/coven-cell-b-9bEpiX/inputs/contract.ts"]}
+{"at":"2026-12-03T15:45:15.377Z","tool":"list_directory","decision":"allow","paths":["/private/var/folders/7j/g1306fq118d6kjb2tb49mg6m0000gn/T/coven-cell-b-9bEpiX/engine"]}
+{"at":"2026-12-03T15:45:15.377Z","tool":"read_file","decision":"allow","paths":["/private/var/folders/7j/g1306fq118d6kjb2tb49mg6m0000gn/T/coven-cell-b-9bEpiX/package.json"]}
+{"at":"2026-12-03T15:46:28.386Z","tool":"fs_write","decision":"allow","paths":["/private/var/folders/7j/g1306fq118d6kjb2tb49mg6m0000gn/T/coven-cell-b-9bEpiX/engine/READING.md"]}
+{"at":"2026-12-03T15:47:53.434Z","tool":"fs_write","decision":"allow","paths":["/private/var/folders/7j/g1306fq118d6kjb2tb49mg6m0000gn/T/coven-cell-b-9bEpiX/engine/index.ts"]}
+{"at":"2026-12-03T15:49:09.090Z","tool":"fs_write","decision":"allow","paths":["/private/var/folders/7j/g1306fq118d6kjb2tb49mg6m0000gn/T/coven-cell-b-9bEpiX/engine/engine.test.ts"]}
+{"at":"2026-12-03T15:49:17.115Z","tool":"execute_bash","decision":"allow","command":"cd /private/var/folders/7j/g1306fq118d6kjb2tb49mg6m0000gn/T/coven-cell-b-9bEpiX && npm test"}
+{"at":"2026-12-03T15:49:24.543Z","tool":"str_replace","decision":"allow","paths":["/private/var/folders/7j/g1306fq118d6kjb2tb49mg6m0000gn/T/coven-cell-b-9bEpiX/engine/index.ts"]}
+{"at":"2026-12-03T15:49:30.500Z","tool":"execute_bash","decision":"allow","command":"cd /private/var/folders/7j/g1306fq118d6kjb2tb49mg6m0000gn/T/coven-cell-b-9bEpiX && npm test"}
+{"at":"2026-12-03T15:49:37.170Z","tool":"str_replace","decision":"allow","paths":["/private/var/folders/7j/g1306fq118d6kjb2tb49mg6m0000gn/T/coven-cell-b-9bEpiX/engine/index.ts"]}
+{"at":"2026-12-03T15:49:44.026Z","tool":"str_replace","decision":"allow","paths":["/private/var/folders/7j/g1306fq118d6kjb2tb49mg6m0000gn/T/coven-cell-b-9bEpiX/engine/index.ts"]}
+{"at":"2026-12-03T15:49:49.444Z","tool":"execute_bash","decision":"allow","command":"cd /private/var/folders/7j/g1306fq118d6kjb2tb49mg6m0000gn/T/coven-cell-b-9bEpiX && npm test"}
+{"at":"2026-12-03T15:49:56.248Z","tool":"read_file","decision":"allow","paths":["/private/var/folders/7j/g1306fq118d6kjb2tb49mg6m0000gn/T/coven-cell-b-9bEpiX/engine/index.ts"]}
+{"at":"2026-12-03T15:50:02.730Z","tool":"str_replace","decision":"allow","paths":["/private/var/folders/7j/g1306fq118d6kjb2tb49mg6m0000gn/T/coven-cell-b-9bEpiX/engine/index.ts"]}
+{"at":"2026-12-03T15:50:08.791Z","tool":"execute_bash","decision":"allow","command":"cd /private/var/folders/7j/g1306fq118d6kjb2tb49mg6m0000gn/T/coven-cell-b-9bEpiX && npm test"}
+{"at":"2026-12-03T15:50:16.946Z","tool":"read_file","decision":"allow","paths":["/private/var/folders/7j/g1306fq118d6kjb2tb49mg6m0000gn/T/coven-cell-b-9bEpiX/engine/index.ts"]}
+{"at":"2026-12-03T15:50:36.780Z","tool":"str_replace","decision":"allow","paths":["/private/var/folders/7j/g1306fq118d6kjb2tb49mg6m0000gn/T/coven-cell-b-9bEpiX/engine/index.ts"]}
+{"at":"2026-12-03T15:50:47.379Z","tool":"str_replace","decision":"allow","paths":["/private/var/folders/7j/g1306fq118d6kjb2tb49mg6m0000gn/T/coven-cell-b-9bEpiX/engine/index.ts"]}
+{"at":"2026-12-03T15:50:55.599Z","tool":"str_replace","decision":"allow","paths":["/private/var/folders/7j/g1306fq118d6kjb2tb49mg6m0000gn/T/coven-cell-b-9bEpiX/engine/index.ts"]}
+{"at":"2026-12-03T15:51:03.569Z","tool":"str_replace","decision":"allow","paths":["/private/var/folders/7j/g1306fq118d6kjb2tb49mg6m0000gn/T/coven-cell-b-9bEpiX/engine/index.ts"]}
+{"at":"2026-12-03T15:51:10.634Z","tool":"str_replace","decision":"allow","paths":["/private/var/folders/7j/g1306fq118d6kjb2tb49mg6m0000gn/T/coven-cell-b-9bEpiX/engine/index.ts"]}
+{"at":"2026-12-03T15:51:18.810Z","tool":"str_replace","decision":"allow","paths":["/private/var/folders/7j/g1306fq118d6kjb2tb49mg6m0000gn/T/coven-cell-b-9bEpiX/engine/index.ts"]}
+{"at":"2026-12-03T15:51:26.548Z","tool":"str_replace","decision":"allow","paths":["/private/var/folders/7j/g1306fq118d6kjb2tb49mg6m0000gn/T/coven-cell-b-9bEpiX/engine/index.ts"]}
+{"at":"2026-12-03T15:51:35.116Z","tool":"str_replace","decision":"allow","paths":["/private/var/folders/7j/g1306fq118d6kjb2tb49mg6m0000gn/T/coven-cell-b-9bEpiX/engine/index.ts"]}
+{"at":"2026-12-03T15:51:40.692Z","tool":"execute_bash","decision":"allow","command":"cd /private/var/folders/7j/g1306fq118d6kjb2tb49mg6m0000gn/T/coven-cell-b-9bEpiX && npm test"}
+{"at":"2026-12-03T15:51:48.888Z","tool":"read_file","decision":"allow","paths":["/private/var/folders/7j/g1306fq118d6kjb2tb49mg6m0000gn/T/coven-cell-b-9bEpiX/engine/index.ts"]}
+{"at":"2026-12-03T15:57:06.696Z","tool":"str_replace","decision":"allow","paths":["/private/var/folders/7j/g1306fq118d6kjb2tb49mg6m0000gn/T/coven-cell-b-9bEpiX/engine/index.ts"]}
+{"at":"2026-12-03T15:57:14.499Z","tool":"str_replace","decision":"allow","paths":["/private/var/folders/7j/g1306fq118d6kjb2tb49mg6m0000gn/T/coven-cell-b-9bEpiX/engine/index.ts"]}
+{"at":"2026-12-03T15:57:21.303Z","tool":"execute_bash","decision":"allow","command":"cd /private/var/folders/7j/g1306fq118d6kjb2tb49mg6m0000gn/T/coven-cell-b-9bEpiX && npm test"}
+{"at":"2026-12-03T15:57:29.757Z","tool":"read_file","decision":"allow","paths":["/private/var/folders/7j/g1306fq118d6kjb2tb49mg6m0000gn/T/coven-cell-b-9bEpiX/engine/index.ts"]}
+{"at":"2026-12-03T15:57:44.961Z","tool":"str_replace","decision":"allow","paths":["/private/var/folders/7j/g1306fq118d6kjb2tb49mg6m0000gn/T/coven-cell-b-9bEpiX/engine/engine.test.ts"]}
+{"at":"2026-12-03T15:57:51.988Z","tool":"read_file","decision":"allow","paths":["/private/var/folders/7j/g1306fq118d6kjb2tb49mg6m0000gn/T/coven-cell-b-9bEpiX/engine/engine.test.ts"]}
+{"at":"2026-12-03T15:57:59.974Z","tool":"execute_bash","decision":"allow","command":"cd /private/var/folders/7j/g1306fq118d6kjb2tb49mg6m0000gn/T/coven-cell-b-9bEpiX && npm test"}
+{"at":"2026-12-03T15:58:18.182Z","tool":"str_replace","decision":"allow","paths":["/private/var/folders/7j/g1306fq118d6kjb2tb49mg6m0000gn/T/coven-cell-b-9bEpiX/engine/engine.test.ts"]}
+{"at":"2026-12-03T15:58:34.706Z","tool":"str_replace","decision":"allow","paths":["/private/var/folders/7j/g1306fq118d6kjb2tb49mg6m0000gn/T/coven-cell-b-9bEpiX/engine/engine.test.ts"]}
+{"at":"2026-12-03T15:58:49.206Z","tool":"str_replace","decision":"allow","paths":["/private/var/folders/7j/g1306fq118d6kjb2tb49mg6m0000gn/T/coven-cell-b-9bEpiX/engine/engine.test.ts"]}

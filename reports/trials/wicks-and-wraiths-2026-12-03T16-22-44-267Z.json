@@ -1,0 +1,2143 @@
+{
+  "date": "2026-12-03T16:22:44.272Z",
+  "subject": "/Users/finisher/Documents/github/three-witches/apps/tabletop/games/wicks-and-wraiths",
+  "engines": [
+    "a",
+    "c"
+  ],
+  "compare": "behaviour",
+  "excluded": {
+    "b": [
+      "liveness: legal returned an empty list at step 42 while toAct named player 2"
+    ]
+  },
+  "warnings": {
+    "a": [
+      "schema: observe used unknown key \"currentPlayer\" at step 0 (valid: hand, lane, path, bonfire, score)"
+    ],
+    "c": [
+      "schema: observe used unknown key \"hands\" at step 0 (valid: hand, lane, path, bonfire, score)"
+    ]
+  },
+  "actionRewrites": {
+    "c": {
+      "light": 109522
+    }
+  },
+  "totalGames": 1000,
+  "gamesDiverged": 393,
+  "agreementRate": 0.607,
+  "clusters": [
+    {
+      "id": "c1-kind",
+      "signature": {
+        "kind": "player-to-act",
+        "splitPattern": "A vs C",
+        "actionType": "endTurn",
+        "clauseIds": [
+          "c11",
+          "c12",
+          "c13",
+          "c14",
+          "c15",
+          "c16",
+          "c19"
+        ]
+      },
+      "shortestReplay": {
+        "seed": 94,
+        "input": {
+          "deck": [
+            {
+              "suit": "violet",
+              "rank": "6"
+            },
+            {
+              "suit": "violet",
+              "rank": "8"
+            },
+            {
+              "suit": "amber",
+              "rank": "8"
+            },
+            {
+              "suit": "amber",
+              "rank": "7"
+            },
+            {
+              "suit": "violet",
+              "rank": "4"
+            },
+            {
+              "suit": "amber",
+              "rank": "2"
+            },
+            {
+              "suit": "violet",
+              "rank": "10"
+            },
+            {
+              "suit": "green",
+              "rank": "7"
+            },
+            {
+              "suit": "green",
+              "rank": "2"
+            },
+            {
+              "suit": "violet",
+              "rank": "wraith"
+            },
+            {
+              "suit": "crimson",
+              "rank": "wraith"
+            },
+            {
+              "suit": "crimson",
+              "rank": "5"
+            },
+            {
+              "suit": "amber",
+              "rank": "3"
+            },
+            {
+              "suit": "green",
+              "rank": "10"
+            },
+            {
+              "suit": "crimson",
+              "rank": "7"
+            },
+            {
+              "suit": "amber",
+              "rank": "10"
+            },
+            {
+              "suit": "green",
+              "rank": "4"
+            },
+            {
+              "suit": "violet",
+              "rank": "1"
+            },
+            {
+              "suit": "green",
+              "rank": "8"
+            },
+            {
+              "suit": "crimson",
+              "rank": "4"
+            },
+            {
+              "suit": "green",
+              "rank": "3"
+            },
+            {
+              "suit": "crimson",
+              "rank": "9"
+            },
+            {
+              "suit": "crimson",
+              "rank": "1"
+            },
+            {
+              "suit": "green",
+              "rank": "6"
+            },
+            {
+              "suit": "crimson",
+              "rank": "6"
+            },
+            {
+              "suit": "amber",
+              "rank": "9"
+            },
+            {
+              "suit": "green",
+              "rank": "5"
+            },
+            {
+              "suit": "crimson",
+              "rank": "2"
+            },
+            {
+              "suit": "amber",
+              "rank": "4"
+            },
+            {
+              "suit": "green",
+              "rank": "1"
+            },
+            {
+              "suit": "violet",
+              "rank": "2"
+            },
+            {
+              "suit": "violet",
+              "rank": "5"
+            },
+            {
+              "suit": "violet",
+              "rank": "7"
+            },
+            {
+              "suit": "crimson",
+              "rank": "8"
+            },
+            {
+              "suit": "crimson",
+              "rank": "3"
+            },
+            {
+              "suit": "amber",
+              "rank": "wraith"
+            },
+            {
+              "suit": "violet",
+              "rank": "9"
+            },
+            {
+              "suit": "violet",
+              "rank": "3"
+            },
+            {
+              "suit": "amber",
+              "rank": "5"
+            },
+            {
+              "suit": "green",
+              "rank": "9"
+            },
+            {
+              "suit": "green",
+              "rank": "wraith"
+            },
+            {
+              "suit": "amber",
+              "rank": "6"
+            },
+            {
+              "suit": "crimson",
+              "rank": "10"
+            },
+            {
+              "suit": "amber",
+              "rank": "1"
+            }
+          ],
+          "dealer": 2
+        },
+        "steps": [
+          {
+            "seat": 0,
+            "action": {
+              "light": {
+                "card": {
+                  "rank": "7",
+                  "suit": "amber"
+                }
+              }
+            }
+          },
+          {
+            "seat": 1,
+            "action": {
+              "light": {
+                "card": {
+                  "rank": "7",
+                  "suit": "green"
+                }
+              }
+            }
+          },
+          {
+            "seat": 2,
+            "action": {
+              "feed": {
+                "card": {
+                  "rank": "7",
+                  "suit": "crimson"
+                }
+              }
+            }
+          },
+          {
+            "seat": 0,
+            "action": {
+              "light": {
+                "card": {
+                  "rank": "10",
+                  "suit": "amber"
+                }
+              }
+            }
+          }
+        ]
+      },
+      "frequency": 0.386,
+      "totalGames": 1000,
+      "observations": {
+        "a": {
+          "hand": [
+            [
+              {
+                "suit": "violet",
+                "rank": "10"
+              },
+              {
+                "suit": "violet",
+                "rank": "6"
+              },
+              {
+                "suit": "amber",
+                "rank": "6"
+              },
+              {
+                "suit": "violet",
+                "rank": "3"
+              },
+              {
+                "suit": "crimson",
+                "rank": "3"
+              }
+            ],
+            [
+              {
+                "suit": "violet",
+                "rank": "2"
+              },
+              {
+                "suit": "violet",
+                "rank": "7"
+              },
+              {
+                "suit": "violet",
+                "rank": "9"
+              },
+              {
+                "suit": "green",
+                "rank": "1"
+              },
+              {
+                "suit": "green",
+                "rank": "4"
+              }
+            ],
+            [
+              {
+                "suit": "crimson",
+                "rank": "wraith"
+              },
+              {
+                "suit": "crimson",
+                "rank": "4"
+              },
+              {
+                "suit": "crimson",
+                "rank": "7"
+              },
+              {
+                "suit": "crimson",
+                "rank": "8"
+              }
+            ]
+          ],
+          "lane": [
+            [
+              {
+                "suit": "green",
+                "rank": "6"
+              }
+            ],
+            [
+              {
+                "suit": "green",
+                "rank": "9"
+              }
+            ],
+            [
+              {
+                "suit": "violet",
+                "rank": "4"
+              },
+              {
+                "suit": "violet",
+                "rank": "8"
+              },
+              {
+                "suit": "crimson",
+                "rank": "9"
+              },
+              {
+                "suit": "crimson",
+                "rank": "10"
+              }
+            ]
+          ],
+          "path": [
+            {
+              "suit": "amber",
+              "rank": "5"
+            },
+            {
+              "suit": "amber",
+              "rank": "3"
+            },
+            {
+              "suit": "amber",
+              "rank": "9"
+            },
+            {
+              "suit": "violet",
+              "rank": "5"
+            },
+            {
+              "suit": "green",
+              "rank": "8"
+            },
+            {
+              "suit": "green",
+              "rank": "wraith"
+            },
+            {
+              "suit": "violet",
+              "rank": "1"
+            },
+            {
+              "suit": "amber",
+              "rank": "4"
+            },
+            {
+              "suit": "violet",
+              "rank": "wraith"
+            },
+            {
+              "suit": "amber",
+              "rank": "10"
+            },
+            {
+              "suit": "crimson",
+              "rank": "1"
+            },
+            {
+              "suit": "amber",
+              "rank": "wraith"
+            },
+            {
+              "suit": "crimson",
+              "rank": "2"
+            },
+            {
+              "suit": "green",
+              "rank": "2"
+            },
+            {
+              "suit": "amber",
+              "rank": "8"
+            },
+            {
+              "suit": "green",
+              "rank": "3"
+            },
+            {
+              "suit": "crimson",
+              "rank": "5"
+            },
+            {
+              "suit": "amber",
+              "rank": "7"
+            },
+            {
+              "suit": "amber",
+              "rank": "2"
+            },
+            {
+              "suit": "amber",
+              "rank": "1"
+            }
+          ],
+          "bonfire": [
+            {
+              "suit": "green",
+              "rank": "5"
+            },
+            {
+              "suit": "crimson",
+              "rank": "6"
+            },
+            {
+              "suit": "green",
+              "rank": "10"
+            },
+            {
+              "suit": "green",
+              "rank": "7"
+            }
+          ],
+          "currentPlayer": 2,
+          "phase": "bonus",
+          "gameOver": false,
+          "finalTurnsRemaining": null
+        },
+        "b": {
+          "hands": {
+            "0": [
+              {
+                "suit": "violet",
+                "rank": "10"
+              },
+              {
+                "suit": "violet",
+                "rank": "6"
+              },
+              {
+                "suit": "amber",
+                "rank": "6"
+              },
+              {
+                "suit": "violet",
+                "rank": "3"
+              },
+              {
+                "suit": "crimson",
+                "rank": "3"
+              }
+            ],
+            "1": [
+              {
+                "suit": "violet",
+                "rank": "2"
+              },
+              {
+                "suit": "violet",
+                "rank": "7"
+              },
+              {
+                "suit": "violet",
+                "rank": "9"
+              },
+              {
+                "suit": "green",
+                "rank": "1"
+              },
+              {
+                "suit": "green",
+                "rank": "4"
+              }
+            ],
+            "2": [
+              {
+                "suit": "crimson",
+                "rank": "wraith"
+              },
+              {
+                "suit": "crimson",
+                "rank": "4"
+              },
+              {
+                "suit": "crimson",
+                "rank": "7"
+              },
+              {
+                "suit": "crimson",
+                "rank": "8"
+              }
+            ]
+          },
+          "lanes": {
+            "0": [
+              {
+                "suit": "green",
+                "rank": "6"
+              }
+            ],
+            "1": [
+              {
+                "suit": "green",
+                "rank": "9"
+              }
+            ],
+            "2": [
+              {
+                "suit": "violet",
+                "rank": "4"
+              },
+              {
+                "suit": "violet",
+                "rank": "8"
+              },
+              {
+                "suit": "crimson",
+                "rank": "9"
+              },
+              {
+                "suit": "crimson",
+                "rank": "10"
+              }
+            ]
+          },
+          "path": [
+            {
+              "suit": "amber",
+              "rank": "5"
+            },
+            {
+              "suit": "amber",
+              "rank": "3"
+            },
+            {
+              "suit": "amber",
+              "rank": "9"
+            },
+            {
+              "suit": "violet",
+              "rank": "5"
+            },
+            {
+              "suit": "green",
+              "rank": "8"
+            },
+            {
+              "suit": "green",
+              "rank": "wraith"
+            },
+            {
+              "suit": "violet",
+              "rank": "1"
+            },
+            {
+              "suit": "amber",
+              "rank": "4"
+            },
+            {
+              "suit": "violet",
+              "rank": "wraith"
+            },
+            {
+              "suit": "amber",
+              "rank": "10"
+            },
+            {
+              "suit": "crimson",
+              "rank": "1"
+            },
+            {
+              "suit": "amber",
+              "rank": "wraith"
+            },
+            {
+              "suit": "crimson",
+              "rank": "2"
+            },
+            {
+              "suit": "green",
+              "rank": "2"
+            },
+            {
+              "suit": "amber",
+              "rank": "8"
+            },
+            {
+              "suit": "green",
+              "rank": "3"
+            },
+            {
+              "suit": "crimson",
+              "rank": "5"
+            },
+            {
+              "suit": "amber",
+              "rank": "7"
+            },
+            {
+              "suit": "amber",
+              "rank": "2"
+            },
+            {
+              "suit": "amber",
+              "rank": "1"
+            }
+          ],
+          "bonfire": [
+            {
+              "suit": "green",
+              "rank": "5"
+            },
+            {
+              "suit": "crimson",
+              "rank": "6"
+            },
+            {
+              "suit": "green",
+              "rank": "10"
+            },
+            {
+              "suit": "green",
+              "rank": "7"
+            }
+          ],
+          "currentPlayer": 0,
+          "gameOver": false,
+          "extraLightPending": false
+        },
+        "c": {
+          "hands": {
+            "0": [
+              {
+                "suit": "violet",
+                "rank": "10"
+              },
+              {
+                "suit": "violet",
+                "rank": "6"
+              },
+              {
+                "suit": "amber",
+                "rank": "6"
+              },
+              {
+                "suit": "violet",
+                "rank": "3"
+              },
+              {
+                "suit": "crimson",
+                "rank": "3"
+              }
+            ],
+            "1": [
+              {
+                "suit": "violet",
+                "rank": "2"
+              },
+              {
+                "suit": "violet",
+                "rank": "7"
+              },
+              {
+                "suit": "violet",
+                "rank": "9"
+              },
+              {
+                "suit": "green",
+                "rank": "1"
+              },
+              {
+                "suit": "green",
+                "rank": "4"
+              }
+            ],
+            "2": [
+              {
+                "suit": "crimson",
+                "rank": "wraith"
+              },
+              {
+                "suit": "crimson",
+                "rank": "4"
+              },
+              {
+                "suit": "crimson",
+                "rank": "7"
+              },
+              {
+                "suit": "crimson",
+                "rank": "8"
+              }
+            ]
+          },
+          "lanes": {
+            "0": [
+              {
+                "suit": "green",
+                "rank": "6"
+              }
+            ],
+            "1": [
+              {
+                "suit": "green",
+                "rank": "9"
+              }
+            ],
+            "2": [
+              {
+                "suit": "violet",
+                "rank": "4"
+              },
+              {
+                "suit": "violet",
+                "rank": "8"
+              },
+              {
+                "suit": "crimson",
+                "rank": "9"
+              },
+              {
+                "suit": "crimson",
+                "rank": "10"
+              }
+            ]
+          },
+          "path": [
+            {
+              "suit": "amber",
+              "rank": "5"
+            },
+            {
+              "suit": "amber",
+              "rank": "3"
+            },
+            {
+              "suit": "amber",
+              "rank": "9"
+            },
+            {
+              "suit": "violet",
+              "rank": "5"
+            },
+            {
+              "suit": "green",
+              "rank": "8"
+            },
+            {
+              "suit": "green",
+              "rank": "wraith"
+            },
+            {
+              "suit": "violet",
+              "rank": "1"
+            },
+            {
+              "suit": "amber",
+              "rank": "4"
+            },
+            {
+              "suit": "violet",
+              "rank": "wraith"
+            },
+            {
+              "suit": "amber",
+              "rank": "10"
+            },
+            {
+              "suit": "crimson",
+              "rank": "1"
+            },
+            {
+              "suit": "amber",
+              "rank": "wraith"
+            },
+            {
+              "suit": "crimson",
+              "rank": "2"
+            },
+            {
+              "suit": "green",
+              "rank": "2"
+            },
+            {
+              "suit": "amber",
+              "rank": "8"
+            },
+            {
+              "suit": "green",
+              "rank": "3"
+            },
+            {
+              "suit": "crimson",
+              "rank": "5"
+            },
+            {
+              "suit": "amber",
+              "rank": "7"
+            },
+            {
+              "suit": "amber",
+              "rank": "2"
+            },
+            {
+              "suit": "amber",
+              "rank": "1"
+            }
+          ],
+          "bonfire": [
+            {
+              "suit": "green",
+              "rank": "5"
+            },
+            {
+              "suit": "crimson",
+              "rank": "6"
+            },
+            {
+              "suit": "green",
+              "rank": "10"
+            },
+            {
+              "suit": "green",
+              "rank": "7"
+            }
+          ],
+          "currentPlayer": 0,
+          "gameOver": false,
+          "extraLightPending": false
+        }
+      },
+      "citations": {
+        "a": [
+          {
+            "clause": "c16",
+            "kind": "rule"
+          },
+          {
+            "clause": "c19",
+            "kind": "rule"
+          }
+        ],
+        "b": [
+          {
+            "clause": "c11",
+            "kind": "rule"
+          },
+          {
+            "clause": "c12",
+            "kind": "rule"
+          },
+          {
+            "clause": "c13",
+            "kind": "rule"
+          },
+          {
+            "clause": "c14",
+            "kind": "rule"
+          },
+          {
+            "clause": "c15",
+            "kind": "rule"
+          }
+        ],
+        "c": [
+          {
+            "clause": "c11",
+            "kind": "rule"
+          },
+          {
+            "clause": "c12",
+            "kind": "rule"
+          },
+          {
+            "clause": "c13",
+            "kind": "rule"
+          },
+          {
+            "clause": "c14",
+            "kind": "rule"
+          },
+          {
+            "clause": "c15",
+            "kind": "rule"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c2-kind",
+      "signature": {
+        "kind": "player-to-act",
+        "splitPattern": "A vs C",
+        "actionType": "endTurn",
+        "clauseIds": [
+          "c16",
+          "c19"
+        ]
+      },
+      "shortestReplay": {
+        "seed": 151,
+        "input": {
+          "deck": [
+            {
+              "suit": "violet",
+              "rank": "wraith"
+            },
+            {
+              "suit": "violet",
+              "rank": "6"
+            },
+            {
+              "suit": "green",
+              "rank": "9"
+            },
+            {
+              "suit": "green",
+              "rank": "7"
+            },
+            {
+              "suit": "violet",
+              "rank": "5"
+            },
+            {
+              "suit": "amber",
+              "rank": "5"
+            },
+            {
+              "suit": "crimson",
+              "rank": "2"
+            },
+            {
+              "suit": "green",
+              "rank": "wraith"
+            },
+            {
+              "suit": "violet",
+              "rank": "2"
+            },
+            {
+              "suit": "crimson",
+              "rank": "3"
+            },
+            {
+              "suit": "green",
+              "rank": "6"
+            },
+            {
+              "suit": "violet",
+              "rank": "10"
+            },
+            {
+              "suit": "amber",
+              "rank": "2"
+            },
+            {
+              "suit": "violet",
+              "rank": "8"
+            },
+            {
+              "suit": "amber",
+              "rank": "3"
+            },
+            {
+              "suit": "crimson",
+              "rank": "5"
+            },
+            {
+              "suit": "crimson",
+              "rank": "8"
+            },
+            {
+              "suit": "green",
+              "rank": "8"
+            },
+            {
+              "suit": "crimson",
+              "rank": "7"
+            },
+            {
+              "suit": "crimson",
+              "rank": "wraith"
+            },
+            {
+              "suit": "amber",
+              "rank": "7"
+            },
+            {
+              "suit": "amber",
+              "rank": "6"
+            },
+            {
+              "suit": "amber",
+              "rank": "8"
+            },
+            {
+              "suit": "green",
+              "rank": "1"
+            },
+            {
+              "suit": "violet",
+              "rank": "4"
+            },
+            {
+              "suit": "crimson",
+              "rank": "9"
+            },
+            {
+              "suit": "violet",
+              "rank": "9"
+            },
+            {
+              "suit": "crimson",
+              "rank": "10"
+            },
+            {
+              "suit": "amber",
+              "rank": "wraith"
+            },
+            {
+              "suit": "violet",
+              "rank": "1"
+            },
+            {
+              "suit": "amber",
+              "rank": "4"
+            },
+            {
+              "suit": "green",
+              "rank": "2"
+            },
+            {
+              "suit": "amber",
+              "rank": "10"
+            },
+            {
+              "suit": "violet",
+              "rank": "3"
+            },
+            {
+              "suit": "green",
+              "rank": "4"
+            },
+            {
+              "suit": "crimson",
+              "rank": "6"
+            },
+            {
+              "suit": "amber",
+              "rank": "9"
+            },
+            {
+              "suit": "violet",
+              "rank": "7"
+            },
+            {
+              "suit": "green",
+              "rank": "5"
+            },
+            {
+              "suit": "green",
+              "rank": "10"
+            },
+            {
+              "suit": "green",
+              "rank": "3"
+            },
+            {
+              "suit": "crimson",
+              "rank": "1"
+            },
+            {
+              "suit": "crimson",
+              "rank": "4"
+            },
+            {
+              "suit": "amber",
+              "rank": "1"
+            }
+          ],
+          "dealer": 0
+        },
+        "steps": [
+          {
+            "seat": 1,
+            "action": {
+              "light": {
+                "card": {
+                  "rank": "2",
+                  "suit": "amber"
+                }
+              }
+            }
+          },
+          {
+            "seat": 2,
+            "action": {
+              "feed": {
+                "card": {
+                  "rank": "wraith",
+                  "suit": "green"
+                }
+              }
+            }
+          },
+          {
+            "seat": 0,
+            "action": {
+              "light": {
+                "card": {
+                  "rank": "3",
+                  "suit": "amber"
+                }
+              }
+            }
+          },
+          {
+            "seat": 1,
+            "action": {
+              "light": {
+                "card": {
+                  "rank": "7",
+                  "suit": "green"
+                }
+              }
+            }
+          },
+          {
+            "seat": 2,
+            "action": {
+              "light": {
+                "card": {
+                  "rank": "8",
+                  "suit": "crimson"
+                }
+              }
+            }
+          },
+          {
+            "seat": 0,
+            "action": {
+              "light": {
+                "card": {
+                  "rank": "10",
+                  "suit": "violet"
+                }
+              }
+            }
+          },
+          {
+            "seat": 1,
+            "action": {
+              "sendWraith": {
+                "card": {
+                  "rank": "wraith",
+                  "suit": "violet"
+                },
+                "target": 0
+              }
+            }
+          },
+          {
+            "seat": 2,
+            "action": {
+              "feed": {
+                "card": {
+                  "rank": "6",
+                  "suit": "green"
+                }
+              }
+            }
+          },
+          {
+            "seat": 0,
+            "action": {
+              "light": {
+                "card": {
+                  "rank": "8",
+                  "suit": "green"
+                }
+              }
+            }
+          },
+          {
+            "seat": 1,
+            "action": {
+              "feed": {
+                "card": {
+                  "rank": "6",
+                  "suit": "amber"
+                }
+              }
+            }
+          },
+          {
+            "seat": 2,
+            "action": {
+              "feed": {
+                "card": {
+                  "rank": "5",
+                  "suit": "violet"
+                }
+              }
+            }
+          },
+          {
+            "seat": 0,
+            "action": {
+              "feed": {
+                "card": {
+                  "rank": "9",
+                  "suit": "green"
+                }
+              }
+            }
+          },
+          {
+            "seat": 1,
+            "action": {
+              "feed": {
+                "card": {
+                  "rank": "4",
+                  "suit": "violet"
+                }
+              }
+            }
+          },
+          {
+            "seat": 2,
+            "action": {
+              "feed": {
+                "card": {
+                  "rank": "8",
+                  "suit": "violet"
+                }
+              }
+            }
+          },
+          {
+            "seat": 0,
+            "action": {
+              "feed": {
+                "card": {
+                  "rank": "1",
+                  "suit": "green"
+                }
+              }
+            }
+          },
+          {
+            "seat": 1,
+            "action": {
+              "feed": {
+                "card": {
+                  "rank": "5",
+                  "suit": "crimson"
+                }
+              }
+            }
+          },
+          {
+            "seat": 2,
+            "action": {
+              "feed": {
+                "card": {
+                  "rank": "6",
+                  "suit": "violet"
+                }
+              }
+            }
+          },
+          {
+            "seat": 0,
+            "action": {
+              "feed": {
+                "card": {
+                  "rank": "1",
+                  "suit": "violet"
+                }
+              }
+            }
+          },
+          {
+            "seat": 1,
+            "action": {
+              "feed": {
+                "card": {
+                  "rank": "4",
+                  "suit": "amber"
+                }
+              }
+            }
+          },
+          {
+            "seat": 2,
+            "action": {
+              "feed": {
+                "card": {
+                  "rank": "wraith",
+                  "suit": "crimson"
+                }
+              }
+            }
+          },
+          {
+            "seat": 0,
+            "action": {
+              "feed": {
+                "card": {
+                  "rank": "2",
+                  "suit": "violet"
+                }
+              }
+            }
+          },
+          {
+            "seat": 1,
+            "action": {
+              "feed": {
+                "card": {
+                  "rank": "3",
+                  "suit": "violet"
+                }
+              }
+            }
+          },
+          {
+            "seat": 2,
+            "action": {
+              "feed": {
+                "card": {
+                  "rank": "9",
+                  "suit": "crimson"
+                }
+              }
+            }
+          },
+          {
+            "seat": 0,
+            "action": {
+              "feed": {
+                "card": {
+                  "rank": "6",
+                  "suit": "crimson"
+                }
+              }
+            }
+          },
+          {
+            "seat": 1,
+            "action": {
+              "feed": {
+                "card": {
+                  "rank": "9",
+                  "suit": "amber"
+                }
+              }
+            }
+          },
+          {
+            "seat": 2,
+            "action": {
+              "feed": {
+                "card": {
+                  "rank": "4",
+                  "suit": "green"
+                }
+              }
+            }
+          },
+          {
+            "seat": 0,
+            "action": {
+              "feed": {
+                "card": {
+                  "rank": "7",
+                  "suit": "amber"
+                }
+              }
+            }
+          },
+          {
+            "seat": 1,
+            "action": {
+              "feed": {
+                "card": {
+                  "rank": "2",
+                  "suit": "crimson"
+                }
+              }
+            }
+          },
+          {
+            "seat": 2,
+            "action": {
+              "feed": {
+                "card": {
+                  "rank": "wraith",
+                  "suit": "amber"
+                }
+              }
+            }
+          },
+          {
+            "seat": 0,
+            "action": {
+              "feed": {
+                "card": {
+                  "rank": "5",
+                  "suit": "green"
+                }
+              }
+            }
+          },
+          {
+            "seat": 1,
+            "action": {
+              "light": {
+                "card": {
+                  "rank": "10",
+                  "suit": "green"
+                }
+              }
+            }
+          }
+        ]
+      },
+      "frequency": 0.007,
+      "totalGames": 1000,
+      "observations": {
+        "a": {
+          "hand": [
+            [
+              {
+                "suit": "amber",
+                "rank": "5"
+              },
+              {
+                "suit": "violet",
+                "rank": "9"
+              },
+              {
+                "suit": "amber",
+                "rank": "10"
+              },
+              {
+                "suit": "crimson",
+                "rank": "1"
+              }
+            ],
+            [
+              {
+                "suit": "crimson",
+                "rank": "3"
+              },
+              {
+                "suit": "crimson",
+                "rank": "7"
+              },
+              {
+                "suit": "crimson",
+                "rank": "10"
+              },
+              {
+                "suit": "crimson",
+                "rank": "4"
+              }
+            ],
+            [
+              {
+                "suit": "amber",
+                "rank": "8"
+              },
+              {
+                "suit": "green",
+                "rank": "2"
+              },
+              {
+                "suit": "violet",
+                "rank": "7"
+              },
+              {
+                "suit": "green",
+                "rank": "3"
+              },
+              {
+                "suit": "amber",
+                "rank": "1"
+              }
+            ]
+          ],
+          "lane": [
+            [
+              {
+                "suit": "amber",
+                "rank": "3"
+              },
+              {
+                "suit": "green",
+                "rank": "8"
+              }
+            ],
+            [
+              {
+                "suit": "amber",
+                "rank": "2"
+              },
+              {
+                "suit": "green",
+                "rank": "7"
+              },
+              {
+                "suit": "green",
+                "rank": "10"
+              }
+            ],
+            [
+              {
+                "suit": "crimson",
+                "rank": "8"
+              }
+            ]
+          ],
+          "path": [],
+          "bonfire": [
+            {
+              "suit": "green",
+              "rank": "wraith"
+            },
+            {
+              "suit": "violet",
+              "rank": "10"
+            },
+            {
+              "suit": "violet",
+              "rank": "wraith"
+            },
+            {
+              "suit": "green",
+              "rank": "6"
+            },
+            {
+              "suit": "amber",
+              "rank": "6"
+            },
+            {
+              "suit": "violet",
+              "rank": "5"
+            },
+            {
+              "suit": "green",
+              "rank": "9"
+            },
+            {
+              "suit": "violet",
+              "rank": "4"
+            },
+            {
+              "suit": "violet",
+              "rank": "8"
+            },
+            {
+              "suit": "green",
+              "rank": "1"
+            },
+            {
+              "suit": "crimson",
+              "rank": "5"
+            },
+            {
+              "suit": "violet",
+              "rank": "6"
+            },
+            {
+              "suit": "violet",
+              "rank": "1"
+            },
+            {
+              "suit": "amber",
+              "rank": "4"
+            },
+            {
+              "suit": "crimson",
+              "rank": "wraith"
+            },
+            {
+              "suit": "violet",
+              "rank": "2"
+            },
+            {
+              "suit": "violet",
+              "rank": "3"
+            },
+            {
+              "suit": "crimson",
+              "rank": "9"
+            },
+            {
+              "suit": "crimson",
+              "rank": "6"
+            },
+            {
+              "suit": "amber",
+              "rank": "9"
+            },
+            {
+              "suit": "green",
+              "rank": "4"
+            },
+            {
+              "suit": "amber",
+              "rank": "7"
+            },
+            {
+              "suit": "crimson",
+              "rank": "2"
+            },
+            {
+              "suit": "amber",
+              "rank": "wraith"
+            },
+            {
+              "suit": "green",
+              "rank": "5"
+            }
+          ],
+          "currentPlayer": 1,
+          "phase": "bonus",
+          "gameOver": false,
+          "finalTurnsRemaining": 1
+        },
+        "b": {
+          "hands": {
+            "0": [
+              {
+                "suit": "amber",
+                "rank": "5"
+              },
+              {
+                "suit": "violet",
+                "rank": "9"
+              },
+              {
+                "suit": "amber",
+                "rank": "10"
+              },
+              {
+                "suit": "crimson",
+                "rank": "1"
+              }
+            ],
+            "1": [
+              {
+                "suit": "crimson",
+                "rank": "3"
+              },
+              {
+                "suit": "crimson",
+                "rank": "7"
+              },
+              {
+                "suit": "crimson",
+                "rank": "10"
+              },
+              {
+                "suit": "crimson",
+                "rank": "4"
+              }
+            ],
+            "2": [
+              {
+                "suit": "amber",
+                "rank": "8"
+              },
+              {
+                "suit": "green",
+                "rank": "2"
+              },
+              {
+                "suit": "violet",
+                "rank": "7"
+              },
+              {
+                "suit": "green",
+                "rank": "3"
+              },
+              {
+                "suit": "amber",
+                "rank": "1"
+              }
+            ]
+          },
+          "lanes": {
+            "0": [
+              {
+                "suit": "amber",
+                "rank": "3"
+              },
+              {
+                "suit": "green",
+                "rank": "8"
+              }
+            ],
+            "1": [
+              {
+                "suit": "amber",
+                "rank": "2"
+              },
+              {
+                "suit": "green",
+                "rank": "7"
+              },
+              {
+                "suit": "green",
+                "rank": "10"
+              }
+            ],
+            "2": [
+              {
+                "suit": "crimson",
+                "rank": "8"
+              }
+            ]
+          },
+          "path": [],
+          "bonfire": [
+            {
+              "suit": "green",
+              "rank": "wraith"
+            },
+            {
+              "suit": "violet",
+              "rank": "wraith"
+            },
+            {
+              "suit": "violet",
+              "rank": "10"
+            },
+            {
+              "suit": "green",
+              "rank": "6"
+            },
+            {
+              "suit": "amber",
+              "rank": "6"
+            },
+            {
+              "suit": "violet",
+              "rank": "5"
+            },
+            {
+              "suit": "green",
+              "rank": "9"
+            },
+            {
+              "suit": "violet",
+              "rank": "4"
+            },
+            {
+              "suit": "violet",
+              "rank": "8"
+            },
+            {
+              "suit": "green",
+              "rank": "1"
+            },
+            {
+              "suit": "crimson",
+              "rank": "5"
+            },
+            {
+              "suit": "violet",
+              "rank": "6"
+            },
+            {
+              "suit": "violet",
+              "rank": "1"
+            },
+            {
+              "suit": "amber",
+              "rank": "4"
+            },
+            {
+              "suit": "crimson",
+              "rank": "wraith"
+            },
+            {
+              "suit": "violet",
+              "rank": "2"
+            },
+            {
+              "suit": "violet",
+              "rank": "3"
+            },
+            {
+              "suit": "crimson",
+              "rank": "9"
+            },
+            {
+              "suit": "crimson",
+              "rank": "6"
+            },
+            {
+              "suit": "amber",
+              "rank": "9"
+            },
+            {
+              "suit": "green",
+              "rank": "4"
+            },
+            {
+              "suit": "amber",
+              "rank": "7"
+            },
+            {
+              "suit": "crimson",
+              "rank": "2"
+            },
+            {
+              "suit": "amber",
+              "rank": "wraith"
+            },
+            {
+              "suit": "green",
+              "rank": "5"
+            }
+          ],
+          "currentPlayer": 2,
+          "gameOver": true,
+          "extraLightPending": false
+        },
+        "c": {
+          "hands": {
+            "0": [
+              {
+                "suit": "amber",
+                "rank": "5"
+              },
+              {
+                "suit": "violet",
+                "rank": "9"
+              },
+              {
+                "suit": "amber",
+                "rank": "10"
+              },
+              {
+                "suit": "crimson",
+                "rank": "1"
+              }
+            ],
+            "1": [
+              {
+                "suit": "crimson",
+                "rank": "3"
+              },
+              {
+                "suit": "crimson",
+                "rank": "7"
+              },
+              {
+                "suit": "crimson",
+                "rank": "10"
+              },
+              {
+                "suit": "crimson",
+                "rank": "4"
+              }
+            ],
+            "2": [
+              {
+                "suit": "amber",
+                "rank": "8"
+              },
+              {
+                "suit": "green",
+                "rank": "2"
+              },
+              {
+                "suit": "violet",
+                "rank": "7"
+              },
+              {
+                "suit": "green",
+                "rank": "3"
+              },
+              {
+                "suit": "amber",
+                "rank": "1"
+              }
+            ]
+          },
+          "lanes": {
+            "0": [
+              {
+                "suit": "amber",
+                "rank": "3"
+              },
+              {
+                "suit": "green",
+                "rank": "8"
+              }
+            ],
+            "1": [
+              {
+                "suit": "amber",
+                "rank": "2"
+              },
+              {
+                "suit": "green",
+                "rank": "7"
+              },
+              {
+                "suit": "green",
+                "rank": "10"
+              }
+            ],
+            "2": [
+              {
+                "suit": "crimson",
+                "rank": "8"
+              }
+            ]
+          },
+          "path": [],
+          "bonfire": [
+            {
+              "suit": "green",
+              "rank": "wraith"
+            },
+            {
+              "suit": "violet",
+              "rank": "wraith"
+            },
+            {
+              "suit": "violet",
+              "rank": "10"
+            },
+            {
+              "suit": "green",
+              "rank": "6"
+            },
+            {
+              "suit": "amber",
+              "rank": "6"
+            },
+            {
+              "suit": "violet",
+              "rank": "5"
+            },
+            {
+              "suit": "green",
+              "rank": "9"
+            },
+            {
+              "suit": "violet",
+              "rank": "4"
+            },
+            {
+              "suit": "violet",
+              "rank": "8"
+            },
+            {
+              "suit": "green",
+              "rank": "1"
+            },
+            {
+              "suit": "crimson",
+              "rank": "5"
+            },
+            {
+              "suit": "violet",
+              "rank": "6"
+            },
+            {
+              "suit": "violet",
+              "rank": "1"
+            },
+            {
+              "suit": "amber",
+              "rank": "4"
+            },
+            {
+              "suit": "crimson",
+              "rank": "wraith"
+            },
+            {
+              "suit": "violet",
+              "rank": "2"
+            },
+            {
+              "suit": "violet",
+              "rank": "3"
+            },
+            {
+              "suit": "crimson",
+              "rank": "9"
+            },
+            {
+              "suit": "crimson",
+              "rank": "6"
+            },
+            {
+              "suit": "amber",
+              "rank": "9"
+            },
+            {
+              "suit": "green",
+              "rank": "4"
+            },
+            {
+              "suit": "amber",
+              "rank": "7"
+            },
+            {
+              "suit": "crimson",
+              "rank": "2"
+            },
+            {
+              "suit": "amber",
+              "rank": "wraith"
+            },
+            {
+              "suit": "green",
+              "rank": "5"
+            }
+          ],
+          "currentPlayer": 2,
+          "gameOver": true,
+          "extraLightPending": false
+        }
+      },
+      "citations": {
+        "a": [
+          {
+            "clause": "c16",
+            "kind": "rule"
+          },
+          {
+            "clause": "c19",
+            "kind": "rule"
+          }
+        ],
+        "b": [],
+        "c": []
+      }
+    }
+  ],
+  "coverage": {
+    "rule": {
+      "c11": {
+        "a": 25117,
+        "b": 25503,
+        "c": 25503
+      },
+      "c12": {
+        "a": 25117,
+        "b": 25503,
+        "c": 25503
+      },
+      "c13": {
+        "a": 25117,
+        "b": 25503,
+        "c": 25503
+      },
+      "c14": {
+        "a": 25117,
+        "b": 25503,
+        "c": 25503
+      },
+      "c15": {
+        "a": 0,
+        "b": 25503,
+        "c": 25503
+      },
+      "c16": {
+        "a": 707,
+        "b": 0,
+        "c": 0
+      },
+      "c19": {
+        "a": 707,
+        "b": 314,
+        "c": 314
+      }
+    },
+    "choice": {},
+    "hiddenAmbiguities": []
+  }
+}

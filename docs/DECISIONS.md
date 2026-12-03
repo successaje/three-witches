@@ -2,6 +2,29 @@
 
 Newest first. Each entry says what was decided, why, and what would change it.
 
+## D15. Trials compare behaviour, not bookkeeping (Dec 3)
+
+The first three Wicks and Wraiths engines couldn't be compared as built:
+- Each laid out its observation differently: A lists hands as arrays, C keys them by seat, and B adds `phase` and `currentPlayer`.
+- C wrote "light" moves without the Grimoire's `card` field name, although it used that name for "feed".
+
+Neither is a reading of the rules, but compared literally, every game split at the first step.
+
+**Decision:** trials run in `behaviour` mode by default (`--compare full` keeps the old behaviour).
+- At every step they compare the player to act and the exact set of legal actions. They compare scores once the game is over.
+- Each engine's actions are read in the Grimoire's spelling. The only rewrite allowed: when an action type has exactly one field and the engine passed that field's value directly, the value is put under the field name. The adapter also converts back to the engine's own spelling when applying a move. The report counts every rewrite (`actionRewrites`).
+- An observation that uses names outside the Grimoire is a warning, not an exclusion. Other conformance failures still exclude an engine.
+- With two passing engines, the trial runs anyway, and every split reads "A vs C".
+
+**Also fixed:** the schema now accepts `{ "oneOf": "seat" }`, which the input generator already produced. Split patterns now count legal actions; before, every legal-action split read "A-B-C".
+
+**Result (Dec 3):**
+- B (GLM-5) was excluded: at step 42 it names a player to act and offers no legal moves. It was also cut off mid-fix when the Kiro account hit its usage limit.
+- Over 1,000 games, A and C agree in 60.7%. Every split is over whose turn it is after a same-colour lantern earns c16's extra lantern.
+- Report: `reports/trials/wicks-and-wraiths-2026-12-03T16-22-44-267Z.json`.
+
+**Would change if:** the Grimoire grows a way to fix observation layout and action spelling. Then conformance should check them, and full mode becomes the default.
+
 ## D14. Witch code runs under Node's permission model (Nov 23)
 
 The second `pnpm day1` run passed almost every check, but it found a real hole. Kiro's sandbox blocked the network for commands. It didn't stop a script in `engine/` from reading files outside the cell: the probe listed the home folder and read a sibling cell. The profile's `fs_read` deny rules don't reach sandboxed commands. Since this repo, its answer keys and the `witches/` folder live under the home folder, a witch's script could have read them, or another witch's engine.
