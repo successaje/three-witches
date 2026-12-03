@@ -4,7 +4,8 @@
 // the contract in coven/cell/README.md exactly.
 
 import { mkdirSync, writeFileSync } from "node:fs";
-import { resolve, basename } from "node:path";
+import { resolve, basename, dirname } from "node:path";
+import { fileURLToPath } from "node:url";
 import {
   createCell,
   disableInheritedResources,
@@ -15,6 +16,9 @@ import {
 } from "./summon/index.ts";
 
 const TIMEOUT_MS = 40 * 60 * 1000; // 40 minutes
+
+// Find repo root from coven package location
+const REPO = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
 
 interface SummonResult {
   letter: WitchLetter;
@@ -50,7 +54,7 @@ async function summonWitch(
   });
 
   console.log(`[${letter}] Copying back and cleaning up...`);
-  const reportsGuardPath = resolve(subjectPath, "reports", "guard");
+  const reportsGuardPath = resolve(REPO, "reports", "guard");
   mkdirSync(reportsGuardPath, { recursive: true });
   copyBackAndDeleteCell({ cell, letter, subjectPath, reportsGuardPath });
 
@@ -85,7 +89,7 @@ export async function summonCommand(args: string[]): Promise<void> {
   );
 
   // Write logs
-  const reportsPath = resolve(subjectPath, "reports", "summons");
+  const reportsPath = resolve(REPO, "reports", "summons");
   mkdirSync(reportsPath, { recursive: true });
 
   const timestamp = new Date().toISOString().replace(/[:.]/g, "-");

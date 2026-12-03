@@ -20,6 +20,7 @@ import { canonicalize } from "../conformance/index.ts";
 export type { Cluster, ClauseCoverage, Divergence };
 export { runReplay } from "./shrink.ts";
 export { CoverageTracker } from "./coverage.ts";
+export { checkMargins, type MarginFinding, type CatalogRow } from "./margin-check.ts";
 
 // ---------------------------------------------------------------------------
 // Cauldron run result

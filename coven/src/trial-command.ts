@@ -9,7 +9,7 @@ import { pathToFileURL } from "node:url";
 import { validateGrimoire, type Grimoire } from "./grimoire-schema.ts";
 import { generateInput } from "./inputs.ts";
 import { runConformance, type ConformanceResult } from "./conformance/index.ts";
-import { runCauldron } from "./cauldron/index.ts";
+import { runCauldron, checkMargins, type MarginFinding } from "./cauldron/index.ts";
 import type { WitchEngine, Input, Config } from "./contract.ts";
 
 type WitchLabel = "a" | "b" | "c";
@@ -151,18 +151,54 @@ export async function trialCommand(args: string[]): Promise<void> {
     process.exit(1);
   }
 
+  // Discover and load input generator
+  let inputGenerator: (grimoire: Grimoire, seed: number) => Input;
+  let catalogRows: Array<{ sku: string; name: string; category: string; price: number; unit_cost: number }> | null = null;
+  const appRoot = resolve(subjectPath, "../..");
+  const generatorPath = resolve(appRoot, "src", "carts.ts");
+
+  if (existsSync(generatorPath)) {
+    console.log("Using domain-specific input generator from", generatorPath);
+    try {
+      const url = pathToFileURL(generatorPath).href;
+      const mod = await import(url);
+      // Load catalog for promo generators
+      const catalogPath = resolve(subjectPath, "catalog.csv");
+      if (existsSync(catalogPath)) {
+        const catalogCsv = readFileSync(catalogPath, "utf8");
+        catalogRows = mod.parseCatalog(catalogCsv);
+        inputGenerator = (g, s) => mod.generateCartInput(g, catalogRows, s);
+      } else {
+        console.warn("Catalog not found, falling back to default generator");
+        inputGenerator = generateInput;
+      }
+    } catch (err) {
+      console.warn(`Failed to load custom generator: ${(err as Error).message}`);
+      inputGenerator = generateInput;
+    }
+  } else {
+    inputGenerator = generateInput;
+  }
+
   // Generate inputs
   console.log(`\nGenerating ${gameCount} inputs...`);
   const inputs: Input[] = [];
   const seeds: number[] = [];
   for (let i = 1; i <= gameCount; i++) {
     seeds.push(i);
-    inputs.push(generateInput(grimoire, i));
+    inputs.push(inputGenerator(grimoire, i));
   }
 
   // Run cauldron
   console.log("Running trials...");
   const result = runCauldron(cauldronEngines, { inputs, seeds, shrink: true });
+
+  // Check for margin findings (promo only)
+  let marginFindings: MarginFinding[] = [];
+  if (catalogRows) {
+    console.log("Checking for margin findings...");
+    marginFindings = checkMargins(cauldronEngines, inputs, seeds, catalogRows);
+  }
 
   // Write report
   const reportsPath = resolve(subjectPath, "reports", "trials");
@@ -180,6 +216,7 @@ export async function trialCommand(args: string[]): Promise<void> {
     agreementRate: 1 - result.gamesDiverged / result.totalGames,
     clusters: result.clusters,
     coverage: result.coverage,
+    marginFindings: marginFindings.length > 0 ? marginFindings : undefined,
   };
 
   writeFileSync(reportPath, JSON.stringify(report, null, 2), "utf8");
@@ -201,6 +238,17 @@ export async function trialCommand(args: string[]): Promise<void> {
     console.log(
       `  ${cluster.id.padEnd(16)} ${freq.padStart(5)}%  ${pattern.padEnd(10)} ${kind.padEnd(12)} [${clauses}]`,
     );
+  }
+
+  if (marginFindings.length > 0) {
+    console.log(`\nMargin findings (${marginFindings.length}):\n`);
+    for (const finding of marginFindings) {
+      const lossStr = `$${(finding.loss / 100).toFixed(2)}`;
+      const costStr = `$${(finding.cost / 100).toFixed(2)}`;
+      console.log(
+        `  ${finding.kind.padEnd(10)} loss=${lossStr.padStart(8)} cost=${costStr.padStart(8)} seed=${finding.seed}`,
+      );
+    }
   }
 
   console.log(`\nReport written to ${reportPath}`);

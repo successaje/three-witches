@@ -151,13 +151,15 @@ export async function createCell(opts: CellOptions): Promise<string> {
 
   // Inputs
   const { subjectPath } = opts;
-  cpSync(join(subjectPath, "rulebook.md"), join(cell, "inputs", "rulebook.md"), { errorOnExist: false });
-  // Promo: promotions.md + catalog.csv instead of rulebook.md
+  // Tabletop: rulebook.md. Promo: promotions.md + catalog.csv
+  if (existsSync(join(subjectPath, "rulebook.md"))) {
+    cpSync(join(subjectPath, "rulebook.md"), join(cell, "inputs", "rulebook.md"));
+  }
   if (existsSync(join(subjectPath, "promotions.md"))) {
-    cpSync(join(subjectPath, "promotions.md"), join(cell, "inputs", "promotions.md"), { errorOnExist: false });
+    cpSync(join(subjectPath, "promotions.md"), join(cell, "inputs", "promotions.md"));
   }
   if (existsSync(join(subjectPath, "catalog.csv"))) {
-    cpSync(join(subjectPath, "catalog.csv"), join(cell, "inputs", "catalog.csv"), { errorOnExist: false });
+    cpSync(join(subjectPath, "catalog.csv"), join(cell, "inputs", "catalog.csv"));
   }
   cpSync(join(subjectPath, "grimoire.json"), join(cell, "inputs", "grimoire.json"));
   // The contract — aliased to coven/src/contract.ts at build time
