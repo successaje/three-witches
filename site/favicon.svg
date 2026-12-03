@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="14" fill="#241E17"/>
+  <!-- The three witches: A ▲ verdigris, B ● candle, C ◆ amethyst -->
+  <path d="M20 10 L30 28 H10 Z" fill="#5FC0C8"/>
+  <circle cx="44" cy="20" r="9.5" fill="#E0B653"/>
+  <path d="M32 33 L43 44 L32 55 L21 44 Z" fill="#B497F0"/>
+</svg>
