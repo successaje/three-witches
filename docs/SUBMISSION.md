@@ -79,16 +79,8 @@ Rulebooks fail in two ways: a sentence that can be read two ways, and a situatio
 - Run Hecate's verdicts in the gallery.
 - Run the Hearts benchmark, with a blind text and the Hex reskin control.
 
-## Video script (under 3:00)
+## Video
 
-Use real footage only: the gallery, the terminal and the repo. No logos, no publisher names, no copyrighted music.
+The demo film is rendered from the repo's real results: `node video/render.mjs` writes `video/out/three-witches-demo.mp4`. It runs 2:32, at 1920×1080 with an original soundtrack. [`video/README.md`](../video/README.md) has the scene list and an optional voice-over script timed to it.
 
-| Time | Shot | Voice-over |
-|---|---|---|
-| 0:00–0:15 | The gallery home: c16 with its wavy underline, and the margin question. | "This sentence in our own card game can be read two ways. We didn't spot it. Three AI witches did." |
-| 0:15–0:40 | The Summon screen, then `.kiro/agents/` and an audit log in the repo. | "Three Kiro custom agents, from three model families, each built the game alone in a sealed workspace. A hook logs every move they make, and none can see the others." |
-| 0:40–1:05 | The Trial screen: 1,000 games, 60.7%, the two splits. | "Then the Cauldron played a thousand games through their engines in lockstep and recorded the first moment they disagreed." |
-| 1:05–1:40 | The Split screen: step through the replay to step 4, and show both readings and the witches' notes. | "Here a player earns a bonus lantern but holds none they could light. One witch keeps the turn open; the other passes it on. The rulebook never says which." |
-| 1:40–2:05 | The `pnpm day1` table, or the builder fence refusing the answer key. | "Independence is the whole product, so we tested it against live Kiro: hooks, the sandbox, Node's permission model, and a fence on our own builder." |
-| 2:05–2:25 | The Promo screen and its offers. | "The same skeleton, second app: store promotions, where a split costs money." |
-| 2:25–2:50 | The repo: `.kiro/` (agents, hooks, steering, specs), then the gallery again. | "Built with Kiro: custom agents, hooks, steering, specs and the headless CLI. Open source." |
+Upload it to YouTube or Vimeo as public or unlisted, and paste the link into Devpost. It contains no logos, no publisher names and no copyrighted music.

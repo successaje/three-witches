@@ -28,3 +28,6 @@ test-results/
 
 # Vercel CLI link for site/ (local only)
 .vercel
+
+# Rendered demo film (large)
+video/out/

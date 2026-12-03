@@ -1,0 +1,537 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Three Witches · demo film</title>
+<!--
+  The demo film. Every frame is drawn by render(t), with t in seconds, so the
+  renderer (video/render.mjs) can capture exact, smooth frames. Open this file
+  in a browser and add #play to watch it in real time.
+  All content comes from video/film-data.js, built from the repo's reports.
+-->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..600&display=block">
+<script src="film-data.js"></script>
+<style>
+  :root {
+    --ink: #241E17; --parch: #F4EEE2; --paper: #FBF8F1; --paper2: #EBE3D3; --line: #D3C7B1; --muted: #564B3E; --faint: #6E6353;
+    --night: #12100E; --night1: #1A1714; --night2: #231F1B; --nline: #3A332C; --ntext: #EDE4D3; --nmuted: #B3A893; --nfaint: #8F8573;
+    --a: #16707B; --b: #7D5D07; --c: #6646B3; --cursed: #AE3226; --ok: #356E3B;
+    --na: #5FC0C8; --nb: #E0B653; --nc: #B497F0; --ncursed: #EE7A6B;
+    --felt: #E3DAC6; --feltline: #CDBFA5;
+    --amber: #B7791F; --crimson: #B3261E; --violet: #6646B3; --green: #2F7A3A;
+    --serif: "Newsreader", Georgia, serif; --sans: "IBM Plex Sans", system-ui, sans-serif; --mono: "IBM Plex Mono", Menlo, monospace;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: #000; }
+  #stage { position: relative; width: 1920px; height: 1080px; overflow: hidden; }
+  .scene { position: absolute; inset: 0; opacity: 0; will-change: opacity; }
+  .dark { background: radial-gradient(1400px 900px at 50% 40%, #1d1916, var(--night)); color: var(--ntext); }
+  .light { background: radial-gradient(1500px 1000px at 50% 35%, #F8F3E8, var(--parch)); color: var(--ink); }
+  .grain::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .06; mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' seed='7'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }
+  .dark.grain::after { mix-blend-mode: screen; opacity: .05; }
+  .pad { position: absolute; inset: 110px 150px; }
+  .label { font: 600 22px/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--faint); }
+  .dark .label { color: var(--nfaint); }
+  .h1 { font: 500 76px/1.08 var(--serif); letter-spacing: -0.02em; margin: 26px 0 0; max-width: 1500px; }
+  .h1 em { font-style: italic; }
+  .cap { font: italic 400 46px/1.3 var(--serif); }
+  .mono { font-family: var(--mono); }
+  .o { opacity: 0; }
+
+  /* witch badges */
+  .wb { display: inline-flex; align-items: center; gap: 12px; font: 600 30px/1 var(--sans); }
+  .wb i { font-style: normal; display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 999px; font-size: 19px; color: #fff; }
+  .wa { color: var(--a); } .wa i { background: var(--a); }
+  .wbb { color: var(--b); } .wbb i { background: var(--b); }
+  .wc { color: var(--c); } .wc i { background: var(--c); }
+
+  /* S1 */
+  #s1 .clause { position: absolute; left: 190px; right: 190px; top: 300px; font: 400 74px/1.42 var(--serif); letter-spacing: -0.01em; }
+  #s1 .clause span.w { opacity: 0; display: inline-block; }
+  #s1 .ul { position: relative; display: inline-block; white-space: nowrap; }
+  #s1 svg.wave { position: absolute; left: 0; width: 100%; height: 22px; bottom: -14px; overflow: visible; }
+  #s1 svg.wave path { fill: none; stroke: var(--ncursed); stroke-width: 3.2; stroke-linecap: round; }
+  #s1 .tag { position: absolute; left: 190px; top: 200px; }
+  #s1 .lines { position: absolute; left: 190px; top: 790px; display: grid; gap: 18px; }
+  #s1 .lines div { font: italic 400 50px/1.2 var(--serif); color: var(--nmuted); }
+  #s1 .lines div b { color: var(--ntext); font-weight: 500; }
+
+  /* S2 */
+  #s2 .cards { position: absolute; left: 150px; right: 150px; top: 380px; display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+  #s2 .card { padding: 46px 50px; border-radius: 22px; background: var(--night1); border: 1px solid var(--nline); }
+  #s2 .card .ic { font: 400 44px/1 var(--serif); color: var(--ncursed); }
+  #s2 .card p { font: 500 50px/1.2 var(--serif); margin: 22px 0 0; }
+  #s2 .people { position: absolute; left: 150px; top: 760px; display: flex; gap: 22px; align-items: baseline; flex-wrap: wrap; }
+  #s2 .people .lead { font: italic 400 50px/1 var(--serif); color: var(--nmuted); margin-right: 10px; }
+  #s2 .chip { font: 500 40px/1 var(--serif); padding: 18px 28px; border-radius: 999px; border: 1px solid var(--nline); background: var(--night2); }
+
+  /* S3 title */
+  #s3 .center { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; }
+  #s3 .sig { display: flex; gap: 34px; justify-content: center; margin-bottom: 36px; }
+  #s3 .sig span { display: inline-block; font-size: 64px; line-height: 1; }
+  #s3 .title { font: italic 500 170px/1 var(--serif); letter-spacing: -0.03em; }
+  #s3 .tl { font: 400 46px/1.4 var(--serif); color: var(--nmuted); margin-top: 40px; }
+  #s3 .tl b { color: var(--ntext); font-weight: 500; }
+  #s3 .kiro { margin-top: 46px; display: inline-flex; gap: 12px; align-items: center; font: 600 24px/1 var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--nfaint); padding: 16px 24px; border: 1px solid var(--nline); border-radius: 999px; }
+
+  /* S4 summon */
+  #s4 .cells { position: absolute; left: 150px; right: 150px; top: 400px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 34px; }
+  #s4 .cell { background: var(--paper); border: 1px solid var(--line); border-radius: 22px; overflow: hidden; box-shadow: 0 18px 50px rgb(36 30 23 / .10); }
+  #s4 .cell .top { padding: 26px 30px; border-bottom: 1px solid var(--line); display: grid; gap: 10px; position: relative; }
+  #s4 .cell .top::before { content: ""; position: absolute; inset: 0 0 auto; height: 6px; background: var(--wcol); }
+  #s4 .model { font: 500 22px/1 var(--mono); color: var(--faint); }
+  #s4 .log { padding: 18px 30px 22px; display: grid; gap: 10px; min-height: 290px; align-content: start; }
+  #s4 .log div { font: 400 21px/1.3 var(--mono); color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #s4 .log div.bad { color: var(--cursed); font-weight: 500; }
+  #s4 .stack { position: absolute; left: 150px; right: 150px; top: 868px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
+  #s4 .layer { padding: 22px 26px; border-radius: 16px; border: 1px solid var(--line); background: var(--paper); display: grid; gap: 8px; }
+  #s4 .layer b { font: 600 27px/1.1 var(--sans); }
+  #s4 .layer span { font: 400 21px/1.2 var(--sans); color: var(--faint); }
+  #s4 .layer .n { font: 500 18px/1 var(--mono); color: var(--faint); }
+
+  /* S5 trial */
+  #s5 .grid { position: absolute; left: 150px; right: 150px; top: 320px; display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+  #s5 .panel { background: var(--paper); border: 1px solid var(--line); border-radius: 22px; padding: 38px 44px; box-shadow: 0 18px 50px rgb(36 30 23 / .08); }
+  #s5 .big { margin-top: 18px; font: 500 150px/1 var(--serif); letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+  #s5 .big small { font-size: .42em; color: var(--faint); }
+  #s5 .sub { font: 500 24px/1.3 var(--sans); color: var(--faint); letter-spacing: .04em; text-transform: uppercase; }
+  #s5 .bar { height: 12px; border-radius: 6px; background: var(--paper2); overflow: hidden; margin-top: 22px; }
+  #s5 .bar span { display: block; height: 100%; width: 0; background: var(--ink); border-radius: 6px; }
+  #s5 .wrow { display: flex; justify-content: space-between; align-items: center; padding: 16px 0; border-bottom: 1px solid var(--line); }
+  #s5 .wrow:last-child { border-bottom: 0; }
+  #s5 .st { font: 600 24px/1.2 var(--sans); }
+  #s5 .ok { color: var(--ok); } .bad { color: var(--cursed); }
+  #s5 .clusters { position: absolute; left: 150px; right: 150px; top: 760px; display: grid; gap: 18px; }
+  #s5 .cl { display: grid; grid-template-columns: 250px 1fr 360px; gap: 30px; align-items: center; padding: 22px 32px; border-radius: 18px; background: var(--paper); border: 1px solid var(--line); }
+  #s5 .cl .n { font: 500 44px/1 var(--serif); font-variant-numeric: tabular-nums; }
+  #s5 .cl .q { font: 500 34px/1.2 var(--serif); }
+  #s5 .cl .fb { height: 12px; border-radius: 6px; background: var(--paper2); overflow: hidden; }
+  #s5 .cl .fb span { display: block; height: 100%; width: 0; background: var(--cursed); }
+  #s5 .chips { display: inline-flex; gap: 12px; margin-left: 14px; vertical-align: middle; }
+  #s5 .chip { font: 500 28px/1 var(--mono); padding: 10px 16px; border-radius: 10px; color: var(--cursed); border: 1px solid color-mix(in srgb, var(--cursed) 40%, transparent); }
+
+  /* S6 split */
+  #s6 .felt { position: absolute; left: 150px; top: 300px; width: 1010px; height: 560px; border-radius: 26px; background: var(--felt); border: 1px solid var(--feltline); padding: 34px 40px; }
+  #s6 .lane { display: grid; grid-template-columns: 190px 1fr; align-items: center; gap: 24px; height: 132px; padding: 0 22px; border-radius: 16px; position: relative; }
+  #s6 .lane .seat { font: 600 26px/1.2 var(--sans); color: var(--muted); }
+  #s6 .lane .cards { display: flex; gap: 14px; align-items: center; }
+  #s6 .hl { position: absolute; inset: 6px; border-radius: 16px; background: rgb(255 255 255 / .55); opacity: 0; z-index: 0; }
+  #s6 .lane > :not(.hl) { position: relative; z-index: 1; }
+  #s6 .meta { position: absolute; left: 62px; bottom: 30px; font: 500 22px/1 var(--sans); color: var(--muted); display: flex; gap: 30px; }
+  .pc { position: relative; width: 74px; height: 105px; border-radius: 10px; background: #FFFDF8; border: 1px solid #CFC3AC; border-top: 7px solid var(--sc); display: grid; place-items: center; color: var(--sc); box-shadow: 0 3px 8px rgb(0 0 0 / .08); }
+  .pc b { font: 600 38px/1 var(--serif); }
+  .pc i { position: absolute; bottom: 10px; width: 12px; height: 12px; border-radius: 999px; background: var(--sc); }
+  #s6 .side { position: absolute; left: 1210px; right: 150px; top: 300px; display: grid; gap: 20px; }
+  #s6 .move { font: 500 34px/1.3 var(--serif); padding: 20px 26px; border-radius: 16px; background: var(--paper); border: 1px solid var(--line); }
+  #s6 .move .k { font: 500 20px/1 var(--mono); color: var(--faint); display: block; margin-bottom: 8px; }
+  #s6 .bonus { position: absolute; left: 470px; top: 78px; z-index: 2; white-space: nowrap; font: 600 24px/1.2 var(--sans); color: var(--b); background: #FFF6DE; border: 1px solid #E8D29A; padding: 14px 20px; border-radius: 12px; }
+  #s6 .reading { padding: 26px 30px; border-radius: 18px; background: var(--paper); border: 1px solid var(--line); position: relative; overflow: hidden; }
+  #s6 .reading::before { content: ""; position: absolute; inset: 0 0 auto; height: 6px; background: var(--rc); }
+  #s6 .reading p { font: 500 34px/1.25 var(--serif); margin: 16px 0 0; }
+  #s6 .rule { position: absolute; left: 150px; right: 150px; top: 900px; font: italic 400 38px/1.35 var(--serif); }
+  #s6 .rule .k { font: 500 22px/1 var(--mono); color: var(--faint); font-style: normal; margin-right: 14px; }
+  #s6 .rule .u { text-decoration: underline wavy var(--cursed); text-decoration-thickness: 2px; text-underline-offset: 10px; }
+
+  /* S7 kiro */
+  #s7 .tiles { position: absolute; left: 150px; top: 320px; width: 960px; display: grid; gap: 18px; }
+  #s7 .tile { display: grid; grid-template-columns: 300px 1fr; gap: 24px; align-items: center; padding: 24px 30px; border-radius: 18px; background: var(--paper); border: 1px solid var(--line); }
+  #s7 .tile b { font: 600 30px/1.1 var(--sans); }
+  #s7 .tile span { font: 400 24px/1.3 var(--mono); color: var(--muted); }
+  #s7 .checks { position: absolute; left: 1170px; right: 150px; top: 320px; padding: 34px 38px; border-radius: 22px; background: var(--paper); border: 1px solid var(--line); display: grid; gap: 20px; }
+  #s7 .checks h3 { margin: 0; font: 500 34px/1.2 var(--serif); }
+  #s7 .ck { display: grid; grid-template-columns: 40px 1fr; gap: 12px; align-items: center; font: 400 25px/1.25 var(--sans); color: var(--muted); }
+  #s7 .ck .t { width: 34px; height: 34px; border-radius: 999px; display: grid; place-items: center; font: 700 20px/1 var(--sans); color: #fff; background: var(--ok); }
+  #s7 .foot { position: absolute; left: 150px; top: 930px; }
+
+  /* S8 end */
+  #s8 .apps { position: absolute; left: 150px; right: 150px; top: 360px; display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+  #s8 .app { padding: 46px 50px; border-radius: 22px; background: var(--night1); border: 1px solid var(--nline); }
+  #s8 .app .k { font: 500 24px/1 var(--mono); color: var(--nfaint); }
+  #s8 .app h3 { font: 500 58px/1.1 var(--serif); margin: 20px 0 14px; }
+  #s8 .app p { font: 400 34px/1.35 var(--serif); color: var(--nmuted); margin: 0; }
+  #s8 .end { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; }
+  #s8 .end .title { font: italic 500 150px/1 var(--serif); letter-spacing: -0.03em; }
+  #s8 .end .tl { font: 400 50px/1.3 var(--serif); color: var(--nmuted); margin-top: 26px; }
+  #s8 .end .links { margin-top: 56px; display: grid; gap: 16px; font: 500 34px/1 var(--mono); color: var(--ntext); }
+  #s8 .end .links span { color: var(--nfaint); }
+  #black { position: absolute; inset: 0; background: #000; opacity: 0; pointer-events: none; }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- S1 · cold open -->
+  <section class="scene dark grain" id="s1">
+    <div class="tag label">Wicks and Wraiths · our own card game · rule c16</div>
+    <div class="clause" id="s1clause"></div>
+    <div class="lines">
+      <div id="s1a" class="o">We thought this rule was <b>clear</b>.</div>
+      <div id="s1b" class="o">Three AI witches found where it <b>isn't</b>.</div>
+    </div>
+  </section>
+
+  <!-- S2 · the problem -->
+  <section class="scene dark grain" id="s2">
+    <div class="pad">
+      <div class="label o" id="s2l">The problem</div>
+      <div class="h1 o" id="s2h">Rules written in plain language fail in two ways.</div>
+    </div>
+    <div class="cards">
+      <div class="card o" id="s2c1"><div class="ic">✶</div><p>A sentence that can be read two ways.</p></div>
+      <div class="card o" id="s2c2"><div class="ic">○</div><p>A situation the text never covers.</p></div>
+    </div>
+    <div class="people">
+      <span class="lead o" id="s2p">Today, people find them:</span>
+      <span class="chip o" id="s2x1">in playtests</span>
+      <span class="chip o" id="s2x2">in errata</span>
+      <span class="chip o" id="s2x3">in refunds</span>
+    </div>
+  </section>
+
+  <!-- S3 · title -->
+  <section class="scene dark grain" id="s3">
+    <div class="center"><div>
+      <div class="sig"><span id="sg1" style="color:var(--na)">▲</span><span id="sg2" style="color:var(--nb)">●</span><span id="sg3" style="color:var(--nc)">◆</span></div>
+      <div class="title o" id="s3t">Three Witches</div>
+      <div class="tl o" id="s3a">Build the rules <b>three times</b>, independently.</div>
+      <div class="tl o" id="s3b" style="margin-top:8px">Wherever the builds disagree, the text allowed <b>two readings</b>.</div>
+      <div class="kiro o" id="s3k">Built with Kiro · Kiroween 2026</div>
+    </div></div>
+  </section>
+
+  <!-- S4 · summon -->
+  <section class="scene light grain" id="s4">
+    <div class="pad">
+      <div class="label o" id="s4l">1 · Summon</div>
+      <div class="h1 o" id="s4h">Three Kiro agents. Three model families. <em>One sealed cell each.</em></div>
+    </div>
+    <div class="cells" id="s4cells"></div>
+    <div class="stack">
+      <div class="layer o" id="ly1"><span class="n">layer 1</span><b>Sealed cell</b><span>only the rulebook and the contract</span></div>
+      <div class="layer o" id="ly2"><span class="n">layer 2</span><b>Isolation guard</b><span>a PreToolUse hook, fails closed</span></div>
+      <div class="layer o" id="ly3"><span class="n">layer 3</span><b>Kiro sandbox</b><span>no network</span></div>
+      <div class="layer o" id="ly4"><span class="n">layer 4</span><b>Node permissions</b><span>code reads only its cell</span></div>
+    </div>
+  </section>
+
+  <!-- S5 · trial -->
+  <section class="scene light grain" id="s5">
+    <div class="pad">
+      <div class="label o" id="s5l">2 · Trial</div>
+      <div class="h1 o" id="s5h">A thousand games, played in lockstep.</div>
+    </div>
+    <div class="grid">
+      <div class="panel o" id="s5g">
+        <div class="sub" id="s5gl">Games played</div>
+        <div class="big" id="s5num">0</div>
+        <div class="bar"><span id="s5bar"></span></div>
+      </div>
+      <div class="panel o" id="s5w">
+        <div class="wrow o" id="s5wa"><span class="wb wa"><i>▲</i>A <small style="font:500 22px var(--mono);color:var(--faint)">Claude Sonnet 4.5</small></span><span class="st ok">✓ conforms</span></div>
+        <div class="wrow o" id="s5wb"><span class="wb wbb"><i>●</i>B <small style="font:500 22px var(--mono);color:var(--faint)">GLM-5</small></span><span class="st bad" id="s5wbs">✗ excluded: no legal moves at step 42</span></div>
+        <div class="wrow o" id="s5wc"><span class="wb wc"><i>◆</i>C <small style="font:500 22px var(--mono);color:var(--faint)">MiniMax M2.5</small></span><span class="st ok">✓ conforms</span></div>
+      </div>
+    </div>
+    <div class="clusters">
+      <div class="cl o" id="s5c1"><span class="n" id="s5c1n">386 games</span><span class="q">Whose turn is it after the extra lantern?</span><div class="fb"><span id="s5c1b"></span></div></div>
+      <div class="cl o" id="s5c2"><span class="n" id="s5c2n">7 games</span><span class="q">Is the game over after the extra lantern?</span><div class="fb"><span id="s5c2b"></span></div></div>
+    </div>
+  </section>
+
+  <!-- S6 · the split -->
+  <section class="scene light grain" id="s6">
+    <div class="pad">
+      <div class="label o" id="s6l">3 · The split</div>
+      <div class="h1 o" id="s6h">The shortest game that shows it.</div>
+    </div>
+    <div class="felt o" id="s6felt">
+      <div class="lane" id="lane0"><div class="hl" id="hl0"></div><span class="seat">Seat 0</span><div class="cards" id="cards0"></div></div>
+      <div class="lane" id="lane1"><div class="hl" id="hl1"></div><span class="seat">Seat 1</span><div class="cards" id="cards1"></div></div>
+      <div class="lane" id="lane2"><div class="hl" id="hl2"></div><span class="seat">Seat 2</span><div class="cards" id="cards2"></div></div>
+      <div class="bonus o" id="s6bonus">Same colour → one more lantern (c16)</div>
+      <div class="meta"><span id="s6path">Path: 29</span><span id="s6fire">Bonfire: 0</span></div>
+    </div>
+    <div class="side" id="s6side"></div>
+    <div class="rule o" id="s6rule"><span class="k">{#c19}</span><span class="u" id="s6c19"></span> <b class="o" id="s6q" style="font-style:normal;font-weight:600;color:var(--cursed)">And if you have none?</b></div>
+  </section>
+
+  <!-- S7 · built with Kiro -->
+  <section class="scene light grain" id="s7">
+    <div class="pad">
+      <div class="label o" id="s7l">Built with Kiro</div>
+      <div class="h1 o" id="s7h">Kiro is the coven.</div>
+    </div>
+    <div class="tiles" id="s7tiles"></div>
+    <div class="checks o" id="s7checks"><h3 id="s7ch">Isolation, tested against live Kiro</h3></div>
+  </section>
+
+  <!-- S8 · two apps, end card -->
+  <section class="scene dark grain" id="s8">
+    <div class="pad">
+      <div class="label o" id="s8l">One skeleton</div>
+      <div class="h1 o" id="s8h">Two apps.</div>
+    </div>
+    <div class="apps" id="s8apps">
+      <div class="app o" id="s8a1"><div class="k">apps/tabletop</div><h3>Card-game rulebooks</h3><p>Live today on Wicks and Wraiths: three engines, a thousand games, one cursed rule.</p></div>
+      <div class="app o" id="s8a2"><div class="k">apps/promo</div><h3>Store promotions</h3><p>Next: every cart a zero-turn game, findings ranked by the money at stake.</p></div>
+    </div>
+    <div class="end" id="s8end" style="opacity:0"><div>
+      <div class="sig" style="display:flex;gap:30px;justify-content:center;margin-bottom:30px;font-size:54px"><span style="color:var(--na)">▲</span><span style="color:var(--nb)">●</span><span style="color:var(--nc)">◆</span></div>
+      <div class="title">Three Witches</div>
+      <div class="tl">Find the sentence that can be read two ways, before your players do.</div>
+      <div class="links"><div>three-witches.vercel.app</div><div><span>github.com/</span>successaje/three-witches</div></div>
+    </div></div>
+  </section>
+
+  <div id="black"></div>
+</div>
+
+<script>
+const F = window.FILM;
+const $ = (id) => document.getElementById(id);
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const prog = (t, a, b) => clamp((t - a) / (b - a));
+const out3 = (x) => 1 - Math.pow(1 - clamp(x), 3);
+const io3 = (x) => { x = clamp(x); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+const back = (x) => { x = clamp(x); const c1 = 1.5, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
+function show(el, t, at, { dur = 0.7, dy = 28, dx = 0, scale = 0 } = {}) {
+  if (typeof el === "string") el = $(el);
+  if (!el) return;
+  const p = out3(prog(t, at, at + dur));
+  el.style.opacity = p;
+  el.style.transform = `translate(${(1 - p) * dx}px, ${(1 - p) * dy}px)${scale ? ` scale(${1 - (1 - p) * scale})` : ""}`;
+}
+
+// ---------------------------------------------------------------- timeline
+const S = {
+  s1: [0, 11], s2: [11, 23], s3: [23, 33], s4: [33, 58],
+  s5: [58, 84], s6: [84, 120], s7: [120, 138], s8: [138, 152],
+};
+const DURATION = 152;
+window.DURATION = DURATION;
+
+// ---------------------------------------------------------------- build DOM
+const words = (F.c16.split(". ")[0] + ".").split(" ");
+const ulStart = words.indexOf("may") - 1; // "you may light one more lantern"
+$("s1clause").innerHTML = words.map((w, i) => {
+  if (i === ulStart) return `<span class="ul" id="s1ul"><span class="w" data-i="${i}">${w}</span>`;
+  if (i === ulStart + 5) return `<span class="w" data-i="${i}">${w}</span><svg class="wave" viewBox="0 0 400 22" preserveAspectRatio="none"><path id="s1wave" d="M2 11 Q 10 2 18 11 T 34 11 T 50 11 T 66 11 T 82 11 T 98 11 T 114 11 T 130 11 T 146 11 T 162 11 T 178 11 T 194 11 T 210 11 T 226 11 T 242 11 T 258 11 T 274 11 T 290 11 T 306 11 T 322 11 T 338 11 T 354 11 T 370 11 T 386 11 T 398 11"/></svg></span>`;
+  return `<span class="w" data-i="${i}">${w}</span>`;
+}).join(" ");
+const wave = $("s1wave");
+const waveLen = wave.getTotalLength();
+wave.style.strokeDasharray = waveLen;
+
+const WB = { a: ["wa", "▲"], b: ["wbb", "●"], c: ["wc", "◆"] };
+$("s4cells").innerHTML = F.witches.map((w) => `
+  <div class="cell o" id="cell-${w.letter}" style="--wcol: var(--${w.letter})">
+    <div class="top"><span class="wb ${WB[w.letter][0]}"><i>${WB[w.letter][1]}</i>Witch ${w.letter.toUpperCase()}</span><span class="model">${w.model} · ${w.family}</span></div>
+    <div class="log">${w.lines.map((l, i) => `<div class="o${l.ok ? "" : " bad"}" id="log-${w.letter}-${i}">${l.ok ? "" : "✗ "}${l.text.replace(/\s+$/, "  ./")}</div>`).join("")}</div>
+  </div>`).join("");
+
+const card = (c) => `<div class="pc" style="--sc: var(--${c.suit})"><b>${c.rank === "wraith" ? "✦" : c.rank}</b><i></i></div>`;
+const describe = (a) => {
+  const [k] = Object.keys(a.action);
+  const c = a.action[k].card;
+  const name = c ? `${c.suit} ${c.rank}` : "";
+  if (k === "light") return `Seat ${a.seat} lights the <b>${name}</b> lantern.`;
+  if (k === "feed") return `Seat ${a.seat} feeds the ${name} to the bonfire.`;
+  if (k === "sendWraith") return `Seat ${a.seat} sends a wraith.`;
+  return `Seat ${a.seat} ends the turn.`;
+};
+const moves = F.replay.filter((f) => f.action);
+$("s6side").innerHTML = moves.map((f, i) => `<div class="move o" id="mv${i}"><span class="k">move ${i + 1}</span>${describe(f.action)}</div>`).join("") +
+  `<div class="reading o" id="rdA" style="--rc: var(--a)"><span class="wb wa"><i>▲</i>Witch A</span><p>Seat 0 keeps the turn. Its only move: <em>end turn</em>.</p></div>
+   <div class="reading o" id="rdC" style="--rc: var(--c)"><span class="wb wc"><i>◆</i>Witch C</span><p>The turn passes straight to seat 1.</p></div>`;
+$("s6c19").textContent = F.c19;
+
+const tiles = [
+  ["Custom agents", ".kiro/agents · 3 witches + Hecate"],
+  ["Agent hooks", "isolation guard · builder fence"],
+  ["Headless CLI", "kiro-cli chat --v3 --sandbox"],
+  ["Specs", ".kiro/specs · requirements → tasks"],
+  ["Steering", ".kiro/steering · product, tech, design"],
+];
+$("s7tiles").innerHTML = tiles.map(([b, s], i) => `<div class="tile o" id="tile${i}"><b>${b}</b><span>${s}</span></div>`).join("");
+$("s7checks").innerHTML += F.checks.map((c, i) => `<div class="ck o" id="ck${i}"><span class="t">✓</span><span>${c}</span></div>`).join("") +
+  `<div class="ck o" id="ckall" style="font-weight:600;color:var(--ok)"><span></span><span>${F.checksPassed} of ${F.checksPassed} automatic checks pass</span></div>`;
+
+// ---------------------------------------------------------------- render(t)
+function sceneOpacity(t, [a, b], first, last) {
+  const fin = first ? 1 : io3(prog(t, a - 0.5, a + 0.5));
+  const fout = last ? 1 : 1 - io3(prog(t, b - 0.5, b + 0.5));
+  return Math.min(fin, fout);
+}
+
+function render(t) {
+  for (const [id, span] of Object.entries(S)) {
+    const op = sceneOpacity(t, span, id === "s1", id === "s8");
+    const el = $(id);
+    el.style.opacity = op;
+    el.style.display = op <= 0.001 ? "none" : "block";
+    const p = prog(t, span[0] - 0.5, span[1] + 0.5);
+    el.style.transform = `scale(${1.012 - 0.012 * io3(p)})`;
+  }
+
+  // S1
+  if (t < 12) {
+    const n = words.length;
+    document.querySelectorAll("#s1clause .w").forEach((w) => {
+      const i = Number(w.dataset.i);
+      const at = 0.9 + i * (4.6 / n);
+      const p = out3(prog(t, at, at + 0.55));
+      w.style.opacity = p;
+      w.style.transform = `translateY(${(1 - p) * 18}px)`;
+      w.style.filter = `blur(${(1 - p) * 6}px)`;
+    });
+    show("s1clause", t, 0, { dur: 0.01, dy: 0 });
+    show(document.querySelector("#s1 .tag"), t, 0.3, { dy: 10 });
+    wave.style.strokeDashoffset = waveLen * (1 - io3(prog(t, 6.0, 7.3)));
+    show("s1a", t, 7.6);
+    show("s1b", t, 9.0);
+  }
+
+  // S2
+  if (t > 10 && t < 24) {
+    show("s2l", t, 11.4, { dy: 10 }); show("s2h", t, 11.7);
+    show("s2c1", t, 13.2, { dy: 40 }); show("s2c2", t, 14.2, { dy: 40 });
+    show("s2p", t, 16.4); show("s2x1", t, 17.2, { scale: .12 }); show("s2x2", t, 17.8, { scale: .12 }); show("s2x3", t, 18.4, { scale: .12 });
+  }
+
+  // S3
+  if (t > 22 && t < 34) {
+    ["sg1", "sg2", "sg3"].forEach((id, i) => {
+      const p = back(prog(t, 23.4 + i * 0.3, 24.1 + i * 0.3));
+      $(id).style.transform = `scale(${0.2 + 0.8 * p}) translateY(${(1 - clamp(p)) * 20}px)`;
+      $(id).style.opacity = clamp(prog(t, 23.4 + i * 0.3, 23.8 + i * 0.3));
+    });
+    show("s3t", t, 24.4, { dy: 30, scale: .04, dur: 1.0 });
+    show("s3a", t, 26.2); show("s3b", t, 27.6); show("s3k", t, 29.6, { dy: 14 });
+  }
+
+  // S4
+  if (t > 32 && t < 59) {
+    show("s4l", t, 33.5, { dy: 10 }); show("s4h", t, 33.8);
+    ["a", "b", "c"].forEach((l, i) => {
+      show(`cell-${l}`, t, 35.0 + i * 0.35, { dy: 50 });
+      F.witches[i].lines.forEach((_, j) => show(`log-${l}-${j}`, t, 37.0 + j * 0.85 + i * 0.18, { dy: 8, dur: 0.4 }));
+    });
+    [1, 2, 3, 4].forEach((n, i) => show(`ly${n}`, t, 45.5 + i * 1.3, { dy: 30 }));
+  }
+
+  // S5
+  if (t > 57 && t < 85) {
+    show("s5l", t, 58.5, { dy: 10 }); show("s5h", t, 58.8);
+    show("s5g", t, 60.0, { dy: 40 }); show("s5w", t, 60.4, { dy: 40 });
+    ["s5wa", "s5wb", "s5wc"].forEach((id, i) => show(id, t, 61.0 + i * 0.5, { dy: 12 }));
+    const games = Math.round(F.totalGames * io3(prog(t, 61.0, 67.0)));
+    const agree = F.agreement * 100 * io3(prog(t, 68.2, 70.6));
+    if (t < 68) {
+      $("s5gl").textContent = "Games played";
+      $("s5num").innerHTML = games.toLocaleString("en-US");
+      $("s5bar").style.width = `${(games / F.totalGames) * 100}%`;
+    } else {
+      $("s5gl").textContent = "A and C agree to the end";
+      $("s5num").innerHTML = `${agree.toFixed(1)}<small>%</small>`;
+      $("s5bar").style.width = `${agree}%`;
+      $("s5bar").style.background = "var(--ok)";
+    }
+    const strike = out3(prog(t, 64.0, 64.8));
+    $("s5wb").style.opacity = Math.min(Number($("s5wb").style.opacity || 0), 1 - 0.45 * strike);
+    show("s5c1", t, 71.4, { dy: 30 }); show("s5c2", t, 72.4, { dy: 30 });
+    const max = F.clusters[0].frequency;
+    $("s5c1b").style.width = `${100 * io3(prog(t, 72.0, 73.6))}%`;
+    $("s5c2b").style.width = `${100 * (F.clusters[1].frequency / max) * io3(prog(t, 73.0, 74.6))}%`;
+    $("s5c1n").textContent = `${Math.round(F.clusters[0].games * io3(prog(t, 72.0, 73.6)))} games`;
+    $("s5c2n").textContent = `${Math.round(F.clusters[1].games * io3(prog(t, 73.0, 74.6)))} games`;
+    const h = $("s5h");
+    const t5 = t < 76 ? "lockstep" : "clauses";
+    if (h.dataset.t !== t5) {
+      h.dataset.t = t5;
+      h.innerHTML = t5 === "lockstep" ? "A thousand games, played in lockstep." : `Every split traces to two clauses <span class="chips"><span class="chip">c16</span><span class="chip">c19</span></span>`;
+    }
+    h.style.opacity = t < 76 ? out3(prog(t, 58.8, 59.5)) * (1 - io3(prog(t, 75.5, 76))) : out3(prog(t, 76, 76.7));
+  }
+
+  // S6
+  if (t > 83 && t < 121) {
+    show("s6l", t, 84.4, { dy: 10 }); show("s6h", t, 84.7);
+    show("s6felt", t, 85.6, { dy: 40 });
+    const stepTimes = [88, 91, 94, 97];
+    let k = 0; stepTimes.forEach((st, i) => { if (t >= st) k = i + 1; });
+    const f = F.replay[k];
+    for (let s = 0; s < 3; s++) {
+      const box = $(`cards${s}`);
+      const lane = f.lanes[s] ?? [];
+      const html = lane.map(card).join("");
+      if (box.dataset.html !== html) { box.innerHTML = html; box.dataset.html = html; }
+      const last = box.lastElementChild;
+      const changed = k > 0 && moves[k - 1]?.action.seat === s && moves[k - 1].action && "light" in moves[k - 1].action;
+      if (last && changed) { const p = back(prog(t, stepTimes[k - 1], stepTimes[k - 1] + 0.6)); last.style.transform = `translateY(${(1 - clamp(p)) * -40}px) scale(${0.85 + 0.15 * p})`; last.style.opacity = clamp(prog(t, stepTimes[k - 1], stepTimes[k - 1] + 0.3)); }
+      else if (last) { last.style.transform = ""; last.style.opacity = 1; }
+      const acting = k < moves.length ? moves[k]?.action.seat === s : false;
+      $(`hl${s}`).style.opacity = acting ? 0.9 : 0;
+    }
+    $("s6path").textContent = `Path: ${f.path} cards`;
+    $("s6fire").textContent = `Bonfire: ${f.bonfire}`;
+    moves.forEach((_, i) => {
+      const at = stepTimes[i] - 0.1;
+      const visible = t < 104;
+      show(`mv${i}`, t, at, { dx: 30, dy: 0, dur: 0.5 });
+      if (!visible) { const p = io3(prog(t, 103.4, 104)); $(`mv${i}`).style.opacity = 1 - p; $(`mv${i}`).style.display = p >= 1 ? "none" : "block"; }
+      else $(`mv${i}`).style.display = "block";
+    });
+    // the bonus, and the fork
+    const bonus = prog(t, 99.4, 100.1);
+    show("s6bonus", t, 99.4, { dy: -12, dur: 0.6 });
+    if (t > 99.4) {
+      $("hl0").style.opacity = 0.9;
+      $("hl0").style.boxShadow = `0 0 0 ${3 * out3(bonus)}px var(--b) inset`;
+    } else $("hl0").style.boxShadow = "";
+    const h = $("s6h");
+    let txt, op;
+    if (t < 102) { txt = "The shortest game that shows it."; op = out3(prog(t, 84.7, 85.4)) * (1 - io3(prog(t, 101.6, 102))); }
+    else if (t < 108) { txt = "Same colour earns one more lantern. But nothing beats a 10."; op = out3(prog(t, 102, 102.6)) * (1 - io3(prog(t, 107.6, 108))); }
+    else { txt = "Whose turn is it now?"; op = out3(prog(t, 108, 108.6)); }
+    if (h.dataset.t !== txt) { h.textContent = txt; h.dataset.t = txt; }
+    h.style.opacity = op;
+    h.style.transform = "";
+    show("rdA", t, 108.6, { dx: 40, dy: 0 }); show("rdC", t, 109.6, { dx: 40, dy: 0 });
+    show("s6rule", t, 112.4, { dy: 20 });
+    $("s6c19").style.textDecorationColor = `rgb(174 50 38 / ${io3(prog(t, 113.2, 114))})`;
+    show("s6q", t, 115.2, { dy: 0, dur: 0.6 });
+  }
+
+  // S7
+  if (t > 119 && t < 139) {
+    show("s7l", t, 120.4, { dy: 10 }); show("s7h", t, 120.7);
+    tiles.forEach((_, i) => show(`tile${i}`, t, 121.8 + i * 0.55, { dx: -30, dy: 0 }));
+    show("s7checks", t, 125.0, { dy: 30 });
+    F.checks.forEach((_, i) => show(`ck${i}`, t, 125.8 + i * 0.6, { dy: 8, dur: 0.4 }));
+    show("ckall", t, 125.8 + F.checks.length * 0.6 + 0.4, { dy: 8 });
+  }
+
+  // S8
+  if (t > 137) {
+    show("s8l", t, 138.4, { dy: 10 }); show("s8h", t, 138.7);
+    show("s8a1", t, 139.4, { dy: 40 }); show("s8a2", t, 140.1, { dy: 40 });
+    const away = 1 - io3(prog(t, 143.2, 144));
+    ["s8l", "s8h", "s8a1", "s8a2"].forEach((id) => { if (t > 143.2) $(id).style.opacity = away; });
+    $("s8end").style.opacity = out3(prog(t, 144.0, 145.2));
+    $("s8end").style.transform = `scale(${1.03 - 0.03 * out3(prog(t, 144, 146))})`;
+  }
+  $("black").style.opacity = io3(prog(t, DURATION - 1.4, DURATION));
+}
+window.render = render;
+window.READY = document.fonts.ready.then(() => { render(0); return true; });
+
+// Watch in real time: open film.html#play
+if (location.hash === "#play") {
+  const t0 = performance.now();
+  const loop = () => { const t = (performance.now() - t0) / 1000; render(Math.min(t, DURATION)); if (t < DURATION) requestAnimationFrame(loop); };
+  window.READY.then(() => requestAnimationFrame(loop));
+}
+</script>
+</body>
+</html>
