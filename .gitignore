@@ -25,3 +25,6 @@ test-results/
 .vscode/
 
 # Note: /.kiro is committed on purpose. Never add it here (Kiroween rules).
+
+# Vercel CLI link for site/ (local only)
+.vercel
