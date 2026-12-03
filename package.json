@@ -12,6 +12,7 @@
     "test:coven": "pnpm --filter @three-witches/coven test",
     "day1": "node coven/scripts/day1.mjs",
     "reskin:hex": "node apps/tabletop/scripts/reskin-hex.mjs",
-    "reskin:check": "node apps/tabletop/scripts/reskin-hex.mjs --check"
+    "reskin:check": "node apps/tabletop/scripts/reskin-hex.mjs --check",
+    "coven": "node coven/src/cli.ts"
   }
 }

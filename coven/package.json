@@ -13,7 +13,8 @@
     "./conformance": "./src/conformance/index.ts",
     "./cauldron": "./src/cauldron/index.ts",
     "./hecate": "./src/hecate/index.ts",
-    "./summon": "./src/summon/index.ts"
+    "./summon": "./src/summon/index.ts",
+    "./inputs": "./src/inputs.ts"
   },
   "scripts": {
     "test": "vitest run",

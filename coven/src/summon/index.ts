@@ -26,11 +26,16 @@ const REPO = resolve(dirname(fileURLToPath(import.meta.url)), "../../..");
 // Cells for one subject may run in parallel; cells for two subjects must not.
 
 export class SubjectLockError extends Error {
-  constructor(public readonly activeSubject: string, public readonly requested: string) {
+  activeSubject: string;
+  requested: string;
+  
+  constructor(activeSubject: string, requested: string) {
     super(
       `Cannot create a cell for "${requested}": cells for "${activeSubject}" already exist. ` +
         `Wait for those cells to finish or delete them before starting a different subject.`,
     );
+    this.activeSubject = activeSubject;
+    this.requested = requested;
   }
 }
 
@@ -93,7 +98,7 @@ export interface HecateCellOptions {
 
 export type CellOptions = WitchCellOptions | HecateCellOptions;
 
-export function createCell(opts: CellOptions): string {
+export async function createCell(opts: CellOptions): Promise<string> {
   assertSubjectLock(opts.subject);
 
   const prefix = opts.role === "witch"
