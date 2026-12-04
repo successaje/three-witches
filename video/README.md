@@ -29,23 +29,11 @@ Requirements: Node 24, Google Chrome and ffmpeg.
 | 2:00–2:18 | Built with Kiro | Agents, hooks, the headless CLI, specs and steering, and six of the Day 1 isolation checks that passed against live Kiro. |
 | 2:18–2:32 | Close | One skeleton, two apps, the gallery URL and the repo. |
 
-## Optional voice-over
+## Voice-over
 
-The film works without narration: the captions carry the story. To add your own voice, record these lines against the scene times above. Each runs at about 150 words a minute.
+The film works without narration: the captions carry the story. For a narrated version, use the timed voice-over:
+- `voiceover.txt`: the plain script, to paste into an AI voice tool;
+- `voiceover.srt`: the cues with start and end times, which also work as YouTube captions;
+- `voiceover.md`: the script with timings, delivery notes, pronunciation and the ffmpeg command to mix it in.
 
-1. **0:00** *This is a rule from a card game we wrote ourselves. We thought it was clear. Three AI witches found where it isn't.*
-2. **0:11** *Rules written in plain language fail in two ways: a sentence that can be read two ways, or a situation the text never covers. Today, people find them, in playtests, in errata, in refunds.*
-3. **0:23** *Three Witches builds the rules three times, independently. Wherever the builds disagree, the text allowed two readings.*
-4. **0:33** *Each witch is a Kiro custom agent from a different model family, running headless in its own sealed cell. It sees the rulebook and nothing else. A hook checks every tool call, the sandbox cuts the network, and Node's permission model keeps its code inside the cell.*
-5. **0:58** *Then the Cauldron plays a thousand games through the engines in lockstep. One engine fails a liveness check and is set aside. The other two agree to the end in sixty point seven percent of games, and every split traces to the same two clauses.*
-6. **1:24** *Here's the shortest game that shows it. Seat zero lights an amber ten on an amber seven: same colour, so the rule grants one more lantern. But nothing beats a ten. Witch A keeps the turn open, so the player has to end it. Witch C passes the turn straight on. The rulebook never says what happens when you have none.*
-7. **2:00** *It's built with Kiro: custom agents as the witches, hooks as the guard, the headless CLI, specs and steering. And before trusting any of it, we tested the isolation against live Kiro. Every check passed.*
-8. **2:18** *One skeleton, two apps: card-game rulebooks today, store promotions next. Three Witches. Find the sentence that can be read two ways, before your players do.*
-
-To mix a recorded voice-over in:
-
-```bash
-ffmpeg -i video/out/three-witches-demo.mp4 -i voiceover.wav \
-  -filter_complex "[0:a]volume=0.35[bed];[bed][1:a]amix=inputs=2:duration=first[a]" \
-  -map 0:v -map "[a]" -c:v copy -c:a aac -b:a 192k video/out/three-witches-demo-voice.mp4
-```
+To change the wording, edit the cues in `voiceover-build.mjs` and re-run `node video/voiceover-build.mjs`. It checks that every line fits its scene at about 150 words a minute.

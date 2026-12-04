@@ -1,0 +1,21 @@
+This is a rule from a card game we wrote ourselves. We thought it was clear. Three AI witches found where it isn't.
+
+Rules fail in two ways: a sentence that reads two ways, or a situation the text never covers. Today, people find them in playtests, errata and refunds.
+
+Three Witches builds the rules three times, independently. Wherever the builds disagree, the text allowed two readings.
+
+Each witch is a Kiro custom agent from a different model family, running headless in its own sealed cell. It sees the rulebook and nothing else. A hook checks every tool call, the sandbox cuts the network, and Node's permission model keeps its code inside the cell.
+
+Then the Cauldron plays a thousand games through the engines in lockstep. One engine fails a liveness check and is set aside. The other two agree to the end in sixty point seven percent of games, and every split traces to the same two clauses.
+
+Here's the shortest game that shows it. Four moves.
+
+Seat zero lights an amber ten on an amber seven. Same colour, so the rule grants one more lantern. But nothing beats a ten.
+
+Witch A keeps the turn open. Witch C passes it straight on.
+
+The rulebook never says what happens when you have none.
+
+It's built with Kiro: custom agents as the witches, hooks as the guard, the headless CLI, specs and steering. Before trusting any of it, we tested the isolation against live Kiro. Every check passed.
+
+One skeleton, two apps: card-game rulebooks today, store promotions next. Three Witches. Find the sentence that can be read two ways, before your players do.
