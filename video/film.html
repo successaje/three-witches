@@ -11,6 +11,7 @@
 -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..600&display=block">
 <script src="film-data.js"></script>
+<script src="out/live/meta.js"></script>
 <style>
   :root {
     --ink: #241E17; --parch: #F4EEE2; --paper: #FBF8F1; --paper2: #EBE3D3; --line: #D3C7B1; --muted: #564B3E; --faint: #6E6353;
@@ -134,6 +135,20 @@
   #s6 .rule .u { text-decoration: underline wavy var(--cursed); text-decoration-thickness: 2px; text-underline-offset: 10px; }
 
   /* S7 kiro */
+  /* SL · the live gallery, a real recording shown in a browser window */
+  #sL .pad { inset: 54px 240px; }
+  #sL .h1 { font-size: 54px; margin-top: 14px; }
+  #sL .win { position: absolute; left: 240px; top: 172px; width: 1440px; border-radius: 14px; overflow: hidden; background: var(--paper);
+    box-shadow: 0 0 0 1px var(--line), 0 40px 90px -30px rgba(36, 30, 23, .45), 0 10px 26px -10px rgba(36, 30, 23, .25); }
+  #sL .bar { position: relative; height: 44px; display: flex; align-items: center; gap: 9px; padding: 0 18px; background: var(--paper2); border-bottom: 1px solid var(--line); }
+  #sL .bar i { width: 13px; height: 13px; border-radius: 50%; }
+  #sL .url { position: absolute; left: 50%; top: 8px; transform: translateX(-50%); width: 560px; height: 28px; border-radius: 8px; background: var(--paper);
+    box-shadow: 0 0 0 1px var(--line); display: flex; align-items: center; justify-content: center; gap: 9px; font: 400 16px/1 var(--mono); color: var(--faint); }
+  #sL .url b { font-weight: 500; color: var(--ink); }
+  #sL .url svg { width: 12px; height: 14px; }
+  #sL .view { position: relative; width: 1440px; height: 810px; overflow: hidden; }
+  #sL img { display: block; width: 1440px; height: 810px; transform-origin: 0 0; }
+
   #s7 .tiles { position: absolute; left: 150px; top: 320px; width: 960px; display: grid; gap: 18px; }
   #s7 .tile { display: grid; grid-template-columns: 300px 1fr; gap: 24px; align-items: center; padding: 24px 30px; border-radius: 18px; background: var(--paper); border: 1px solid var(--line); }
   #s7 .tile b { font: 600 30px/1.1 var(--sans); }
@@ -256,6 +271,20 @@
     <div class="rule o" id="s6rule"><span class="k">{#c19}</span><span class="u" id="s6c19"></span> <b class="o" id="s6q" style="font-style:normal;font-weight:600;color:var(--cursed)">And if you have none?</b></div>
   </section>
 
+  <!-- SL · the live gallery: frames recorded from the deployed site by video/record-live.mjs -->
+  <section class="scene light grain" id="sL">
+    <div class="pad">
+      <div class="label o" id="sLl">4 · Live</div>
+      <div class="h1 o" id="sLh">The same game, in the live gallery.</div>
+    </div>
+    <div class="win o" id="sLwin">
+      <div class="bar"><i style="background:#D9786A"></i><i style="background:#DDB25A"></i><i style="background:#7FB077"></i>
+        <div class="url"><svg viewBox="0 0 12 14"><rect x="1" y="6" width="10" height="7.5" rx="1.6" fill="currentColor"/><path d="M3.2 6V4.2a2.8 2.8 0 0 1 5.6 0V6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span><b>three-witches.vercel.app</b><span id="sLpath"></span></span></div>
+      </div>
+      <div class="view"><img id="sLimg" alt=""></div>
+    </div>
+  </section>
+
   <!-- S7 · built with Kiro -->
   <section class="scene light grain" id="s7">
     <div class="pad">
@@ -304,11 +333,17 @@ function show(el, t, at, { dur = 0.7, dy = 28, dx = 0, scale = 0 } = {}) {
 }
 
 // ---------------------------------------------------------------- timeline
+// The live scene shows a real recording of the deployed gallery: video/record-live.mjs
+// writes it as 30 fps frames to video/out/live/. Its size and length must match the recorder.
+// meta.js, written by the recorder, gives the real click times and where the replay sits.
+const M = window.LIVE_META ?? { clickAt: 2.7, playAt: 9.9, focus: { x: 100, y: 264, w: 722, h: 384 } };
+const LIVE = { at: 120, len: 21, clipAt: 121, clip: 19, fps: 30, clickAt: M.clickAt, playAt: M.playAt, focus: M.focus };
+window.LIVE = LIVE;
 const S = {
   s1: [0, 11], s2: [11, 23], s3: [23, 33], s4: [33, 58],
-  s5: [58, 84], s6: [84, 120], s7: [120, 138], s8: [138, 152],
+  s5: [58, 84], s6: [84, 120], sL: [120, 141], s7: [141, 159], s8: [159, 173],
 };
-const DURATION = 152;
+const DURATION = 173;
 window.DURATION = DURATION;
 
 // ---------------------------------------------------------------- build DOM
@@ -371,7 +406,8 @@ function render(t) {
     el.style.opacity = op;
     el.style.display = op <= 0.001 ? "none" : "block";
     const p = prog(t, span[0] - 0.5, span[1] + 0.5);
-    el.style.transform = `scale(${1.012 - 0.012 * io3(p)})`;
+    // the live scene stays at 1:1, so the recorded page stays pixel-sharp
+    el.style.transform = id === "sL" ? "none" : `scale(${1.012 - 0.012 * io3(p)})`;
   }
 
   // S1
@@ -503,33 +539,67 @@ function render(t) {
     show("s6q", t, 115.2, { dy: 0, dur: 0.6 });
   }
 
+  // SL · the live gallery
+  if (t > LIVE.at - 1 && t < LIVE.at + LIVE.len + 1) {
+    show("sLl", t, LIVE.at + 0.3, { dy: 10 }); show("sLh", t, LIVE.at + 0.5);
+    show("sLwin", t, LIVE.at + 0.2, { dy: 36, dur: 0.8 });
+    const path = t >= LIVE.clipAt + LIVE.clickAt ? "/#split" : "";
+    if ($("sLpath").textContent !== path) $("sLpath").textContent = path;
+    // once Play is pressed, ease the view in on the replay (the frames are 2x, so it stays sharp)
+    const f = LIVE.focus;
+    const Z = Math.min(1440 / (f.w + 120), 810 / (f.h + 90), 1.9);
+    const p = io3(prog(t, LIVE.clipAt + LIVE.playAt + 0.3, LIVE.clipAt + LIVE.playAt + 1.5));
+    const z = 1 + (Z - 1) * p;
+    const cx = 720 + (f.x + f.w / 2 - 720) * p, cy = 405 + (f.y + f.h / 2 - 405) * p;
+    const tx = clamp(720 - cx * z, 1440 - 1440 * z, 0), ty = clamp(405 - cy * z, 810 - 810 * z, 0);
+    $("sLimg").style.transform = `translate(${tx}px, ${ty}px) scale(${z})`;
+  }
+
+  // S7 and S8 keep their original timings, moved later by the live scene
+  const u = t - LIVE.len;
+
   // S7
-  if (t > 119 && t < 139) {
-    show("s7l", t, 120.4, { dy: 10 }); show("s7h", t, 120.7);
-    tiles.forEach((_, i) => show(`tile${i}`, t, 121.8 + i * 0.55, { dx: -30, dy: 0 }));
-    show("s7checks", t, 125.0, { dy: 30 });
-    F.checks.forEach((_, i) => show(`ck${i}`, t, 125.8 + i * 0.6, { dy: 8, dur: 0.4 }));
-    show("ckall", t, 125.8 + F.checks.length * 0.6 + 0.4, { dy: 8 });
+  if (u > 119 && u < 139) {
+    show("s7l", u, 120.4, { dy: 10 }); show("s7h", u, 120.7);
+    tiles.forEach((_, i) => show(`tile${i}`, u, 121.8 + i * 0.55, { dx: -30, dy: 0 }));
+    show("s7checks", u, 125.0, { dy: 30 });
+    F.checks.forEach((_, i) => show(`ck${i}`, u, 125.8 + i * 0.6, { dy: 8, dur: 0.4 }));
+    show("ckall", u, 125.8 + F.checks.length * 0.6 + 0.4, { dy: 8 });
   }
 
   // S8
-  if (t > 137) {
-    show("s8l", t, 138.4, { dy: 10 }); show("s8h", t, 138.7);
-    show("s8a1", t, 139.4, { dy: 40 }); show("s8a2", t, 140.1, { dy: 40 });
-    const away = 1 - io3(prog(t, 143.2, 144));
-    ["s8l", "s8h", "s8a1", "s8a2"].forEach((id) => { if (t > 143.2) $(id).style.opacity = away; });
-    $("s8end").style.opacity = out3(prog(t, 144.0, 145.2));
-    $("s8end").style.transform = `scale(${1.03 - 0.03 * out3(prog(t, 144, 146))})`;
+  if (u > 137) {
+    show("s8l", u, 138.4, { dy: 10 }); show("s8h", u, 138.7);
+    show("s8a1", u, 139.4, { dy: 40 }); show("s8a2", u, 140.1, { dy: 40 });
+    const away = 1 - io3(prog(u, 143.2, 144));
+    ["s8l", "s8h", "s8a1", "s8a2"].forEach((id) => { if (u > 143.2) $(id).style.opacity = away; });
+    $("s8end").style.opacity = out3(prog(u, 144.0, 145.2));
+    $("s8end").style.transform = `scale(${1.03 - 0.03 * out3(prog(u, 144, 146))})`;
   }
   $("black").style.opacity = io3(prog(t, DURATION - 1.4, DURATION));
 }
 window.render = render;
+
+// The live scene's frame for time t: the first frame before the clip starts, the
+// last one after it ends, so the window is never empty.
+let liveShown = 0;
+async function liveFrame(t) {
+  if (t < LIVE.at - 1 || t > LIVE.at + LIVE.len + 1) return;
+  const n = 1 + Math.max(0, Math.min(LIVE.clip * LIVE.fps - 1, Math.floor((t - LIVE.clipAt) * LIVE.fps + 1e-6)));
+  if (n === liveShown) return;
+  liveShown = n;
+  const img = $("sLimg");
+  img.src = `out/live/${String(n).padStart(4, "0")}.jpg`;
+  await img.decode().catch(() => {});
+}
+async function renderAt(t) { await liveFrame(t); render(t); }
+window.renderAt = renderAt;
 window.READY = document.fonts.ready.then(() => { render(0); return true; });
 
 // Watch in real time: open film.html#play
 if (location.hash === "#play") {
   const t0 = performance.now();
-  const loop = () => { const t = (performance.now() - t0) / 1000; render(Math.min(t, DURATION)); if (t < DURATION) requestAnimationFrame(loop); };
+  const loop = () => { const t = (performance.now() - t0) / 1000; renderAt(Math.min(t, DURATION)); if (t < DURATION) requestAnimationFrame(loop); };
   window.READY.then(() => requestAnimationFrame(loop));
 }
 </script>

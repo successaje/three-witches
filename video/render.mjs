@@ -5,8 +5,9 @@
 //   options: --fps 30, --from 0, --to <end>, --profile <dir> (Chrome user data dir)
 //
 // It drives Chrome over the DevTools protocol with Node's built-in WebSocket:
-// for each frame it calls render(t) in the page, captures a screenshot and
-// pipes it into ffmpeg. Every frame is drawn at an exact time, so motion is
+// for each frame it calls renderAt(t) in the page, captures a screenshot and
+// pipes it into ffmpeg. The live scene shows frames recorded from the deployed
+// gallery by video/record-live.mjs, so run that first. Every frame is drawn at an exact time, so motion is
 // smooth regardless of how long a frame takes to capture.
 
 import { spawn } from "node:child_process";
@@ -83,10 +84,11 @@ async function main() {
     await loaded;
     await cdp.send("Runtime.evaluate", { expression: "window.READY", awaitPromise: true });
     await sleep(800); // let web fonts settle
+    if (!existsSync(join(OUT, "live", "0001.jpg"))) throw new Error("video/out/live/ is empty: run node video/record-live.mjs first");
     const { result } = await cdp.send("Runtime.evaluate", { expression: "window.DURATION", returnByValue: true });
     const duration = result.value;
     const frame = async (t, format = "jpeg") => {
-      await cdp.send("Runtime.evaluate", { expression: `render(${t})` });
+      await cdp.send("Runtime.evaluate", { expression: `renderAt(${t})`, awaitPromise: true });
       const shot = await cdp.send("Page.captureScreenshot", format === "png" ? { format: "png" } : { format: "jpeg", quality: 94 });
       return Buffer.from(shot.data, "base64");
     };

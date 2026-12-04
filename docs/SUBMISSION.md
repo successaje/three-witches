@@ -83,6 +83,6 @@ Rulebooks fail in two ways: a sentence that can be read two ways, and a situatio
 
 ## Video
 
-The demo film is rendered from the repo's real results: `node video/render.mjs` writes `video/out/three-witches-demo.mp4`. It runs 2:32, at 1920×1080 with an original soundtrack. [`video/README.md`](../video/README.md) has the scene list and an optional voice-over script timed to it.
+The demo film is rendered from the repo's real results: `node video/render.mjs` writes `video/out/three-witches-demo.mp4`. It runs 2:53, at 1920×1080 with an original soundtrack, and scene 4 is a real screen recording of the live gallery replaying the split (`node video/record-live.mjs`). [`video/README.md`](../video/README.md) has the scene list and an optional voice-over script timed to it.
 
 The rules ask for YouTube, set to **Public** (not unlisted), and under three minutes. Paste the link into Devpost. It contains no logos, no publisher names and no copyrighted music.

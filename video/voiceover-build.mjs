@@ -7,6 +7,7 @@
 import { writeFileSync } from "node:fs";
 
 // [start, end] in seconds, matched to the scene timings in film.html.
+const FILM = 173; // DURATION in film.html
 const CUES = [
   [0.5, 10.5, "This is a rule from a card game we wrote ourselves. We thought it was clear. Three AI witches found where it isn't."],
   [11.5, 22.5, "Rules fail in two ways: a sentence that reads two ways, or a situation the text never covers. Today, people find them in playtests, errata and refunds."],
@@ -17,8 +18,10 @@ const CUES = [
   [97.5, 107.5, "Seat zero lights an amber ten on an amber seven. Same colour, so the rule grants one more lantern. But nothing beats a ten."],
   [108.0, 113.5, "Witch A keeps the turn open. Witch C passes it straight on."],
   [114.0, 119.5, "The rulebook never says what happens when you have none."],
-  [120.5, 137.0, "It's built with Kiro: custom agents as the witches, hooks as the guard, the headless CLI, specs and steering. Before trusting any of it, we tested the isolation against live Kiro. Every check passed."],
-  [138.5, 151.0, "One skeleton, two apps: card-game rulebooks today, store promotions next. Three Witches. Find the sentence that can be read two ways, before your players do."],
+  [121.0, 129.5, "This isn't a mock-up. It's the live gallery: the same question, and how each witch answered it."],
+  [131.0, 140.5, "Press play, and the same four moves reach the same split. Every number here comes from the committed reports."],
+  [141.5, 158.0, "It's built with Kiro: custom agents as the witches, hooks as the guard, the headless CLI, specs and steering. Before trusting any of it, we tested the isolation against live Kiro. Every check passed."],
+  [159.5, 172.0, "One skeleton, two apps: card-game rulebooks today, store promotions next. Three Witches. Find the sentence that can be read two ways, before your players do."],
 ];
 
 const srtTime = (s) => {
@@ -38,7 +41,7 @@ writeFileSync("video/voiceover.txt", CUES.map(([, , t]) => t).join("\n\n") + "\n
 writeFileSync("video/voiceover.srt", CUES.map(([a, b, t], i) => `${i + 1}\n${srtTime(a)} --> ${srtTime(b)}\n${t}\n`).join("\n"));
 writeFileSync("video/voiceover.md", `# Voice-over for the demo film
 
-Timed to \`video/out/three-witches-demo.mp4\` (2:32). There are ${CUES.length} cues and ${CUES.reduce((n, [, , t]) => n + words(t), 0)} words, read at about 150 words a minute.
+Timed to \`video/out/three-witches-demo.mp4\` (${clock(FILM)}). There are ${CUES.length} cues and ${CUES.reduce((n, [, , t]) => n + words(t), 0)} words, read at about 150 words a minute.
 
 ## For the AI voice tool
 

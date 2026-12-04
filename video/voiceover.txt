@@ -16,6 +16,10 @@ Witch A keeps the turn open. Witch C passes it straight on.
 
 The rulebook never says what happens when you have none.
 
+This isn't a mock-up. It's the live gallery: the same question, and how each witch answered it.
+
+Press play, and the same four moves reach the same split. Every number here comes from the committed reports.
+
 It's built with Kiro: custom agents as the witches, hooks as the guard, the headless CLI, specs and steering. Before trusting any of it, we tested the isolation against live Kiro. Every check passed.
 
 One skeleton, two apps: card-game rulebooks today, store promotions next. Three Witches. Find the sentence that can be read two ways, before your players do.
