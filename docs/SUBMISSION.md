@@ -45,6 +45,8 @@ Rulebooks fail in two ways: a sentence that can be read two ways, and a situatio
 | **Steering** | Always-on product, tech and structure files, plus file-matched coven and design files. Witch workspaces deliberately get none (`chat.disableInheritingDefaultResources`). |
 | **Specs** | Kiro specs in `.kiro/specs/run-commands/` and `.kiro/specs/promo-trial/`, each with requirements, design and tasks. coven-core was built in Kiro IDE from the requirement seed in `docs/PRODUCT_REQUIREMENTS.md`. |
 | **Kiro IDE and CLI** | coven-core (contract, Grimoire schema, conformance, Cauldron, Hecate verdicts, summoning) came from Kiro IDE. The summon and trial commands and the Promo trial came from Kiro CLI. |
+| **Property-based testing** | The tech steering file asks for fast-check on every property. Kiro's conformance suite in `coven/src/conformance/conformance.test.ts` uses fast-check property tests. |
+| **MCP and powers** | Deliberately off for the witches: each witch profile denies MCP servers and powers, so a witch can't reach anything beyond the rulebook. |
 
 **Who built what.** Kiro wrote coven-core, the summon and trial commands, and the Promo trial. Claude Code (Anthropic) wrote:
 - the agent configuration, the isolation guard, the builder fence and the Day 1 checks;
@@ -83,4 +85,4 @@ Rulebooks fail in two ways: a sentence that can be read two ways, and a situatio
 
 The demo film is rendered from the repo's real results: `node video/render.mjs` writes `video/out/three-witches-demo.mp4`. It runs 2:32, at 1920×1080 with an original soundtrack. [`video/README.md`](../video/README.md) has the scene list and an optional voice-over script timed to it.
 
-Upload it to YouTube or Vimeo as public or unlisted, and paste the link into Devpost. It contains no logos, no publisher names and no copyrighted music.
+The rules ask for YouTube, set to **Public** (not unlisted), and under three minutes. Paste the link into Devpost. It contains no logos, no publisher names and no copyrighted music.
