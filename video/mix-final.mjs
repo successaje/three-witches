@@ -32,7 +32,7 @@ p.push(`[voice]asplit[key][vo]`);
 p.push(`[2:a]aresample=48000,asplit[m1][m2]`);
 p.push(`[m1]atrim=start=0:end=${LOOP_TO + XF / 2},asetpts=PTS-STARTPTS[ma]`);
 p.push(`[m2]atrim=start=${LOOP_FROM - XF / 2}:end=${END},asetpts=PTS-STARTPTS[mb]`);
-p.push(`[ma][mb]acrossfade=d=${XF}:c1=qsin:c2=qsin,atrim=end=${FILM},afade=t=out:st=${FILM - 3}:d=3,volume=-11dB[bed0]`);
+p.push(`[ma][mb]acrossfade=d=${XF}:c1=qsin:c2=qsin,atrim=end=${FILM},afade=t=out:st=${FILM - 3}:d=3,volume=-25dB[bed0]`);
 p.push(`[bed0][key]sidechaincompress=threshold=0.03:ratio=3:attack=40:release=600[bed]`);
 p.push(`[bed][vo]amix=inputs=2:normalize=0:duration=first,volume=2dB,alimiter=limit=0.75:level=false[a]`);
 const args = ["-y", "-v", "error", "-i", film, "-i", voice, "-i", music, "-filter_complex", p.join(";"), "-map", "0:v", "-map", "[a]",
