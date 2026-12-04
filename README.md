@@ -4,7 +4,7 @@
 
 [![Clause c16 of Wicks and Wraiths, underlined as cursed: two witches split over it in 38.6% of 1,000 games.](site/og.png)](https://three-witches.vercel.app)
 
-**[Open the live gallery →](https://three-witches.vercel.app)** · Built with [Kiro](https://kiro.dev) for [Kiroween 2026](https://kiroween.devpost.com/), Skeleton Crew category · MIT licensed
+**[Open the live gallery →](https://three-witches.vercel.app)** · **[Watch the demo (2:53) →](https://youtu.be/p3fRzEz0YAs)** · Built with [Kiro](https://kiro.dev) for [Kiroween 2026](https://kiroween.devpost.com/), Skeleton Crew category · MIT licensed
 
 ---
 

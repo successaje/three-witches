@@ -11,6 +11,7 @@ Three Witches has three AI models from different families implement your ruleboo
 ## Links
 
 - **Gallery:** https://three-witches.vercel.app
+- **Demo video:** https://youtu.be/p3fRzEz0YAs
 - **Repo:** https://github.com/successaje/three-witches
 
 ## Inspiration
