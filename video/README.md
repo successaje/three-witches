@@ -19,6 +19,10 @@ Scene 4 comes from `record-live.mjs`. Headless Chrome opens the deployed gallery
 
 Requirements: Node 24, Google Chrome and ffmpeg.
 
+## The YouTube cut
+
+The uploaded film adds the recorded voice-over and swaps the generated pad for a music track: atlasaudio #518064 from Pixabay, under the Pixabay Content License (free to use, no attribution required). `node video/mix-final.mjs` makes it from the rendered film, the voice-over take and the track. The script header explains how the take is cut and placed.
+
 ## Scenes
 
 | Time | Scene | What it shows |

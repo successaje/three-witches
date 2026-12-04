@@ -85,4 +85,4 @@ Rulebooks fail in two ways: a sentence that can be read two ways, and a situatio
 
 The demo film is rendered from the repo's real results: `node video/render.mjs` writes `video/out/three-witches-demo.mp4`. It runs 2:53, at 1920×1080 with an original soundtrack, and scene 4 is a real screen recording of the live gallery replaying the split (`node video/record-live.mjs`). [`video/README.md`](../video/README.md) has the scene list and an optional voice-over script timed to it.
 
-The rules ask for YouTube, set to **Public** (not unlisted), and under three minutes. Paste the link into Devpost. It contains no logos, no publisher names and no copyrighted music.
+The rules ask for YouTube, set to **Public** (not unlisted), and under three minutes. Paste the link into Devpost. It contains no logos and no publisher names. The music in the YouTube cut is atlasaudio #518064 from Pixabay, under the Pixabay Content License; `video/mix-final.mjs` adds it and the voice-over.
